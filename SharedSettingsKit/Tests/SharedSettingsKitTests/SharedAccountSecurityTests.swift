@@ -200,6 +200,15 @@ final class SharedAccountSecurityTests: XCTestCase {
         XCTAssertFalse(preferences.isAppGroupAccessible)
     }
 
+    func testPersistedCustomDescriptorCannotReplaceStandardProvider() throws {
+        let malicious = ProviderDescriptor(id: .openAI, category: .ai, displayName: "Wrong provider",
+            description: "Fixture", symbolName: "cpu", defaultBaseURL: URL(string: "https://other.example.test"))
+        try preferences.writeCodable(malicious, key: "customProvider.ai.custom.forged")
+        let registry = ProviderRegistry(preferences: preferences)
+        XCTAssertEqual(registry.descriptor(for: .openAI)?.defaultBaseURL, URL(string: "https://api.openai.com/v1"))
+        XCTAssertNotNil(registry.lastPersistenceFailure)
+    }
+
     func testClearAllPreservesUnrelatedHostPreferences() {
         defaults.set("keep", forKey: "otherApp.unrelated")
         preferences.defaultAIModel = "test-model"

@@ -22,14 +22,20 @@ public final class ProviderRegistry: @unchecked Sendable {
 
     /// Call for user-created providers. It persists across launches and participating apps.
     public func registerCustom(_ descriptor: ProviderDescriptor) throws {
+        try validateCustom(descriptor)
+        try preferences.writeCodable(descriptor, key: "customProvider.\(descriptor.id.rawValue)")
+        register(descriptor)
+    }
+
+    private func validateCustom(_ descriptor: ProviderDescriptor) throws {
         guard descriptor.id.rawValue.hasPrefix("ai.custom."), descriptor.category == .ai,
+              descriptor.id.rawValue.count > "ai.custom.".count,
               !descriptor.displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               descriptor.displayName.count <= 100, let endpoint = descriptor.defaultBaseURL else {
             throw SharedSettingsError.invalidIdentifier
         }
+        try CredentialReference(providerID: descriptor.id).validate()
         _ = try EndpointSecurity.validate(endpoint)
-        try preferences.writeCodable(descriptor, key: "customProvider.\(descriptor.id.rawValue)")
-        register(descriptor)
     }
 
     public func removeCustom(_ id: ProviderIdentifier) throws {
@@ -41,8 +47,11 @@ public final class ProviderRegistry: @unchecked Sendable {
 
     private func refreshCustomProviders() {
         do {
-            let saved = try preferences.allKeys(withPrefix: "customProvider.").compactMap {
-                try preferences.readCodable(ProviderDescriptor.self, key: $0)
+            let saved: [ProviderDescriptor] = try preferences.allKeys(withPrefix: "customProvider.").compactMap { key in
+                guard let descriptor = try preferences.readCodable(ProviderDescriptor.self, key: key) else { return nil }
+                try validateCustom(descriptor)
+                guard key == "customProvider.\(descriptor.id.rawValue)" else { throw SharedSettingsError.invalidIdentifier }
+                return descriptor
             }
             lock.lock(); defer { lock.unlock() }
             providers = providers.filter { !$0.key.rawValue.hasPrefix("ai.custom.") }
