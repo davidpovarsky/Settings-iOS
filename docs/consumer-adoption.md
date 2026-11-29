@@ -14,20 +14,22 @@ Only selection metadata is Codable. A resolved connection is transient and redac
 
 ## Package and signing integration
 
-Use a pinned checkout containing **both** local packages:
+The repository root publishes both existing implementations as SwiftPM products. Remote consumers should pin an exact reviewed commit that includes this root manifest:
 
 ```swift
-// In the consumer's Package.swift, using its actual vendor checkout location:
+// In the consumer's Package.swift:
 dependencies: [
-    .package(path: "Vendor/Settings-iOS/SharedSettingsKit"),
-    .package(path: "Vendor/Settings-iOS/Integrations/ITorahSharedAccountAdapter")
+    .package(url: "https://github.com/davidpovarsky/Settings-iOS.git",
+             revision: "<reviewed-full-commit-sha>")
 ]
 // Add both products to the existing host target, not to every extension:
-// .product(name: "SharedSettingsKit", package: "SharedSettingsKit")
-// .product(name: "ITorahSharedAccountAdapter", package: "ITorahSharedAccountAdapter")
+// .product(name: "SharedSettingsKit", package: "Settings-iOS")
+// .product(name: "ITorahSharedAccountAdapter", package: "Settings-iOS")
 ```
 
-In Xcode projects, add those two directories as local packages and link their products to the existing host target. This repository contains nested packages; a plain remote SwiftPM dependency on its repository root does not select the nested adapter package.
+In Xcode projects, add that repository with the **Revision** requirement and link these two products only to the participating host target. Do not point a sibling app at an unpushed revision or a moving release branch. The root manifest references the existing source directories; it introduces no copied SDK or parallel implementation.
+
+The nested `SharedSettingsKit/Package.swift` and `Integrations/ITorahSharedAccountAdapter/Package.swift` remain compatible with local package development. A local integration checkout can instead add those two package directories, preserving their relative layout. Choose the root dependency or the nested dependencies for a host; do not add both forms to one target.
 
 For the separate shared Keychain group used by iTorah Settings, preserve existing capabilities and add the following only to actual participating targets:
 
@@ -114,7 +116,7 @@ The host and MiniApps already declare `group.com.itorah.shared`, but their expli
 
 ### Maktabah / ChavrusaText / Otzaria native
 
-Observed current worktree: `C:\Users\DAVID\Code\Maktabah-unified-study-layouts-20261129`, branch `codex/unified-study-layouts-20261129`, SHA `5d41493305bca679ecdbec5aa006ea8ca90f4765`, clean and matching remote at inspection. The current source has a concurrent product owner.
+Observed current worktree: `C:\Users\DAVID\Code\Maktabah-unified-study-layouts-20261129`, branch `codex/unified-study-layouts-20261129`. The initial inspected SHA `5d41493305bca679ecdbec5aa006ea8ca90f4765` advanced to `394bf069865ee358b54b8b9e7445d61e3e895842`, clean and matching remote at the subsequent check. The current source has a concurrent product owner. The first shared-account candidate is therefore prepared on an isolated branch from the latter exact revision, without mutating that active branch or its pinned `Vendor` tree.
 
 Exact existing connection seams:
 
@@ -176,7 +178,7 @@ These are separate adoption decisions, not additional proof of the three hosts a
 
 ## Required acceptance and evidence
 
-The package tests exercise the actual SharedSettingsKit account store with an instrumented in-memory Keychain backend: explicit selection, same-origin normalization, different-host/port rejection, missing account and absent selection without defaults, provider mismatch, legacy nonmigration, storage errors, deletion and origin changes, OAuth client/scope/expiry, invalid decoded selection and redaction. The root release owner executes the package once after merging the matching SDK changes; source authorship alone is not a passing result.
+The package tests exercise the actual SharedSettingsKit account store with an instrumented in-memory Keychain backend: explicit selection, same-origin normalization, different-host/port rejection, missing account and absent selection without defaults, provider mismatch, legacy nonmigration, storage errors, deletion and origin changes, OAuth client/scope/expiry, invalid decoded selection and redaction. The root native executor reports 45 core tests and 19 adapter tests passed on Mac/Xcode 27 at integrated source `d016266`. The new repository-root manifest still needs its own package-resolution/test check after integration; earlier nested-package results do not establish a new consumer's build or signing.
 
 For each adopted host, record its exact source SHA and the narrow downstream diff. Run its existing private-key/metadata/migration/context-isolation tests plus the new shared-source path. Then install two separately signed participating apps, confirm real App Group and Keychain entitlements, and prove read/update/delete across them using disposable accounts. Reopen each app and verify selected account/model/origin remain correct. Check locked/unavailable storage and confirm no fallback. Preserve original credentials and test returning to original-host mode.
 
