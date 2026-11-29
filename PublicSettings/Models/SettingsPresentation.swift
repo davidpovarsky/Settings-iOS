@@ -14,6 +14,7 @@ struct CredentialAccountSummary: Identifiable, Hashable {
     var isDefault: Bool
     var modifiedAt: Date?
     var endpoint: String
+    var requiresEndpointConfirmation = false
 }
 
 struct DiagnosticPresentation: Identifiable {

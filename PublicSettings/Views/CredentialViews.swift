@@ -16,7 +16,7 @@ struct ProviderDetailView: View {
             if provider.id != .appleMaps {
                 Section("Accounts") {
                     ForEach(accounts) { account in
-                        SLink(account.displayName, icon: "key.fill", status: account.isDefault ? "Default" : "") {
+                        SLink(account.displayName, icon: "key.fill", status: account.requiresEndpointConfirmation ? "Endpoint Approval Required" : account.isDefault ? "Default" : "") {
                             CredentialAccountView(provider: provider, initialAccount: account)
                         }
                         .accessibilityIdentifier("account.\(account.id)")
@@ -70,6 +70,7 @@ struct CredentialAccountView: View {
     @State private var secret: String?
     @State private var isBusy = false
     @State private var showingEditor = false
+    @State private var showingLegacyApproval = false
     @State private var showingDelete = false
     @State private var alert: SettingsAlert?
     @State private var operation: Task<Void, Never>?
@@ -82,8 +83,16 @@ struct CredentialAccountView: View {
 
     var body: some View {
         CustomList(title: account.displayName) {
-            Section("Credential") {
+            Section {
                 SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                if account.requiresEndpointConfirmation {
+                    SLabel("Status", status: "Endpoint Approval Required")
+                    Button("Approve Existing Key Endpoint") {
+                        concealSecret()
+                        showingLegacyApproval = true
+                    }
+                    .accessibilityIdentifier("credential.confirmLegacyEndpoint")
+                }
                 LabeledContent("API Key") {
                     Text(secret ?? "••••••••")
                         .font(.system(.body, design: .monospaced))
@@ -91,29 +100,37 @@ struct CredentialAccountView: View {
                         .privacySensitive()
                         .accessibilityLabel(secret == nil ? String(localized: "Hidden API key") : String(localized: "Revealed API key"))
                 }
-                Button {
-                    if secret != nil { concealSecret() } else { reveal() }
-                } label: {
-                    Label(LocalizedStringKey(secret == nil ? "Reveal Key" : "Hide Key"), systemImage: secret == nil ? "eye" : "eye.slash")
+                if !account.requiresEndpointConfirmation {
+                    Button {
+                        if secret != nil { concealSecret() } else { reveal() }
+                    } label: {
+                        Label(LocalizedStringKey(secret == nil ? "Reveal Key" : "Hide Key"), systemImage: secret == nil ? "eye" : "eye.slash")
+                    }
+                    .accessibilityIdentifier("credential.reveal")
                 }
-                .accessibilityIdentifier("credential.reveal")
                 Button("Replace Key or Edit Account") {
                     concealSecret()
                     showingEditor = true
                 }
                 .accessibilityIdentifier("credential.edit")
+            } header: {
+                Text("Credential")
             } footer: {
                 Text("Authentication is required to reveal, change or delete a credential. Revealed keys are hidden when you leave this screen or the app becomes inactive.")
             }
 
-            Section("Approved Endpoint") {
-                Text(account.endpoint)
+            Section {
+                Text(account.endpoint.isEmpty ? String(localized: "No Endpoint Selected") : account.endpoint)
                     .font(.callout)
                     .textSelection(.enabled)
                     .environment(\.layoutDirection, .leftToRight)
                     .accessibilityIdentifier("credential.endpoint")
+            } header: {
+                Text(LocalizedStringKey(account.requiresEndpointConfirmation ? "Endpoint to Review" : "Approved Endpoint"))
             } footer: {
-                Text("This credential is bound to this HTTPS origin. Changing the endpoint requires your explicit approval and authentication.")
+                Text(LocalizedStringKey(account.requiresEndpointConfirmation
+                     ? "This key was saved before endpoint binding was available. Review and approve its server before any app uses it."
+                     : "This credential is bound to this HTTPS origin. Changing the endpoint requires your explicit approval and authentication."))
             }
 
             Section {
@@ -125,8 +142,9 @@ struct CredentialAccountView: View {
                 } label: {
                     Label("Test Connection", systemImage: "network")
                 }
+                .disabled(account.requiresEndpointConfirmation)
                 .accessibilityIdentifier("credential.test")
-                if account.isDefault {
+                if account.isDefault && !account.requiresEndpointConfirmation {
                     SLabel("Default Account", icon: "checkmark.circle.fill", status: "Selected")
                 } else {
                     Button("Use as Default Account") {
@@ -134,6 +152,7 @@ struct CredentialAccountView: View {
                             try await model.selectDefaultAccount(provider: provider, accountID: account.id)
                         }
                     }
+                    .disabled(account.requiresEndpointConfirmation)
                     .accessibilityIdentifier("credential.default")
                 }
             } footer: {
@@ -154,6 +173,9 @@ struct CredentialAccountView: View {
         .overlay { if isBusy { ProgressView().accessibilityLabel(Text("Authenticating")) } }
         .sheet(isPresented: $showingEditor) {
             NavigationStack { CredentialEditorView(provider: provider, account: account) }
+        }
+        .sheet(isPresented: $showingLegacyApproval) {
+            NavigationStack { LegacyEndpointApprovalView(provider: provider, account: account) }
         }
         .confirmationDialog("Delete This Shared Account?", isPresented: $showingDelete, titleVisibility: .visible) {
             Button("Delete Shared Account", role: .destructive) {
@@ -218,6 +240,114 @@ struct CredentialAccountView: View {
         operation = nil
         showingDelete = false
         showingEditor = false
+        showingLegacyApproval = false
+    }
+}
+
+/// Approves a retained legacy key without retrieving that key into any UI state.
+struct LegacyEndpointApprovalView: View {
+    @EnvironmentObject private var model: SettingsModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
+    let provider: ProviderDescriptor
+    let account: CredentialAccountSummary
+    @State private var accountName = ""
+    @State private var endpoint = ""
+    @State private var approvingEndpoint = false
+    @State private var isSaving = false
+    @State private var alert: SettingsAlert?
+    @State private var saveTask: Task<Void, Never>?
+
+    var body: some View {
+        CustomList(title: "Approve Existing Key Endpoint") {
+            Section {
+                SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                TextField("Account Name", text: $accountName)
+                    .accessibilityIdentifier("legacy.accountName")
+            } footer: {
+                Text("Your existing key stays in the Keychain. It will be preserved while the approved server is recorded and verified.")
+            }
+            Section {
+                TextField("HTTPS Base URL", text: $endpoint)
+                    .keyboardType(.URL)
+                    .textContentType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .environment(\.layoutDirection, .leftToRight)
+                    .accessibilityIdentifier("legacy.endpoint")
+                if let defaultURL = provider.defaultBaseURL {
+                    Button("Use Provider Default") { endpoint = defaultURL.absoluteString }
+                }
+            } header: {
+                Text("Service Endpoint")
+            } footer: {
+                Text("Check the server where this existing key was issued. A suggested provider address is not approved until you confirm it.")
+            }
+        }
+        .disabled(isSaving)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") {
+                    saveTask?.cancel()
+                    dismiss()
+                }
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Continue") { prepareApproval() }
+                    .disabled(accountName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || endpoint.isEmpty || isSaving)
+                    .accessibilityIdentifier("legacy.continue")
+            }
+        }
+        .overlay { if isSaving { ProgressView().accessibilityLabel(Text("Saving")) } }
+        .confirmationDialog("Approve This Service Endpoint?", isPresented: $approvingEndpoint, titleVisibility: .visible) {
+            Button("Approve Existing Key") { approve() }
+                .accessibilityIdentifier("legacy.approve")
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(String(format: NSLocalizedString("Endpoint Approval Message", comment: "Approved HTTPS service endpoint"), endpoint))
+        }
+        .settingsAlert($alert)
+        .onAppear {
+            accountName = account.displayName
+            endpoint = model.effectiveEndpoint(for: provider, accountID: account.id)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { approvingEndpoint = false }
+            if phase == .background { saveTask?.cancel() }
+        }
+        .onDisappear { saveTask?.cancel() }
+        .accessibilityIdentifier("screen.legacyEndpointApproval")
+    }
+
+    private func prepareApproval() {
+        endpoint = endpoint.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let parts = URLComponents(string: endpoint), parts.scheme?.lowercased() == "https",
+              let host = parts.host, !host.isEmpty,
+              parts.user == nil, parts.password == nil, parts.query == nil, parts.fragment == nil else {
+            alert = SettingsAlert(message: String(localized: "Enter a valid HTTPS URL without credentials, query parameters or fragments."))
+            return
+        }
+        approvingEndpoint = true
+    }
+
+    private func approve() {
+        guard !isSaving else { return }
+        isSaving = true
+        saveTask = Task { @MainActor in
+            defer { isSaving = false }
+            do {
+                try await model.confirmLegacyEndpoint(provider: provider, accountID: account.id,
+                                                      accountName: accountName, endpoint: endpoint)
+                guard !Task.isCancelled else { return }
+                model.refresh()
+                dismiss()
+            } catch is CancellationError {
+                // Cancelling or backgrounding preserves the existing account.
+            } catch {
+                guard !Task.isCancelled, scenePhase == .active else { return }
+                alert = SettingsAlert(message: error.localizedDescription)
+            }
+        }
     }
 }
 
@@ -243,7 +373,7 @@ struct CredentialEditorView: View {
 
     var body: some View {
         CustomList(title: account == nil ? "Add Account" : "Edit Account") {
-            Section("Account") {
+            Section {
                 TextField("Account Name", text: $accountName)
                     .textContentType(.nickname)
                     .accessibilityIdentifier("credential.name")
@@ -252,10 +382,12 @@ struct CredentialEditorView: View {
                     .autocorrectionDisabled()
                     .privacySensitive()
                     .accessibilityIdentifier("credential.secret")
+            } header: {
+                Text("Account")
             } footer: {
                 Text(LocalizedStringKey(account == nil ? "Choose a name that distinguishes this account, such as Personal or Work." : "Enter the new key to save this account. Existing keys are never filled into this form."))
             }
-            Section("Service Endpoint") {
+            Section {
                 TextField("HTTPS Base URL", text: $endpoint)
                     .keyboardType(.URL)
                     .textContentType(.URL)
@@ -266,6 +398,8 @@ struct CredentialEditorView: View {
                 if let defaultURL = provider.defaultBaseURL {
                     Button("Use Provider Default") { endpoint = defaultURL.absoluteString }
                 }
+            } header: {
+                Text("Service Endpoint")
             } footer: {
                 Text("Only approve an endpoint you trust. Apps may send this credential to the HTTPS origin shown here. Usernames, passwords, query parameters and fragments are not allowed in the URL.")
             }

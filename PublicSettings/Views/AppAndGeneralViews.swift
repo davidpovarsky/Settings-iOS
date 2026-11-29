@@ -57,13 +57,15 @@ struct AppDetailView: View {
             Section {
                 Placard(title: app.displayName, icon: app.iconSymbol, description: app.summary, isVisible: $showingTitle)
             }
-            Section("Shared Settings") {
+            Section {
                 SLabel("Connection", icon: "network", status: model.appStatus(app))
                 if let lastSeen = model.appLastSeen(app) {
                     LabeledContent("Last Seen") {
                         Text(lastSeen, format: .dateTime.day().month().year().hour().minute())
                     }
                 }
+            } header: {
+                Text("Shared Settings")
             } footer: {
                 Text("Connection records confirm that an app has accessed the shared container. Each app must also verify its Keychain access before using a credential.")
             }
@@ -195,16 +197,20 @@ struct SecuritySettingsView: View {
                 Text(LocalizedStringKey(model.credentialProtectionDescription))
                     .foregroundStyle(.secondary)
             }
-            Section("App Access") {
+            Section {
                 SLink("Apps", icon: "square.grid.2x2.fill") { AppsView() }
+            } header: {
+                Text("App Access")
             } footer: {
                 Text("Only apps signed with the permitted Keychain access group can use these credentials. App Group preferences do not grant Keychain access by themselves.")
             }
             Section("When You Leave the App") {
                 Text("Revealed credentials and unsaved key fields are cleared when the app becomes inactive. Revealed keys also hide automatically after 30 seconds.")
             }
-            Section("Removing Access") {
+            Section {
                 SLink("Accounts & API Keys", icon: "key.fill") { AccountsView() }
+            } header: {
+                Text("Removing Access")
             } footer: {
                 Text("Delete a shared account here to remove its saved credential from this device. To revoke a key or end a provider session, use that provider's account controls.")
             }
