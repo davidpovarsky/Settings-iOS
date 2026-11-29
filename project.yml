@@ -1,0 +1,111 @@
+name: iTorahSettings
+options:
+  bundleIdPrefix: com.itorah
+  deploymentTarget:
+    iOS: "26.2"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  knownRegions: [en, he, Base]
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: NA6HPWARQ2
+    CURRENT_PROJECT_VERSION: "1801"
+    MARKETING_VERSION: "1.1.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CLANG_ENABLE_MODULES: YES
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_EMIT_LOC_STRINGS: YES
+  configs:
+    Debug:
+      ENABLE_TESTABILITY: YES
+packages:
+  SharedSettingsKit:
+    path: SharedSettingsKit
+targets:
+  iTorahSettings:
+    type: application
+    platform: iOS
+    sources:
+      - path: PublicSettings
+        excludes: [Info.plist, iTorahSettings.entitlements]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings
+        PRODUCT_NAME: iTorahSettings
+        INFOPLIST_FILE: PublicSettings/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
+    dependencies:
+      - package: SharedSettingsKit
+    preBuildScripts:
+      - name: Verify public distribution boundary
+        path: scripts/verify-public-target.sh
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - $(SRCROOT)/scripts/verify-public-target.py
+          - $(SRCROOT)/project.yml
+          - $(SRCROOT)/PublicSettings
+          - $(SRCROOT)/SharedSettingsKit/Sources
+        outputFiles: []
+  SharingPeer:
+    type: application
+    platform: iOS
+    sources: [Examples/SharingPeer]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.qa.peer
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Sharing Peer QA
+        INFOPLIST_KEY_SharedKeychainAccessGroup: $(AppIdentifierPrefix)com.itorah.shared.credentials
+        INFOPLIST_KEY_SharedAppGroup: group.com.itorah.shared
+        CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: SharedSettingsKit
+  PublicSettingsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [PublicSettingsTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: iTorahSettings
+      - package: SharedSettingsKit
+  PublicSettingsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PublicSettingsUITests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: iTorahSettings
+    dependencies:
+      - target: iTorahSettings
+      - target: SharingPeer
+schemes:
+  iTorahSettings:
+    build:
+      targets:
+        iTorahSettings: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PublicSettingsTests
+        - PublicSettingsUITests
+      gatherCoverageData: false
+    archive:
+      config: Release
+  SharingPeer:
+    build:
+      targets:
+        SharingPeer: [testing, running]
+    run:
+      config: Debug

@@ -1,3 +1,21 @@
+# iTorah Settings
+
+The public iTorah account/settings app uses **iTorahSettings.xcodeproj**, scheme
+**iTorahSettings**. Open that project for development or distribution.
+
+- [Public product and release boundary](docs/public-distribution.md)
+- [Secure shared accounts and migration](docs/shared-accounts.md)
+- [Original-component comparison and visual acceptance](docs/ui-parity.md)
+- [Consumer adoption and existing app contracts](docs/consumer-adoption.md)
+
+The original system-settings research app is retained as **SettingsLab** in
+Preferences.xcodeproj. It uses private APIs and is excluded from public archives.
+It does not have access to the production shared credentials group.
+
+---
+
+## Upstream project history
+
 # Settings-iOS
 A **work-in-progress** recreation of the iOS & iPadOS Settings app (Preferences.app).
 

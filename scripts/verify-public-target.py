@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Fail closed on private runtime imports, Lab source membership and unsafe metadata.
+
+Source checks are an enforceable regression gate, not a substitute for Apple review.
+Use --app on the exported app to inspect linked frameworks, binary strings, signed
+entitlements, and the embedded provisioning profile before distributing it.
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import json
+import plistlib
+import re
+import subprocess
+from pathlib import Path
+
+FORBIDDEN = (
+    r"/System/Library/(?:PrivateFrameworks|PreferenceBundles)",
+    r"/private/var/containers/Shared/SystemGroup",
+    r"\b(?:dlopen|dlsym|NSClassFromString|NSSelectorFromString|MGCopyAnswer)\s*\(",
+    r"MobileGestalt|PosterBoard(?:UI)?Services|SpringBoardUIServices|PhotosUIPrivate",
+    r"\b(?:PRSService|PRSExternalSystemService|PRUISModalController|PFPosterMediaURLImage)\b",
+    r"\b(?:AKProximityAuthViewController|HLPHelpViewController|PSFooterHyperlinkView)\b",
+    r"SBSApplicationShortcutSystemPrivateIcon|initWithSBSApplicationShortcutIcon",
+    r"ps_synchronousIconWith|prefs:|App-Prefs:",
+    r"com\.apple\.(?:posterboard|posterboardservices)|mach-lookup\.global-name",
+)
+ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
+                   "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog"}
+
+
+def source_check(root: Path) -> dict:
+    failures = []
+    files = sorted([*root.joinpath("PublicSettings").rglob("*.swift"),
+                    *root.joinpath("SharedSettingsKit/Sources").rglob("*.swift")])
+    if not files:
+        failures.append("Public sources are missing")
+    for file in files:
+        if file.is_symlink():
+            failures.append(f"Source symlink is forbidden: {file.relative_to(root)}")
+        text = file.read_text()
+        # Comments remain checked: no dormant private-code fragments in shipping sources.
+        for pattern in FORBIDDEN:
+            if re.search(pattern, text):
+                failures.append(f"{file.relative_to(root)}: prohibited dependency {pattern}")
+        for module in re.findall(r"(?m)^\s*(?:@preconcurrency\s+)?import\s+(\w+)", text):
+            if module not in ALLOWED_IMPORTS:
+                failures.append(f"Unreviewed module {module}: {file.relative_to(root)}")
+    config = root.joinpath("project.yml").read_text()
+    production = config.split("  iTorahSettings:\n", 1)[1].split("  SharingPeer:\n", 1)[0]
+    if "path: PublicSettings" not in production or "Preferences" in production:
+        failures.append("Production target must only compile PublicSettings and SharedSettingsKit")
+    if "SWIFT_OBJC_BRIDGING_HEADER" in production or "OTHER_LDFLAGS" in production:
+        failures.append("Unreviewed bridging header/linker flags in public target")
+    plist = plistlib.loads(root.joinpath("PublicSettings/Info.plist").read_bytes())
+    if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
+        failures.append("ATS arbitrary-loads exception is not permitted")
+    ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
+    if set(ent) != {"com.apple.security.application-groups", "keychain-access-groups"}:
+        failures.append("Unreviewed production entitlement")
+    if ent.get("com.apple.security.application-groups") != ["group.com.itorah.shared"]:
+        failures.append("Wrong App Group")
+    if ent.get("keychain-access-groups") != ["$(AppIdentifierPrefix)com.itorah.shared.credentials"]:
+        failures.append("Wrong Keychain group; must use the provisioning AppIdentifierPrefix")
+    if plist.get("SharedKeychainAccessGroup") != "$(AppIdentifierPrefix)com.itorah.shared.credentials":
+        failures.append("SDK access group does not match entitlements")
+    if failures:
+        raise ValueError("\n".join(failures))
+    return {"source_gate": "passed", "swift_files": len(files), "lab_sources_in_public_spec": 0}
+
+
+def run(command: list[str]) -> bytes:
+    result = subprocess.run(command, capture_output=True)
+    if result.returncode:
+        raise ValueError(f"{command[0]} verification failed with status {result.returncode}")
+    return result.stdout
+
+
+def app_check(app: Path) -> dict:
+    info = plistlib.loads(app.joinpath("Info.plist").read_bytes())
+    if info.get("CFBundleIdentifier") != "com.itorah.settings":
+        raise ValueError("Unexpected app bundle identifier")
+    executable = app / info["CFBundleExecutable"]
+    run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)])
+    signed = plistlib.loads(run(["/usr/bin/codesign", "--display", "--entitlements", "-", "--xml", str(app)]))
+    # openssl cms is read-only and does not import certificates into the login keychain.
+    profile = plistlib.loads(run(["/usr/bin/openssl", "cms", "-verify", "-inform", "DER", "-in",
+                                 str(app / "embedded.mobileprovision"), "-noverify"]))
+    allowed = profile["Entitlements"]
+    group = info.get("SharedKeychainAccessGroup", "")
+    if not group or "$" in group or group not in signed.get("keychain-access-groups", []):
+        raise ValueError("Built SDK group does not match signed Keychain entitlements")
+    if not any(fnmatch.fnmatchcase(group, x) for x in allowed.get("keychain-access-groups", [])):
+        raise ValueError("Provisioning profile does not authorize the Keychain group")
+    shared = "group.com.itorah.shared"
+    if shared not in signed.get("com.apple.security.application-groups", []) or shared not in allowed.get("com.apple.security.application-groups", []):
+        raise ValueError("App Group is absent from signed app/profile")
+    if signed.get("get-task-allow") or allowed.get("get-task-allow"):
+        raise ValueError("Distribution app must not enable debugging")
+    linked = run(["/usr/bin/otool", "-L", str(executable)]).decode()
+    if "/PrivateFrameworks/" in linked:
+        raise ValueError("A linked private framework remains")
+    strings = run(["/usr/bin/strings", "-a", str(executable)]).decode(errors="replace")
+    for pattern in FORBIDDEN:
+        if re.search(pattern, strings):
+            raise ValueError(f"Prohibited binary string: {pattern}")
+    # These debug entrypoints must never survive a production archive.
+    if "--sharing-write" in strings or "--ui-parity-reference" in strings:
+        raise ValueError("Debug-only QA entrypoints remain in Release")
+    if list(app.glob("**/SharingPeer.app")):
+        raise ValueError("QA peer must not be embedded in distribution")
+    return {"binary_gate": "passed", "bundle": info["CFBundleIdentifier"],
+            "version": info["CFBundleShortVersionString"], "build": info["CFBundleVersion"],
+            "app_group": shared, "keychain_group": group, "profile_uuid": profile["UUID"],
+            "profile_expiry": str(profile["ExpirationDate"])}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--app", type=Path)
+    args = parser.parse_args()
+    try:
+        receipt = source_check(args.root)
+        if args.app:
+            receipt.update(app_check(args.app))
+        print(json.dumps(receipt, indent=2))
+    except (ValueError, KeyError, FileNotFoundError, IndexError) as error:
+        raise SystemExit(f"Public distribution gate FAILED: {error}")
