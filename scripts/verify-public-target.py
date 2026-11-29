@@ -13,6 +13,7 @@ import json
 import plistlib
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 FORBIDDEN = (
@@ -28,6 +29,61 @@ FORBIDDEN = (
 )
 ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
                    "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog"}
+
+
+def write_input_list(root: Path) -> None:
+    """Declare every read to Xcode; parent-directory inputs are not recursive."""
+    paths = []
+    for relative in ("PublicSettings", "SharedSettingsKit/Sources"):
+        directory = root / relative
+        paths.extend([directory, *directory.rglob("*")])
+    entries = sorted({"$(SRCROOT)/" + str(p.relative_to(root)) for p in paths})
+    (root / "scripts/public-target-inputs.xcfilelist").write_text("\n".join(entries) + "\n")
+
+
+def project_check(root: Path) -> dict:
+    """Inspect the actual PBX source phase, not just the generator specification."""
+    if sys.platform != "darwin":
+        return {"generated_project_gate": "requires_macos"}
+    project = root / "iTorahSettings.xcodeproj/project.pbxproj"
+    data = json.loads(run(["/usr/bin/plutil", "-convert", "json", "-o", "-", str(project)]))
+    objects = data["objects"]
+    targets = [v for v in objects.values() if v.get("isa") == "PBXNativeTarget"
+               and v.get("name") == "iTorahSettings"]
+    if len(targets) != 1:
+        raise ValueError("Expected exactly one public application target")
+    target = targets[0]
+    resolved = {}
+
+    def visit(identifier: str, parent: Path) -> None:
+        obj = objects[identifier]
+        tree = obj.get("sourceTree", "<group>")
+        path = Path(obj.get("path", ""))
+        if tree == "<group>":
+            path = parent / path
+        elif tree == "SOURCE_ROOT":
+            path = Path(path)
+        else:
+            return
+        resolved[identifier] = path.as_posix()
+        for child in obj.get("children", []):
+            visit(child, path)
+
+    visit(objects[data["rootObject"]]["mainGroup"], Path())
+    compiled = []
+    for phase_id in target["buildPhases"]:
+        phase = objects[phase_id]
+        if phase["isa"] == "PBXSourcesBuildPhase":
+            compiled.extend(resolved[objects[b]["fileRef"]] for b in phase.get("files", []))
+    expected = {str(p.relative_to(root)) for p in (root / "PublicSettings").rglob("*.swift")}
+    if set(compiled) != expected or len(compiled) != len(expected):
+        raise ValueError("Generated production source phase differs from the reviewed PublicSettings sources")
+    if target.get("dependencies"):
+        raise ValueError("Production target must not depend on Lab or QA targets")
+    products = [objects[p].get("productName") for p in target.get("packageProductDependencies", [])]
+    if products != ["SharedSettingsKit"]:
+        raise ValueError("Unreviewed production package dependency")
+    return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 
 
 def source_check(root: Path) -> dict:
@@ -67,7 +123,8 @@ def source_check(root: Path) -> dict:
         failures.append("SDK access group does not match entitlements")
     if failures:
         raise ValueError("\n".join(failures))
-    return {"source_gate": "passed", "swift_files": len(files), "lab_sources_in_public_spec": 0}
+    return {"source_gate": "passed", "swift_files": len(files), "lab_sources_in_public_spec": 0,
+            **project_check(root)}
 
 
 def run(command: list[str]) -> bytes:
@@ -120,8 +177,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--app", type=Path)
+    parser.add_argument("--write-input-list", action="store_true")
     args = parser.parse_args()
     try:
+        if args.write_input_list:
+            write_input_list(args.root)
+            raise SystemExit(0)
         receipt = source_check(args.root)
         if args.app:
             receipt.update(app_check(args.app))

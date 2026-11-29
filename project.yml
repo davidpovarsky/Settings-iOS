@@ -46,9 +46,11 @@ targets:
         basedOnDependencyAnalysis: false
         inputFiles:
           - $(SRCROOT)/scripts/verify-public-target.py
+          - $(SRCROOT)/scripts/verify-public-target.sh
           - $(SRCROOT)/project.yml
-          - $(SRCROOT)/PublicSettings
-          - $(SRCROOT)/SharedSettingsKit/Sources
+          - $(SRCROOT)/iTorahSettings.xcodeproj/project.pbxproj
+        inputFileLists:
+          - $(SRCROOT)/scripts/public-target-inputs.xcfilelist
         outputFiles: []
   SharingPeer:
     type: application
