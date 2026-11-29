@@ -26,6 +26,7 @@
 "Apps" = "Apps";
 "Authenticating" = "Authenticating";
 "Authentication" = "Authentication";
+"Language and reasoning model APIs." = "Language and reasoning model APIs.";
 "Authentication failed. Please try again." = "Authentication failed. Please try again.";
 "Authentication is required to reveal, change or delete a credential. Revealed keys are hidden when you leave this screen or the app becomes inactive." = "Authentication is required to reveal, change or delete a credential. Revealed keys are hidden when you leave this screen or the app becomes inactive.";
 "Authentication was cancelled. No changes were made." = "Authentication was cancelled. No changes were made.";

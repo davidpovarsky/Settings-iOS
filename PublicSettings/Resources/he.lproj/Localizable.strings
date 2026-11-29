@@ -26,6 +26,7 @@
 "Apps" = "אפליקציות";
 "Authenticating" = "מאמת זהות";
 "Authentication" = "אימות זהות";
+"Language and reasoning model APIs." = "ממשקי API למודלי שפה וחשיבה.";
 "Authentication failed. Please try again." = "האימות נכשל. אפשר לנסות שוב.";
 "Authentication is required to reveal, change or delete a credential. Revealed keys are hidden when you leave this screen or the app becomes inactive." = "נדרש אימות כדי להציג, לשנות או למחוק פרטי גישה. מפתחות מוצגים יוסתרו ביציאה מהמסך או כאשר האפליקציה אינה פעילה.";
 "Authentication was cancelled. No changes were made." = "האימות בוטל. לא בוצעו שינויים.";

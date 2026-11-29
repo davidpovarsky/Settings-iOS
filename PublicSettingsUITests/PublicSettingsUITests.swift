@@ -7,6 +7,7 @@ final class PublicSettingsUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
+        attach(app, "public-main-iphone-en")
         let ai = app.buttons["route.ai"]
         XCTAssertTrue(ai.waitForExistence(timeout: 8))
         ai.tap()
@@ -62,8 +63,39 @@ final class PublicSettingsUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.otherElements["screen.security"].waitForExistence(timeout: 8)
                       || app.collectionViews["screen.security"].exists)
-        XCTAssertTrue(app.staticTexts["אימות"].exists)
+        let authentication = app.staticTexts["אימות זהות"]
+        if !authentication.exists { app.swipeUp() }
+        XCTAssertTrue(authentication.exists)
         attach(app, "hebrew-accessibility-security")
+    }
+
+    func testHebrewAccessibilityComponentParity() {
+        let app = XCUIApplication()
+        for flag in ["--ui-parity-reference", "--ui-parity-current"] {
+            app.launchArguments = [flag, "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            XCTAssertTrue(app.buttons["parity.link"].waitForExistence(timeout: 8))
+            attach(app, "hebrew-accessibility-\(flag)")
+        }
+    }
+
+    func testHebrewTabletSidebarAndComponentParity() {
+        let app = XCUIApplication()
+        for flag in ["--ui-parity-reference", "--ui-parity-current"] {
+            app.launchArguments = [flag, "-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+            app.launch()
+            XCTAssertTrue(app.buttons["parity.link"].waitForExistence(timeout: 8))
+            attach(app, "tablet-hebrew-\(flag)")
+        }
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let apps = app.buttons["route.apps"]
+        XCTAssertTrue(apps.waitForExistence(timeout: 8))
+        attach(app, "tablet-hebrew-main")
+        apps.tap()
+        XCTAssertTrue(app.buttons["app.hanlin"].waitForExistence(timeout: 5))
+        attach(app, "tablet-hebrew-apps-selection")
     }
 
     private func assertLabel(_ element: XCUIElement, equals expected: String, file: StaticString = #filePath, line: UInt = #line) {
