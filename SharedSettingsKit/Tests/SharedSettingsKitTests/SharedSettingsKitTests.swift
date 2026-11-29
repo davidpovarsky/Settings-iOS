@@ -13,7 +13,7 @@ final class SharedSettingsKitTests: XCTestCase {
             backend: inMemoryBackend,
             accessGroup: "test.group"
         )
-        preferencesStore = SharedPreferencesStore(appGroupName: "test.group.shared")
+        preferencesStore = SharedPreferencesStore(userDefaults: UserDefaults(suiteName: "tests.shared." + UUID().uuidString)!)
         preferencesStore.clearAll()
     }
 
@@ -109,8 +109,8 @@ final class SharedSettingsKitTests: XCTestCase {
 
     // MARK: - 5. Provider Registry IDs
 
-    func testProviderRegistry() {
-        let registry = ProviderRegistry.shared
+    func testProviderRegistry() throws {
+        let registry = ProviderRegistry(preferences: preferencesStore)
 
         // Standard AI providers exist
         XCTAssertNotNil(registry.descriptor(for: .openAI))
@@ -135,13 +135,13 @@ final class SharedSettingsKitTests: XCTestCase {
 
         // Custom provider registration
         let customId = ProviderIdentifier.customAI(named: "local-vllm")
-        registry.register(ProviderDescriptor(
+        try registry.registerCustom(ProviderDescriptor(
             id: customId,
             category: .ai,
             displayName: "Local vLLM",
             description: "Self-hosted model server.",
             symbolName: "server.rack",
-            defaultBaseURL: URL(string: "http://192.168.1.50:8000/v1")
+            defaultBaseURL: URL(string: "https://models.example.test/v1")
         ))
 
         XCTAssertNotNil(registry.descriptor(for: customId))

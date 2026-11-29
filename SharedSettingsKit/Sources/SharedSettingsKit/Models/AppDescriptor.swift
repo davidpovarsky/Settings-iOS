@@ -64,10 +64,11 @@ public struct AppDescriptor: Identifiable, Hashable, Codable, Sendable {
         expectedProviders: [.openAI, .tavily]
     )
 
+    /// ChavrusaText is the historical name of this bundle, not a second signed app.
+    /// A future separate app needs its own verified identifier before registration.
     public static let allKnownApps: [AppDescriptor] = [
         .hanlin,
         .pinkha,
-        .chavrusaText,
         .maktabah
     ]
 }
