@@ -1,0 +1,862 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E62F0BECAD51D29EB94D34C /* SharingPeerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231F055AEECBC2E27D810A09 /* SharingPeerApp.swift */; };
+		1570EBE3E8243F4C429B76EB /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 890175E65556A949000C252F /* SharedSettingsKit */; };
+		33D5E5E97BC523317CEAF9CA /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = C305B689D998C736E7740152 /* SharedSettingsKit */; };
+		367D9CFE89C1952FDAFF36CB /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 440601623EC272179FA2C6E3 /* SharedSettingsKit */; };
+		3AE98AA42B9702272A8F82E3 /* ProviderValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */; };
+		3E4CE1B584473CB5A100CE82 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F829E556434B8CF068255879 /* InfoPlist.strings */; };
+		3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 295330806318A8BFBAA65455 /* Localizable.strings */; };
+		494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */; };
+		49FC9A331EFE63805DBE59DF /* PublicSettingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */; };
+		569CC2B149601805BEF0E07C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD0D1C7436981696E7E9C1A /* ContentView.swift */; };
+		6A600AA5631AA4D88F55AE52 /* PublicSettingsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */; };
+		6FB7B74AD9C7634220BA9CBA /* ProviderValidationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9C2568E7DEE1EB17B58B6C /* ProviderValidationService.swift */; };
+		6FF1A3B5FBD1CA2B676AD1BF /* SettingsPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4674ABB7F2E753B95CF0BA /* SettingsPresentation.swift */; };
+		7AC77DC6A3DD7E618BE06306 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */; };
+		833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 846573D95F45BC53793578C2 /* BrandAssets.xcassets */; };
+		862D037FEFD5AB454D326E00 /* SettingsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB369EC9CC2242267EB284E5 /* SettingsComponents.swift */; };
+		916AA05761FD059EB13BCE7A /* OriginalComponentReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C24CF58D480AAAA9C968BC3 /* OriginalComponentReference.swift */; };
+		9A3C505A9D499E9FBE9E0310 /* AppAndGeneralViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */; };
+		B4B999FA59060CAE168A8A88 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D4DA5C45F320CAEDE70C42 /* SettingsModel.swift */; };
+		BE12496EB82B5B3A01EB894B /* SharingProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = C22B68822E377C08EA43D22C /* SharingProbe.swift */; };
+		FDE6482298E4EF71C57AAFA0 /* CredentialViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B82337D45285CBE66C9DA805 /* CredentialViews.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6AD03AF1348B81587F4206F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9D29F1A92952AA843F5886B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 57CB4E7289476A2B32EDCB51;
+			remoteInfo = SharingPeer;
+		};
+		89DF2CE89AAFB4C34FBDA400 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9D29F1A92952AA843F5886B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD81ED0EA3091FABCD32C0B0;
+			remoteInfo = iTorahSettings;
+		};
+		B253CE85914AEEA355A85FC1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9D29F1A92952AA843F5886B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AD81ED0EA3091FABCD32C0B0;
+			remoteInfo = iTorahSettings;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricSecurityService.swift; sourceTree = "<group>"; };
+		231F055AEECBC2E27D810A09 /* SharingPeerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharingPeerApp.swift; sourceTree = "<group>"; };
+		39BB77B49B7E5B774F1ACF05 /* iTorahSettings.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iTorahSettings.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3CB75C30C73E24ADE8EB1F83 /* PublicSettingsTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PublicSettingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicSettingsApp.swift; sourceTree = "<group>"; };
+		53AE59AC90BE0AC0DAD8097D /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		5F3BBE9C5D1CE8069363F3C1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6D015211EA473BBB0659DD3F /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
+		788979F0B59CE11CE36A2C13 /* SharedSettingsKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SharedSettingsKit; path = SharedSettingsKit; sourceTree = SOURCE_ROOT; };
+		7C24CF58D480AAAA9C968BC3 /* OriginalComponentReference.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OriginalComponentReference.swift; sourceTree = "<group>"; };
+		7E9DD12C2731EF5EE78D0834 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		846573D95F45BC53793578C2 /* BrandAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = BrandAssets.xcassets; sourceTree = "<group>"; };
+		848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAndGeneralViews.swift; sourceTree = "<group>"; };
+		9F9C2568E7DEE1EB17B58B6C /* ProviderValidationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderValidationService.swift; sourceTree = "<group>"; };
+		AB369EC9CC2242267EB284E5 /* SettingsComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsComponents.swift; sourceTree = "<group>"; };
+		ADB2CD872C8ED2A4C917991C /* SharingPeer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SharingPeer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1D4DA5C45F320CAEDE70C42 /* SettingsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsModel.swift; sourceTree = "<group>"; };
+		B82337D45285CBE66C9DA805 /* CredentialViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CredentialViews.swift; sourceTree = "<group>"; };
+		C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderValidationTests.swift; sourceTree = "<group>"; };
+		C22B68822E377C08EA43D22C /* SharingProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharingProbe.swift; sourceTree = "<group>"; };
+		CD4674ABB7F2E753B95CF0BA /* SettingsPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPresentation.swift; sourceTree = "<group>"; };
+		DAD0D1C7436981696E7E9C1A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicSettingsUITests.swift; sourceTree = "<group>"; };
+		F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		FD71383451C11E23ED0916E0 /* PublicSettingsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PublicSettingsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D87BE1F47958948ACF6E25E2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				367D9CFE89C1952FDAFF36CB /* SharedSettingsKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E8C820539B921CAF9E87F71E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1570EBE3E8243F4C429B76EB /* SharedSettingsKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F079894452543DC457DC5740 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33D5E5E97BC523317CEAF9CA /* SharedSettingsKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03B62E6231BD52B3CA959A5A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */,
+				9F9C2568E7DEE1EB17B58B6C /* ProviderValidationService.swift */,
+				B1D4DA5C45F320CAEDE70C42 /* SettingsModel.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		535D23C3D15985E88CFAE81C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F829E556434B8CF068255879 /* InfoPlist.strings */,
+				295330806318A8BFBAA65455 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		64BD21F0C120A99401557A57 /* Testing */ = {
+			isa = PBXGroup;
+			children = (
+				7C24CF58D480AAAA9C968BC3 /* OriginalComponentReference.swift */,
+				C22B68822E377C08EA43D22C /* SharingProbe.swift */,
+			);
+			path = Testing;
+			sourceTree = "<group>";
+		};
+		6A3859DCEE03691268ACE90F /* SharingPeer */ = {
+			isa = PBXGroup;
+			children = (
+				231F055AEECBC2E27D810A09 /* SharingPeerApp.swift */,
+			);
+			path = SharingPeer;
+			sourceTree = "<group>";
+		};
+		735A60E83968C9FCC5AB0A13 = {
+			isa = PBXGroup;
+			children = (
+				F08249E8974106999F1E049F /* Examples */,
+				C1452C2A2C00A17E94D4A686 /* Packages */,
+				DF82C8591E06A1A070672273 /* PublicSettings */,
+				C368AC6E1705EDBDE39F5028 /* PublicSettingsTests */,
+				EE60F8AEB7898AEA5C8B01EE /* PublicSettingsUITests */,
+				9EB9401DB58177C2AC5695B9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9EB9401DB58177C2AC5695B9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				39BB77B49B7E5B774F1ACF05 /* iTorahSettings.app */,
+				3CB75C30C73E24ADE8EB1F83 /* PublicSettingsTests.xctest */,
+				FD71383451C11E23ED0916E0 /* PublicSettingsUITests.xctest */,
+				ADB2CD872C8ED2A4C917991C /* SharingPeer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C1452C2A2C00A17E94D4A686 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				788979F0B59CE11CE36A2C13 /* SharedSettingsKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		C2417BC32EE42F56E11AF51E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				AB369EC9CC2242267EB284E5 /* SettingsComponents.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C368AC6E1705EDBDE39F5028 /* PublicSettingsTests */ = {
+			isa = PBXGroup;
+			children = (
+				C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */,
+			);
+			path = PublicSettingsTests;
+			sourceTree = "<group>";
+		};
+		DF82C8591E06A1A070672273 /* PublicSettings */ = {
+			isa = PBXGroup;
+			children = (
+				846573D95F45BC53793578C2 /* BrandAssets.xcassets */,
+				F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */,
+				3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */,
+				C2417BC32EE42F56E11AF51E /* Components */,
+				F4DE3152A24B598B96398746 /* Models */,
+				535D23C3D15985E88CFAE81C /* Resources */,
+				03B62E6231BD52B3CA959A5A /* Services */,
+				64BD21F0C120A99401557A57 /* Testing */,
+				EC053627AFECD98274730C31 /* Views */,
+			);
+			path = PublicSettings;
+			sourceTree = "<group>";
+		};
+		EC053627AFECD98274730C31 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */,
+				DAD0D1C7436981696E7E9C1A /* ContentView.swift */,
+				B82337D45285CBE66C9DA805 /* CredentialViews.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		EE60F8AEB7898AEA5C8B01EE /* PublicSettingsUITests */ = {
+			isa = PBXGroup;
+			children = (
+				E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */,
+			);
+			path = PublicSettingsUITests;
+			sourceTree = "<group>";
+		};
+		F08249E8974106999F1E049F /* Examples */ = {
+			isa = PBXGroup;
+			children = (
+				6A3859DCEE03691268ACE90F /* SharingPeer */,
+			);
+			path = Examples;
+			sourceTree = "<group>";
+		};
+		F4DE3152A24B598B96398746 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CD4674ABB7F2E753B95CF0BA /* SettingsPresentation.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		57CB4E7289476A2B32EDCB51 /* SharingPeer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F8A8D4D90D7EEDE64814DDD /* Build configuration list for PBXNativeTarget "SharingPeer" */;
+			buildPhases = (
+				20DC15855D75DCE3E37F79E9 /* Sources */,
+				D87BE1F47958948ACF6E25E2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SharingPeer;
+			packageProductDependencies = (
+				440601623EC272179FA2C6E3 /* SharedSettingsKit */,
+			);
+			productName = SharingPeer;
+			productReference = ADB2CD872C8ED2A4C917991C /* SharingPeer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5D221544E0A03D1B3B753ACD /* PublicSettingsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2968AAEA3762BDBBF84EC3DD /* Build configuration list for PBXNativeTarget "PublicSettingsTests" */;
+			buildPhases = (
+				09AB22C4D03791D5C3E37C7D /* Sources */,
+				F079894452543DC457DC5740 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1959E6F6906FBB838C9A8D3A /* PBXTargetDependency */,
+			);
+			name = PublicSettingsTests;
+			packageProductDependencies = (
+				C305B689D998C736E7740152 /* SharedSettingsKit */,
+			);
+			productName = PublicSettingsTests;
+			productReference = 3CB75C30C73E24ADE8EB1F83 /* PublicSettingsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AD81ED0EA3091FABCD32C0B0 /* iTorahSettings */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A823CE13145814BA93FC89C4 /* Build configuration list for PBXNativeTarget "iTorahSettings" */;
+			buildPhases = (
+				1AB92E5E89D0775C632B674C /* Verify public distribution boundary */,
+				88A468BA94E9AEC9F062CAD5 /* Sources */,
+				EF759057482069E35CA77F03 /* Resources */,
+				E8C820539B921CAF9E87F71E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iTorahSettings;
+			packageProductDependencies = (
+				890175E65556A949000C252F /* SharedSettingsKit */,
+			);
+			productName = iTorahSettings;
+			productReference = 39BB77B49B7E5B774F1ACF05 /* iTorahSettings.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BDB737E386383CA680BF5FC2 /* PublicSettingsUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FF976370ABF3A03D6042B27 /* Build configuration list for PBXNativeTarget "PublicSettingsUITests" */;
+			buildPhases = (
+				C220001D7FF4A27B2AF48CC0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				17C8A15AC9F26FEB8E36DF26 /* PBXTargetDependency */,
+				504C8E0AD04B4459A61A3C55 /* PBXTargetDependency */,
+			);
+			name = PublicSettingsUITests;
+			packageProductDependencies = (
+			);
+			productName = PublicSettingsUITests;
+			productReference = FD71383451C11E23ED0916E0 /* PublicSettingsUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A9D29F1A92952AA843F5886B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					57CB4E7289476A2B32EDCB51 = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+					};
+					5D221544E0A03D1B3B753ACD = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+					};
+					AD81ED0EA3091FABCD32C0B0 = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+					};
+					BDB737E386383CA680BF5FC2 = {
+						DevelopmentTeam = NA6HPWARQ2;
+						ProvisioningStyle = Automatic;
+						TestTargetID = AD81ED0EA3091FABCD32C0B0;
+					};
+				};
+			};
+			buildConfigurationList = 9EE7EC677244C0DA34914D2A /* Build configuration list for PBXProject "iTorahSettings" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				he,
+			);
+			mainGroup = 735A60E83968C9FCC5AB0A13;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A57EFCCDC12F90BE90D51903 /* XCLocalSwiftPackageReference "SharedSettingsKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 9EB9401DB58177C2AC5695B9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AD81ED0EA3091FABCD32C0B0 /* iTorahSettings */,
+				57CB4E7289476A2B32EDCB51 /* SharingPeer */,
+				5D221544E0A03D1B3B753ACD /* PublicSettingsTests */,
+				BDB737E386383CA680BF5FC2 /* PublicSettingsUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		EF759057482069E35CA77F03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */,
+				3E4CE1B584473CB5A100CE82 /* InfoPlist.strings in Resources */,
+				3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */,
+				7AC77DC6A3DD7E618BE06306 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		1AB92E5E89D0775C632B674C /* Verify public distribution boundary */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"$(SRCROOT)/scripts/public-target-inputs.xcfilelist",
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/verify-public-target.py",
+				"$(SRCROOT)/scripts/verify-public-target.sh",
+				"$(SRCROOT)/project.yml",
+				"$(SRCROOT)/iTorahSettings.xcodeproj/project.pbxproj",
+			);
+			name = "Verify public distribution boundary";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/bin/sh\nset -eu\nexec /usr/bin/python3 \"${SRCROOT}/scripts/verify-public-target.py\" --root \"${SRCROOT}\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		09AB22C4D03791D5C3E37C7D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3AE98AA42B9702272A8F82E3 /* ProviderValidationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		20DC15855D75DCE3E37F79E9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E62F0BECAD51D29EB94D34C /* SharingPeerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88A468BA94E9AEC9F062CAD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A3C505A9D499E9FBE9E0310 /* AppAndGeneralViews.swift in Sources */,
+				494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */,
+				569CC2B149601805BEF0E07C /* ContentView.swift in Sources */,
+				FDE6482298E4EF71C57AAFA0 /* CredentialViews.swift in Sources */,
+				916AA05761FD059EB13BCE7A /* OriginalComponentReference.swift in Sources */,
+				6FB7B74AD9C7634220BA9CBA /* ProviderValidationService.swift in Sources */,
+				49FC9A331EFE63805DBE59DF /* PublicSettingsApp.swift in Sources */,
+				862D037FEFD5AB454D326E00 /* SettingsComponents.swift in Sources */,
+				B4B999FA59060CAE168A8A88 /* SettingsModel.swift in Sources */,
+				6FF1A3B5FBD1CA2B676AD1BF /* SettingsPresentation.swift in Sources */,
+				BE12496EB82B5B3A01EB894B /* SharingProbe.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C220001D7FF4A27B2AF48CC0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A600AA5631AA4D88F55AE52 /* PublicSettingsUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		17C8A15AC9F26FEB8E36DF26 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD81ED0EA3091FABCD32C0B0 /* iTorahSettings */;
+			targetProxy = B253CE85914AEEA355A85FC1 /* PBXContainerItemProxy */;
+		};
+		1959E6F6906FBB838C9A8D3A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AD81ED0EA3091FABCD32C0B0 /* iTorahSettings */;
+			targetProxy = 89DF2CE89AAFB4C34FBDA400 /* PBXContainerItemProxy */;
+		};
+		504C8E0AD04B4459A61A3C55 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 57CB4E7289476A2B32EDCB51 /* SharingPeer */;
+			targetProxy = 6AD03AF1348B81587F4206F3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		295330806318A8BFBAA65455 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				7E9DD12C2731EF5EE78D0834 /* en */,
+				6D015211EA473BBB0659DD3F /* he */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		F829E556434B8CF068255879 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				5F3BBE9C5D1CE8069363F3C1 /* en */,
+				53AE59AC90BE0AC0DAD8097D /* he */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		0AB9886D612EDD1E4C15C516 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sharing Peer QA";
+				INFOPLIST_KEY_SharedAppGroup = group.com.itorah.shared;
+				INFOPLIST_KEY_SharedKeychainAccessGroup = "$(AppIdentifierPrefix)com.itorah.shared.credentials";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.qa.peer;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		4D8B9705D104E40D70D02389 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iTorahSettings;
+			};
+			name = Release;
+		};
+		5F8397F28A6A2766BEC36657 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1801;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6B932E0CB9CF56424DBD9E71 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PublicSettings/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings;
+				PRODUCT_NAME = iTorahSettings;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6FFC1E91355A5FA3A0436690 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = iTorahSettings;
+			};
+			name = Debug;
+		};
+		A382052AA9340EEA1E43F424 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = PublicSettings/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings;
+				PRODUCT_NAME = iTorahSettings;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		B579C556CFC0678EEBC5D252 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Sharing Peer QA";
+				INFOPLIST_KEY_SharedAppGroup = group.com.itorah.shared;
+				INFOPLIST_KEY_SharedKeychainAccessGroup = "$(AppIdentifierPrefix)com.itorah.shared.credentials";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.qa.peer;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		D268A7011EEE906985F9A049 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iTorahSettings.app/iTorahSettings";
+			};
+			name = Release;
+		};
+		D48C41CB906FC2DA09320DC2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.itorah.settings.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iTorahSettings.app/iTorahSettings";
+			};
+			name = Debug;
+		};
+		F8401D60E60405B4561B67E6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1801;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = NA6HPWARQ2;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2968AAEA3762BDBBF84EC3DD /* Build configuration list for PBXNativeTarget "PublicSettingsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D48C41CB906FC2DA09320DC2 /* Debug */,
+				D268A7011EEE906985F9A049 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3FF976370ABF3A03D6042B27 /* Build configuration list for PBXNativeTarget "PublicSettingsUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6FFC1E91355A5FA3A0436690 /* Debug */,
+				4D8B9705D104E40D70D02389 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8F8A8D4D90D7EEDE64814DDD /* Build configuration list for PBXNativeTarget "SharingPeer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0AB9886D612EDD1E4C15C516 /* Debug */,
+				B579C556CFC0678EEBC5D252 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9EE7EC677244C0DA34914D2A /* Build configuration list for PBXProject "iTorahSettings" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F8397F28A6A2766BEC36657 /* Debug */,
+				F8401D60E60405B4561B67E6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A823CE13145814BA93FC89C4 /* Build configuration list for PBXNativeTarget "iTorahSettings" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B932E0CB9CF56424DBD9E71 /* Debug */,
+				A382052AA9340EEA1E43F424 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A57EFCCDC12F90BE90D51903 /* XCLocalSwiftPackageReference "SharedSettingsKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = SharedSettingsKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		440601623EC272179FA2C6E3 /* SharedSettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedSettingsKit;
+		};
+		890175E65556A949000C252F /* SharedSettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedSettingsKit;
+		};
+		C305B689D998C736E7740152 /* SharedSettingsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SharedSettingsKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = A9D29F1A92952AA843F5886B /* Project object */;
+}

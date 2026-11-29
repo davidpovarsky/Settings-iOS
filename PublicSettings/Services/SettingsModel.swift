@@ -50,6 +50,7 @@ final class SettingsModel: ObservableObject {
         accountCache = [:]
         providerErrors = [:]
         var keychainAvailable = false
+        var keychainFailure: String?
         do {
             _ = try credentials.containsCredential(for: ProviderIdentifier(rawValue: "diagnostics.permission-probe"))
             if !verifiedThisLaunch, preferences.isAppGroupAccessible {
@@ -63,7 +64,7 @@ final class SettingsModel: ObservableObject {
             keychainAvailable = true
         } catch {
             // Details are safe SDK messages, never Keychain item values.
-            diagnostics = [.init(id: "keychain-error", title: "Keychain", value: error.localizedDescription)]
+            keychainFailure = error.localizedDescription
         }
         let available = preferences.isAppGroupAccessible && keychainAvailable
         storage = .init(isAvailable: available,
@@ -72,9 +73,8 @@ final class SettingsModel: ObservableObject {
                         : "This app could not access the shared container. Check the app's signed capabilities.")
         if preferences.isAppGroupAccessible {
             do {
-                try preferences.registerApp(bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.itorah.settings",
-                                            displayName: "iTorah Settings",
-                                            version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+                // connect() records the verified observation once per launch.
+                // A metadata-only registration would erase that verification.
                 registrations = try preferences.observedRegisteredApps()
             } catch {
                 registrations = []
@@ -103,6 +103,9 @@ final class SettingsModel: ObservableObject {
             .init(id: "version", title: "Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""),
             .init(id: "build", title: "Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""),
         ]
+        if let keychainFailure {
+            diagnostics.append(.init(id: "keychain-error", title: "Keychain", value: keychainFailure))
+        }
     }
 
     func accounts(for provider: ProviderIdentifier) -> [CredentialAccountSummary] { accountCache[provider] ?? [] }
