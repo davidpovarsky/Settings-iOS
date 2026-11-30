@@ -38,10 +38,16 @@ final class BiometricSecurityService {
             throw AuthenticationError.unavailable
         }
         do {
-            let accepted = try await context.evaluatePolicy(
-                .deviceOwnerAuthentication,
-                localizedReason: String(localized: "Verify your identity to view or change shared credentials.")
-            )
+            let accepted = try await withTaskCancellationHandler {
+                try await context.evaluatePolicy(
+                    .deviceOwnerAuthentication,
+                    localizedReason: String(localized: "Verify your identity to view or change shared credentials.")
+                )
+            } onCancel: {
+                // LAContext's async callback does not itself follow Swift task
+                // cancellation. Dismiss an outstanding prompt when its owner leaves.
+                context.invalidate()
+            }
             guard accepted else { throw AuthenticationError.failed }
         } catch let error as LAError {
             switch error.code {

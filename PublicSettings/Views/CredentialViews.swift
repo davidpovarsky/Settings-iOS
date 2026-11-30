@@ -259,7 +259,7 @@ struct LegacyEndpointApprovalView: View {
     @State private var saveTask: Task<Void, Never>?
 
     var body: some View {
-        CustomList(title: "Approve Existing Key Endpoint") {
+        CustomList(title: "Approve Existing Key Endpoint", topPadding: true) {
             Section {
                 SLabel("Service", icon: provider.symbolName, status: provider.displayName)
                 TextField("Account Name", text: $accountName)
@@ -372,7 +372,7 @@ struct CredentialEditorView: View {
     }
 
     var body: some View {
-        CustomList(title: account == nil ? "Add Account" : "Edit Account") {
+        CustomList(title: account == nil ? "Add Account" : "Edit Account", topPadding: true) {
             Section {
                 TextField("Account Name", text: $accountName)
                     .textContentType(.nickname)
@@ -500,7 +500,7 @@ struct AddProviderView: View {
     @State private var alert: SettingsAlert?
 
     var body: some View {
-        CustomList(title: "Add Compatible Provider") {
+        CustomList(title: "Add Compatible Provider", topPadding: true) {
             Section {
                 TextField("Provider Name", text: $name)
                     .accessibilityIdentifier("provider.name")

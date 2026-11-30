@@ -511,10 +511,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Sharing Peer QA";
-				INFOPLIST_KEY_SharedAppGroup = group.com.itorah.shared;
-				INFOPLIST_KEY_SharedKeychainAccessGroup = "$(AppIdentifierPrefix)com.itorah.shared.credentials";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Examples/SharingPeer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -674,10 +672,8 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Sharing Peer QA";
-				INFOPLIST_KEY_SharedAppGroup = group.com.itorah.shared;
-				INFOPLIST_KEY_SharedKeychainAccessGroup = "$(AppIdentifierPrefix)com.itorah.shared.credentials";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Examples/SharingPeer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

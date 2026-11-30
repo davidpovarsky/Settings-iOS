@@ -55,14 +55,14 @@ targets:
   SharingPeer:
     type: application
     platform: iOS
-    sources: [Examples/SharingPeer]
+    sources:
+      - path: Examples/SharingPeer
+        excludes: [Info.plist]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.qa.peer
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Sharing Peer QA
-        INFOPLIST_KEY_SharedKeychainAccessGroup: $(AppIdentifierPrefix)com.itorah.shared.credentials
-        INFOPLIST_KEY_SharedAppGroup: group.com.itorah.shared
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Examples/SharingPeer/Info.plist
         CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
         SKIP_INSTALL: YES
     dependencies:

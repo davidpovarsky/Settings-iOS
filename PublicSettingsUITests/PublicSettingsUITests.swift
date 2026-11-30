@@ -34,10 +34,46 @@ final class PublicSettingsUITests: XCTestCase {
         }
     }
 
+    /// Run on the dedicated fresh simulator with no existing OpenAI account.
+    func testBackgroundingCancelsPendingCredentialSave() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "ai", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let provider = app.buttons["provider.openai"]
+        XCTAssertTrue(provider.waitForExistence(timeout: 8))
+        provider.tap()
+        app.buttons["credential.add"].tap()
+        let secret = app.secureTextFields["credential.secret"]
+        XCTAssertTrue(secret.waitForExistence(timeout: 5))
+        secret.tap()
+        secret.typeText("synthetic-ui-authentication-probe")
+        app.buttons["credential.save"].tap()
+        let approve = app.buttons["credential.approveEndpoint"].firstMatch
+        XCTAssertTrue(approve.waitForExistence(timeout: 5))
+        approve.tap()
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        let save = app.buttons["credential.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 8))
+        let disabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == false"), object: save)
+        XCTAssertEqual(XCTWaiter.wait(for: [disabled], timeout: 8), .completed)
+        if app.alerts.buttons["OK"].exists { app.alerts.buttons["OK"].tap() }
+        attach(app, "background-cancelled-credential-save")
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Not Configured"].exists)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "account.")).count, 0)
+    }
+
     func testTwoSeparateAppsExchangeSharedKeychainAndContainerData() {
         let nonce = UUID().uuidString
         let app = XCUIApplication()
         let peer = XCUIApplication(bundleIdentifier: "com.itorah.settings.qa.peer")
+        addTeardownBlock {
+            peer.terminate()
+            app.terminate()
+            app.launchArguments = ["--sharing-cleanup", nonce]
+            app.launch()
+        }
         app.launchArguments = ["--sharing-write", nonce]
         app.launch()
         assertLabel(app.staticTexts["sharing.result"], equals: "write-passed")
@@ -96,6 +132,21 @@ final class PublicSettingsUITests: XCTestCase {
         apps.tap()
         XCTAssertTrue(app.buttons["app.hanlin"].waitForExistence(timeout: 5))
         attach(app, "tablet-hebrew-apps-selection")
+    }
+
+    func testHebrewTabletAppsHeaderIsBelowNavigationBar() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let apps = app.buttons["route.apps"]
+        XCTAssertTrue(apps.waitForExistence(timeout: 8))
+        apps.tap()
+        let header = app.staticTexts["H"]
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        let navigationBar = app.navigationBars["אפליקציות"]
+        XCTAssertTrue(navigationBar.exists)
+        XCTAssertGreaterThanOrEqual(header.frame.minY, navigationBar.frame.maxY)
+        attach(app, "tablet-hebrew-apps-header-corrected")
     }
 
     private func assertLabel(_ element: XCUIElement, equals expected: String, file: StaticString = #filePath, line: UInt = #line) {

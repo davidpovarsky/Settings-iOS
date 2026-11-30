@@ -17,7 +17,7 @@ struct AppsView: View {
     }
 
     var body: some View {
-        CustomList(title: "Apps") {
+        CustomList(title: "Apps", topPadding: true) {
             if filteredApps.isEmpty {
                 ContentUnavailableView.search(text: searchText)
                     .listRowBackground(Color.clear)
