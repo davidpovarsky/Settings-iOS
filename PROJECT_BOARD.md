@@ -34,8 +34,10 @@ Things worth testing or researching before deciding whether to implement them.
   acceptance separately from simulator behavior. See Asana project 1221005219811737.
 - [ ] Confirm current downstream Pinkha distribution identity before adding it to
   the registry; the Anytype development identity differs from legacy ChavrusaNotes.
-- [ ] Confirm distribution rights for inherited upstream source; the audited
-  baseline has no root LICENSE. Public resources now avoid extracted system assets.
+- [ ] Resolve distribution rights for build 2001 and the inherited source
+  repository/SettingsLab separately from the independently written public UI.
+  The pinned upstream tree and related file headers provided no license grant.
+  See `docs/public-distribution.md`.
 
 Important unresolved questions or uncertainties.
 

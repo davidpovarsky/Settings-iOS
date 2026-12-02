@@ -21,19 +21,6 @@ final class PublicSettingsUITests: XCTestCase {
         attach(app, "provider-empty-editor")
     }
 
-    func testIndependentOriginalAndCurrentComponentsNavigate() {
-        let app = XCUIApplication()
-        for flag in ["--ui-parity-reference", "--ui-parity-current"] {
-            app.launchArguments = [flag, "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
-            app.launch()
-            let link = app.buttons["parity.link"]
-            XCTAssertTrue(link.waitForExistence(timeout: 8))
-            attach(app, flag)
-            link.tap()
-            XCTAssertTrue(app.staticTexts["parity.destination"].waitForExistence(timeout: 5))
-        }
-    }
-
     /// Run on the dedicated fresh simulator with no existing OpenAI account.
     func testBackgroundingCancelsPendingCredentialSave() {
         let app = XCUIApplication()
@@ -105,33 +92,20 @@ final class PublicSettingsUITests: XCTestCase {
         attach(app, "hebrew-accessibility-security")
     }
 
-    func testHebrewAccessibilityComponentParity() {
+    func testHebrewTabletSidebarAndAppDirectory() {
         let app = XCUIApplication()
-        for flag in ["--ui-parity-reference", "--ui-parity-current"] {
-            app.launchArguments = [flag, "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
-                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-            app.launch()
-            XCTAssertTrue(app.buttons["parity.link"].waitForExistence(timeout: 8))
-            attach(app, "hebrew-accessibility-\(flag)")
-        }
-    }
-
-    func testHebrewTabletSidebarAndComponentParity() {
-        let app = XCUIApplication()
-        for flag in ["--ui-parity-reference", "--ui-parity-current"] {
-            app.launchArguments = [flag, "-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
-            app.launch()
-            XCTAssertTrue(app.buttons["parity.link"].waitForExistence(timeout: 8))
-            attach(app, "tablet-hebrew-\(flag)")
-        }
         app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
         app.launch()
         let apps = app.buttons["route.apps"]
         XCTAssertTrue(apps.waitForExistence(timeout: 8))
         attach(app, "tablet-hebrew-main")
         apps.tap()
-        XCTAssertTrue(app.buttons["app.hanlin"].waitForExistence(timeout: 5))
+        let hanlin = app.buttons["app.hanlin"]
+        XCTAssertTrue(hanlin.waitForExistence(timeout: 5))
         attach(app, "tablet-hebrew-apps-selection")
+        hanlin.tap()
+        let detail = app.collectionViews["screen.app.hanlin"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5) || app.otherElements["screen.app.hanlin"].exists)
     }
 
     func testHebrewTabletAppsHeaderIsBelowNavigationBar() {

@@ -81,11 +81,20 @@ The TestFlight verifier succeeds only on `VALID`, never `PROCESSING`. Processing
 beta review and App Store review are distinct. Physical authentication, locked
 device/restart behavior and signed cross-app acceptance need separate evidence.
 
-The audited upstream repository did not provide a root license grant. Component
-provenance is retained in `ui-parity.md` and its hash file; inherited-source
-distribution rights remain an owner acceptance item. Public resources use new
-iTorah book/key artwork, SF Symbols and local English/Hebrew strings, not
-extracted Apple Settings artwork or localization bundles.
+Build 2001 contains adaptations of third-party Settings UI. GitHub reports no
+license for the upstream repository, and the complete pinned tree and relevant
+source headers contain no license grant. The [upstream README](https://github.com/zhrispineda/Settings-iOS)
+also disclaims ownership of its assets. The current public target replaces that
+presentation with independently written SwiftUI and excludes the copied DEBUG
+fixture. See [interface provenance](ui-parity.md) for the boundary and the
+superseded visual comparison. The iTorah book/key icon and English/Hebrew copy
+remain unchanged.
+
+This change does not confer redistribution rights for the historical build,
+the source repository, or SettingsLab. Provider names and applicable service
+terms, public metadata, and review of the new binary remain separate from this
+source replacement. See [Apple's App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
+sections 4.1 and 5.2 and [GitHub's licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
 
 ## Primary references
 

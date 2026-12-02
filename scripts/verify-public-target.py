@@ -163,7 +163,7 @@ def app_check(app: Path) -> dict:
         if re.search(pattern, strings):
             raise ValueError(f"Prohibited binary string: {pattern}")
     # These debug entrypoints must never survive a production archive.
-    if "--sharing-write" in strings or "--ui-parity-reference" in strings:
+    if any(flag in strings for flag in ("--sharing-write", "--screen", "--ui-parity-reference", "--ui-parity-current")):
         raise ValueError("Debug-only QA entrypoints remain in Release")
     if list(app.glob("**/SharingPeer.app")):
         raise ValueError("QA peer must not be embedded in distribution")

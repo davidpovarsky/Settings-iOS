@@ -5,7 +5,7 @@ The public iTorah account/settings app uses **iTorahSettings.xcodeproj**, scheme
 
 - [Public product and release boundary](docs/public-distribution.md)
 - [Secure shared accounts and migration](docs/shared-accounts.md)
-- [Original-component comparison and visual acceptance](docs/ui-parity.md)
+- [Interface provenance and visual acceptance](docs/ui-parity.md)
 - [Consumer adoption and existing app contracts](docs/consumer-adoption.md)
 
 The original system-settings research app is retained as **SettingsLab** in

@@ -9,14 +9,14 @@ struct ProviderDetailView: View {
     private var accounts: [CredentialAccountSummary] { model.accounts(for: provider.id) }
 
     var body: some View {
-        CustomList(title: provider.displayName) {
+        SettingsPage(title: provider.displayName) {
             Section {
-                SLabel("Status", icon: provider.symbolName, status: provider.id == .appleMaps ? "Uses App Permissions" : model.providerStatus(provider.id))
+                SettingsRow("Status", icon: provider.symbolName, status: provider.id == .appleMaps ? "Uses App Permissions" : model.providerStatus(provider.id))
             }
             if provider.id != .appleMaps {
                 Section("Accounts") {
                     ForEach(accounts) { account in
-                        SLink(account.displayName, icon: "key.fill", status: account.requiresEndpointConfirmation ? "Endpoint Approval Required" : account.isDefault ? "Default" : "") {
+                        SettingsNavigationRow(account.displayName, icon: "key.fill", status: account.requiresEndpointConfirmation ? "Endpoint Approval Required" : account.isDefault ? "Default" : "") {
                             CredentialAccountView(provider: provider, initialAccount: account)
                         }
                         .accessibilityIdentifier("account.\(account.id)")
@@ -46,7 +46,7 @@ struct ProviderDetailView: View {
             if !provider.consumingAppIds.isEmpty {
                 Section("Compatible Apps") {
                     ForEach(model.apps.filter { provider.consumingAppIds.contains($0.id) }) { app in
-                        SLink(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
+                        SettingsNavigationRow(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
                             AppDetailView(app: app)
                         }
                     }
@@ -82,11 +82,11 @@ struct CredentialAccountView: View {
     }
 
     var body: some View {
-        CustomList(title: account.displayName) {
+        SettingsPage(title: account.displayName) {
             Section {
-                SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                SettingsRow("Service", icon: provider.symbolName, status: provider.displayName)
                 if account.requiresEndpointConfirmation {
-                    SLabel("Status", status: "Endpoint Approval Required")
+                    SettingsRow("Status", status: "Endpoint Approval Required")
                     Button("Approve Existing Key Endpoint") {
                         concealSecret()
                         showingLegacyApproval = true
@@ -145,7 +145,7 @@ struct CredentialAccountView: View {
                 .disabled(account.requiresEndpointConfirmation)
                 .accessibilityIdentifier("credential.test")
                 if account.isDefault && !account.requiresEndpointConfirmation {
-                    SLabel("Default Account", icon: "checkmark.circle.fill", status: "Selected")
+                    SettingsRow("Default Account", icon: "checkmark.circle.fill", status: "Selected")
                 } else {
                     Button("Use as Default Account") {
                         perform {
@@ -259,9 +259,9 @@ struct LegacyEndpointApprovalView: View {
     @State private var saveTask: Task<Void, Never>?
 
     var body: some View {
-        CustomList(title: "Approve Existing Key Endpoint", topPadding: true) {
+        SettingsPage(title: "Approve Existing Key Endpoint") {
             Section {
-                SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                SettingsRow("Service", icon: provider.symbolName, status: provider.displayName)
                 TextField("Account Name", text: $accountName)
                     .accessibilityIdentifier("legacy.accountName")
             } footer: {
@@ -372,7 +372,7 @@ struct CredentialEditorView: View {
     }
 
     var body: some View {
-        CustomList(title: account == nil ? "Add Account" : "Edit Account", topPadding: true) {
+        SettingsPage(title: account == nil ? "Add Account" : "Edit Account") {
             Section {
                 TextField("Account Name", text: $accountName)
                     .textContentType(.nickname)
@@ -500,7 +500,7 @@ struct AddProviderView: View {
     @State private var alert: SettingsAlert?
 
     var body: some View {
-        CustomList(title: "Add Compatible Provider", topPadding: true) {
+        SettingsPage(title: "Add Compatible Provider") {
             Section {
                 TextField("Provider Name", text: $name)
                     .accessibilityIdentifier("provider.name")

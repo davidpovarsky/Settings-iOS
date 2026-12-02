@@ -18,11 +18,7 @@ struct PublicSettingsApp: App {
 
     @ViewBuilder private var root: some View {
         #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("--ui-parity-reference") {
-            OriginalComponentReferenceView()
-        } else if ProcessInfo.processInfo.arguments.contains("--ui-parity-current") {
-            CurrentComponentReferenceView()
-        } else if let probe = SharingProbeRequest.fromArguments() {
+        if let probe = SharingProbeRequest.fromArguments() {
             SharingProbeView(request: probe)
         } else if let index = ProcessInfo.processInfo.arguments.firstIndex(of: "--screen"),
                   ProcessInfo.processInfo.arguments.indices.contains(index + 1),

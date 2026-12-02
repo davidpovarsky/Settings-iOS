@@ -20,23 +20,40 @@ struct ContentView: View {
                 if searchText.isEmpty {
                     Section {
                         NavigationLink(value: SettingsRoute.accounts) {
-                            AccountSectionLabel()
+                            VStack(alignment: .leading, spacing: 7) {
+                                Image(systemName: "key.horizontal")
+                                    .font(.title2.weight(.semibold))
+                                    .foregroundStyle(.indigo)
+                                    .accessibilityHidden(true)
+                                Text("Accounts & API Keys")
+                                    .font(.headline)
+                                    .foregroundStyle(.primary)
+                                Text("Manage the service accounts shared by your iTorah apps.")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .padding(.vertical, 10)
                         }
+                        .listRowBackground(Color.indigo.opacity(0.10))
                         .accessibilityIdentifier("route.account")
                     }
-                    SettingsGroup(routes: [.general, .ai, .search, .tools], selection: $selection)
-                    SettingsGroup(routes: [.security], selection: $selection)
-                    SettingsGroup(routes: [.apps], selection: $selection)
+                    Section {
+                        routeLinks([.ai, .search, .tools])
+                    }
+                    Section {
+                        routeLinks([.general, .apps, .security])
+                    }
                 } else {
                     if matchingRoutes.isEmpty {
                         ContentUnavailableView.search(text: searchText)
                             .listRowBackground(Color.clear)
                     } else {
-                        SettingsGroup(routes: matchingRoutes, selection: $selection)
+                        routeLinks(matchingRoutes)
                     }
                 }
             }
-            .navigationTitle(sizeClass == .compact ? String(localized: "Settings") : "")
+            .listStyle(.sidebar)
+            .navigationTitle("iTorah Settings")
             .toolbar(removing: .sidebarToggle)
             .searchable(text: $searchText, prompt: Text("Search Settings"))
             .refreshable { model.refresh() }
@@ -53,6 +70,15 @@ struct ContentView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.refresh() }
+        }
+    }
+
+    private func routeLinks(_ routes: [SettingsRoute]) -> some View {
+        ForEach(routes) { route in
+            NavigationLink(value: route) {
+                SettingsRow(route.title, icon: route.symbol)
+            }
+            .accessibilityIdentifier(route == .accounts ? "route.account" : "route.\(route.rawValue)")
         }
     }
 }
@@ -74,49 +100,23 @@ struct SettingsDestination: View {
     }
 }
 
-/// The original AppleAccountSection HStack, image size and text styles, with iTorah content.
-private struct AccountSectionLabel: View {
-    var body: some View {
-        HStack {
-            Image(systemName: "person.crop.circle.fill")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.blue)
-                .frame(width: 60, height: 60)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading) {
-                Text("Accounts & API Keys")
-                    .bold()
-                    .font(.title3)
-                Text("Manage the service accounts shared by your iTorah apps.")
-                    .foregroundStyle(.secondary)
-                    .font(.footnote)
-            }
-            .padding(.leading, 0)
-        }
-    }
-}
-
 struct AccountsView: View {
     @EnvironmentObject private var model: SettingsModel
-    @State private var showingTitle = true
 
     private var configuredProviders: [ProviderDescriptor] {
         model.providers.filter { !model.accounts(for: $0.id).isEmpty }
     }
 
     var body: some View {
-        CustomList(title: showingTitle ? "Accounts & API Keys" : "") {
+        SettingsPage(title: "Accounts & API Keys") {
             Section {
-                Placard(
-                    title: "Accounts & API Keys",
-                    icon: "person.crop.circle.fill",
-                    description: "Manage service credentials on this device and choose which account your iTorah apps use.",
-                    isVisible: $showingTitle
+                SettingsOverview(
+                    symbol: "key.horizontal",
+                    summary: "Manage service credentials on this device and choose which account your iTorah apps use."
                 )
             }
             Section {
-                SLabel("Shared Storage", icon: "key.fill", status: model.storage.title)
+                SettingsRow("Shared Storage", icon: "key.fill", status: model.storage.title)
             } footer: {
                 Text(LocalizedStringKey(model.storage.detail))
             }
@@ -135,9 +135,9 @@ struct AccountsView: View {
                 }
             }
             Section("Add an Account") {
-                SLink("AI Providers", icon: "sparkles") { ProvidersView(category: .ai) }
-                SLink("Search Providers", icon: "magnifyingglass") { ProvidersView(category: .search) }
-                SLink("Developer & Tools", icon: "wrench.and.screwdriver.fill") { ProvidersView(category: .tool) }
+                SettingsNavigationRow("AI Providers", icon: "sparkles") { ProvidersView(category: .ai) }
+                SettingsNavigationRow("Search Providers", icon: "magnifyingglass") { ProvidersView(category: .search) }
+                SettingsNavigationRow("Developer & Tools", icon: "wrench.and.screwdriver.fill") { ProvidersView(category: .tool) }
             }
             Section {} footer: {
                 Text("These are your shared service accounts. Signing in to Apple, Google or another app is handled by that provider's official sign-in flow. This app does not ask for your Apple Account password.")
@@ -147,7 +147,7 @@ struct AccountsView: View {
     }
 
     private func providerLink(_ provider: ProviderDescriptor) -> some View {
-        SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+        SettingsNavigationRow(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
             ProviderDetailView(provider: provider)
         }
         .accessibilityIdentifier(provider.accessibilityID)
@@ -167,10 +167,10 @@ struct ProvidersView: View {
     }
 
     var body: some View {
-        CustomList(title: category.rawValue) {
+        SettingsPage(title: category.rawValue) {
             if category == .ai && searchText.isEmpty {
                 Section {
-                    SLink("Default AI & Model", icon: "slider.horizontal.3") { DefaultAISettingsView() }
+                    SettingsNavigationRow("Default AI & Model", icon: "slider.horizontal.3") { DefaultAISettingsView() }
                 }
             }
             Section {
@@ -179,7 +179,7 @@ struct ProvidersView: View {
                         .listRowBackground(Color.clear)
                 } else {
                     ForEach(providers) { provider in
-                        SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+                        SettingsNavigationRow(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
                             ProviderDetailView(provider: provider)
                         }
                         .accessibilityIdentifier(provider.accessibilityID)

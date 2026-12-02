@@ -5,40 +5,54 @@ struct AppsView: View {
     @EnvironmentObject private var model: SettingsModel
     @State private var searchText = ""
 
-    private var filteredApps: [AppDescriptor] {
-        model.apps.filter {
-            searchText.isEmpty || $0.displayName.localizedStandardContains(searchText) ||
-            NSLocalizedString($0.summary, comment: "App summary").localizedStandardContains(searchText)
-        }.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+    private struct DirectorySection: Identifiable {
+        let id: String
+        let apps: [AppDescriptor]
     }
 
-    private var groupedApps: [String: [AppDescriptor]] {
-        Dictionary(grouping: filteredApps) { String($0.displayName.prefix(1)).uppercased() }
+    private var directory: [DirectorySection] {
+        let matches = model.apps.filter { app in
+            searchText.isEmpty ||
+                app.displayName.localizedStandardContains(searchText) ||
+                NSLocalizedString(app.summary, comment: "App summary").localizedStandardContains(searchText)
+        }
+        let groups = Dictionary(grouping: matches) { app in
+            String(app.displayName.prefix(1)).uppercased()
+        }
+        return groups.sorted { $0.key < $1.key }.map { letter, apps in
+            DirectorySection(id: letter, apps: apps.sorted {
+                $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending
+            })
+        }
     }
 
     var body: some View {
-        CustomList(title: "Apps", topPadding: true) {
-            if filteredApps.isEmpty {
+        let sections = directory
+        SettingsPage(title: "Apps") {
+            if sections.isEmpty {
                 ContentUnavailableView.search(text: searchText)
                     .listRowBackground(Color.clear)
             }
-            ForEach(groupedApps.keys.sorted(), id: \.self) { letter in
-                Section(letter) {
-                    ForEach(groupedApps[letter] ?? []) { app in
-                        SLink(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
+            ForEach(sections) { section in
+                Section {
+                    ForEach(section.apps) { app in
+                        SettingsNavigationRow(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
                             AppDetailView(app: app)
                         }
                         .accessibilityIdentifier("app.\(app.id)")
                     }
+                } header: {
+                    Text(section.id)
+                        .font(.headline)
+                        .foregroundStyle(.indigo)
                 }
-                .sectionIndexLabel(letter)
+                .sectionIndexLabel(section.id)
             }
             Section {} footer: {
                 Text("An app appears as connected only after it has registered with the shared settings on this device.")
             }
         }
-        .searchable(text: $searchText, placement: UIDevice.current.userInterfaceIdiom == .phone ? .automatic : .toolbar, prompt: Text("Search Apps"))
-        .scrollIndicators(.hidden)
+        .searchable(text: $searchText, placement: .automatic, prompt: Text("Search Apps"))
         .accessibilityIdentifier("screen.apps")
     }
 }
@@ -46,19 +60,18 @@ struct AppsView: View {
 struct AppDetailView: View {
     @EnvironmentObject private var model: SettingsModel
     let app: AppDescriptor
-    @State private var showingTitle = true
 
     private var providers: [ProviderDescriptor] {
         model.providers.filter { app.expectedProviders.contains($0.id) }
     }
 
     var body: some View {
-        CustomList(title: showingTitle ? app.displayName : "") {
+        SettingsPage(title: app.displayName) {
             Section {
-                Placard(title: app.displayName, icon: app.iconSymbol, description: app.summary, isVisible: $showingTitle)
+                SettingsOverview(symbol: app.iconSymbol, summary: app.summary)
             }
             Section {
-                SLabel("Connection", icon: "network", status: model.appStatus(app))
+                SettingsRow("Connection", icon: "network", status: model.appStatus(app))
                 if let lastSeen = model.appLastSeen(app) {
                     LabeledContent("Last Seen") {
                         Text(lastSeen, format: .dateTime.day().month().year().hour().minute())
@@ -71,13 +84,13 @@ struct AppDetailView: View {
             }
             Section("Available Services") {
                 ForEach(providers) { provider in
-                    SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+                    SettingsNavigationRow(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
                         ProviderDetailView(provider: provider)
                     }
                 }
             }
             Section {
-                SLink("Default AI & Model", icon: "slider.horizontal.3") { DefaultAISettingsView() }
+                SettingsNavigationRow("Default AI & Model", icon: "slider.horizontal.3") { DefaultAISettingsView() }
             }
         }
         .accessibilityIdentifier("screen.app.\(app.id)")
@@ -87,7 +100,6 @@ struct AppDetailView: View {
 struct GeneralSettingsView: View {
     @EnvironmentObject private var model: SettingsModel
     @Environment(\.openURL) private var openURL
-    @State private var showingTitle = true
 
     private var version: String {
         let info = Bundle.main.infoDictionary ?? [:]
@@ -95,16 +107,16 @@ struct GeneralSettingsView: View {
     }
 
     var body: some View {
-        CustomList(title: showingTitle ? "General" : "") {
+        SettingsPage(title: "General") {
             Section {
-                Placard(title: "General", icon: "gearshape.fill", description: "Manage shared preferences for your iTorah apps.", isVisible: $showingTitle)
+                SettingsOverview(symbol: "slider.horizontal.3", summary: "Manage shared preferences for your iTorah apps.")
             }
             Section {
-                SLink("Default AI & Model", icon: "sparkles") { DefaultAISettingsView() }
-                SLink("Apps", icon: "square.grid.2x2.fill") { AppsView() }
+                SettingsNavigationRow("Default AI & Model", icon: "sparkles") { DefaultAISettingsView() }
+                SettingsNavigationRow("Apps", icon: "square.grid.2x2.fill") { AppsView() }
             }
             Section {
-                SLabel("Shared Storage", icon: "externaldrive.fill", status: model.storage.title)
+                SettingsRow("Shared Storage", icon: "externaldrive.fill", status: model.storage.title)
             } footer: {
                 Text(LocalizedStringKey(model.storage.detail))
             }
@@ -121,8 +133,8 @@ struct GeneralSettingsView: View {
             Section("About") {
                 LabeledContent("App", value: "iTorah Settings")
                 LabeledContent("Version", value: version)
-                SLink("Privacy & Security", icon: "hand.raised.fill") { SecuritySettingsView() }
-                SLink("Diagnostics", icon: "stethoscope") { DiagnosticsView() }
+                SettingsNavigationRow("Privacy & Security", icon: "hand.raised.fill") { SecuritySettingsView() }
+                SettingsNavigationRow("Diagnostics", icon: "stethoscope") { DiagnosticsView() }
             }
         }
         .accessibilityIdentifier("screen.general")
@@ -142,7 +154,7 @@ struct DefaultAISettingsView: View {
     }
 
     var body: some View {
-        CustomList(title: "Default AI & Model") {
+        SettingsPage(title: "Default AI & Model") {
             Section {
                 Picker("Provider", selection: $providerID) {
                     Text("Choose a Provider").tag("")
@@ -183,22 +195,21 @@ struct DefaultAISettingsView: View {
 
 struct SecuritySettingsView: View {
     @EnvironmentObject private var model: SettingsModel
-    @State private var showingTitle = true
 
     var body: some View {
-        CustomList(title: showingTitle ? "Privacy & Security" : "") {
+        SettingsPage(title: "Privacy & Security") {
             Section {
-                Placard(title: "Privacy & Security", icon: "hand.raised.fill", description: "Control access to the accounts shared by your iTorah apps.", isVisible: $showingTitle)
+                SettingsOverview(symbol: "lock.shield", summary: "Control access to the accounts shared by your iTorah apps.")
             }
             Section("Credential Protection") {
-                SLabel("Authentication", icon: "lock.fill", status: model.biometricName)
+                SettingsRow("Authentication", icon: "lock.fill", status: model.biometricName)
                 Text("Reveal, replace, delete and connection tests require device-owner authentication.")
                     .foregroundStyle(.secondary)
                 Text(LocalizedStringKey(model.credentialProtectionDescription))
                     .foregroundStyle(.secondary)
             }
             Section {
-                SLink("Apps", icon: "square.grid.2x2.fill") { AppsView() }
+                SettingsNavigationRow("Apps", icon: "square.grid.2x2.fill") { AppsView() }
             } header: {
                 Text("App Access")
             } footer: {
@@ -208,7 +219,7 @@ struct SecuritySettingsView: View {
                 Text("Revealed credentials and unsaved key fields are cleared when the app becomes inactive. Revealed keys also hide automatically after 30 seconds.")
             }
             Section {
-                SLink("Accounts & API Keys", icon: "key.fill") { AccountsView() }
+                SettingsNavigationRow("Accounts & API Keys", icon: "key.fill") { AccountsView() }
             } header: {
                 Text("Removing Access")
             } footer: {
@@ -226,7 +237,7 @@ struct DiagnosticsView: View {
     @EnvironmentObject private var model: SettingsModel
 
     var body: some View {
-        CustomList(title: "Diagnostics") {
+        SettingsPage(title: "Diagnostics") {
             Section {
                 ForEach(model.diagnostics) { diagnostic in
                     LabeledContent {

@@ -1,57 +1,20 @@
-# Native Settings UI: source provenance and visual acceptance
+# iTorah Settings design and visual acceptance
 
-## Baselines
+## Current public interface
 
-The original design reference is `zhrispineda/Settings-iOS` commit
-`053339b604d3c9581591ce22d6da1ff2e7d21224`. The existing iTorah fork before this
-change is `cb043c5b6e776c794b4b388d204049a64039c565`. Exact SHA-256 hashes of the
-original template files are recorded in `ui-original-source-hashes.json`.
+The current product UI uses independently written SwiftUI lists, navigation rows
+with an inline symbol and stacked status, compact indigo overview panels, an
+iTorah-branded sidebar, and an alphabetical app directory. It keeps stock
+navigation, search, section indexing, and Dynamic Type without copying the
+original color tiles, offsets, account header, or scrolling title effect.
+The public target uses the iTorah icon and local product copy. The credential
+model, storage contracts, entitlements, and provider selection are unchanged.
 
-The public app uses copies of those native component implementations with the
-changes listed below. It does not use the custom gradient app cards or a second
-Form-based visual system. Native SwiftUI navigation, grouped Lists, label rows,
-section headers, footers and controls remain responsible for rendering.
-
-## Component mapping
-
-| Original source | Public source | Retained behavior and necessary differences |
-| --- | --- | --- |
-| `Preferences/Templates/CustomList.swift` | `PublicSettings/Components/SettingsComponents.swift` / `CustomList` | Native List, inline title, original −17.5 pt top adjustment and −4 pt iPad horizontal adjustment. Replaced private device capability convenience with public `UIDevice.current.userInterfaceIdiom`. Destination ownership belongs to each link instead of a global route registry. |
-| `Preferences/Templates/SLink.swift` | `SLink` in the same public file | The same NavigationLink → Label → LabeledContent structure, subtitle and trailing status, badge and native disclosure. Uses a destination closure instead of registering a retained closure under a string; stable accessibility IDs are added by callers. Translates app-owned localization keys. |
-| `Preferences/Templates/SLabel.swift` | `SLabel` | Original Label/LabeledContent/badge layout. Removed the special Apple follow-up string lookup. |
-| `Preferences/Templates/IconView.swift` | `IconView` | Private bundle/UTI icon extraction removed. Uses public SF Symbols with the fork's existing 29 × 29 pt, 16 pt medium glyph, 6.5 pt continuous corner geometry. Apple-owned icons are not copied into the release. |
-| `Preferences/Templates/IconToggle.swift` | `IconToggle` | Original native Toggle/Label content. Product settings never impersonate or simulate system switches. |
-| `Preferences/Templates/Placard.swift` | `Placard` | Original 10 pt stack spacing, scaled icon, title and detail typography, padding and scrolling title behavior. Removed the unused beta badge branch. |
-| `Preferences/Views/Layout/SettingsGroup.swift` | `SettingsGroup` | Native sidebar/compact NavigationLink rows; preserves the compact −5 pt row adjustment at standard text sizes. Accessibility text sizes use natural row expansion. Product routes replace simulated device capabilities and switches. |
-| `Preferences/Views/Layout/AppleAccountSection.swift` | `AccountSectionLabel` | Same 60 × 60 pt image allocation, HStack and title3/footnote text. Public person symbol and accurate shared-service-account copy replace Apple's account icon and simulated sign-in. |
-| Original `AppsView` | `PublicSettings/Views/AppAndGeneralViews.swift` / `AppsView` | Restores alphabetic sections and native section index, search and native rows. Lists real known iTorah products, and displays observed connection status instead of an unconditional green “synced” label. |
-
-The result intentionally preserves component layout while using iTorah content.
-It is not a pixel-identical copy of every screen in Apple's Settings app: branded
-artwork, product entries, actual account state, accessibility text and permitted
-functionality differ. Those differences must not be described as an exact match.
-
-## Independent rendering fixture
-
-`PublicSettings/Testing/OriginalComponentReference.swift` is compiled only with
-`DEBUG`. `OriginalComponentReferenceView` contains separately copied pinned
-upstream rendering bodies. It does not call production components. The sole icon
-replacement is the public symbol tile needed to avoid private icon extraction;
-`SLabel`'s unused private follow-up localization is also removed.
-
-`CurrentComponentReferenceView` renders the same deterministic content using the
-production components. Root's app entry maps `--ui-parity-reference` and
-`--ui-parity-current` to these views. The fixture contains a placard, links,
-trailing status, a toggle and a plain row. Tap `parity.link` and verify
-`parity.destination` in both fixtures to check that the navigation change retains
-the expected push behavior.
-
-Use the same simulator, orientation, locale, color scheme, Dynamic Type size and
-status-bar override for each capture. Run English and Hebrew at a minimum, with
-iPhone and iPad; include dark appearance and an accessibility text-size sample.
-Mask only nondeterministic system status-bar pixels when computing differences.
-Inspect the actual captures as well as any pixel metric. A reference fixture
-comparison checks component geometry, not the full app's behavior.
+The old pixel comparison tested deliberate fidelity to a third-party reference.
+That is no longer the acceptance target. The copied DEBUG fixture and its launch
+paths have been removed. Verify the actual product using the checks below
+instead. Existing screenshots and tests of the old presentation remain evidence
+only for their original SHA.
 
 ## Product acceptance
 
@@ -79,9 +42,26 @@ General, Privacy & Security and the credential editor. Verify:
 - There is no simulated Apple Account login, no credential entry for an Apple
   Account password and no system-settings control that only changes local state.
 
-## Evidence status
+## Historical provenance through build 2001
 
-This document describes source decisions and required acceptance. It does not
-assert that simulator captures, native compilation, biometric authentication,
-physical-device sharing or TestFlight processing have passed. Those results are
-recorded by the designated integration/release owner against the final source SHA.
+Build 2001's source was iTorah commit
+`784962fdf88eb826d854872fa72998a72f0dda66`. That app adapted UI from
+[`zhrispineda/Settings-iOS` at `053339b`](https://github.com/zhrispineda/Settings-iOS/tree/053339b604d3c9581591ce22d6da1ff2e7d21224).
+The baseline before the public product changes was iTorah commit
+`cb043c5b6e776c794b4b388d204049a64039c565`. The original template hashes are
+retained in [ui-original-source-hashes.json](ui-original-source-hashes.json).
+The table below documents the old implementation, not the current source.
+
+## Component mapping
+
+| Original source | Public source | Retained behavior and necessary differences |
+| --- | --- | --- |
+| `Preferences/Templates/CustomList.swift` | `PublicSettings/Components/SettingsComponents.swift` / `CustomList` | Native List, inline title, original −17.5 pt top adjustment and −4 pt iPad horizontal adjustment. Replaced private device capability convenience with public `UIDevice.current.userInterfaceIdiom`. Destination ownership belongs to each link instead of a global route registry. |
+| `Preferences/Templates/SLink.swift` | `SLink` in the same public file | The same NavigationLink → Label → LabeledContent structure, subtitle and trailing status, badge and native disclosure. Uses a destination closure instead of registering a retained closure under a string; stable accessibility IDs are added by callers. Translates app-owned localization keys. |
+| `Preferences/Templates/SLabel.swift` | `SLabel` | Original Label/LabeledContent/badge layout. Removed the special Apple follow-up string lookup. |
+| `Preferences/Templates/IconView.swift` | `IconView` | Private bundle/UTI icon extraction removed. Uses public SF Symbols with the fork's existing 29 × 29 pt, 16 pt medium glyph, 6.5 pt continuous corner geometry. Apple-owned icons are not copied into the release. |
+| `Preferences/Templates/IconToggle.swift` | `IconToggle` | Original native Toggle/Label content. Product settings never impersonate or simulate system switches. |
+| `Preferences/Templates/Placard.swift` | `Placard` | Original 10 pt stack spacing, scaled icon, title and detail typography, padding and scrolling title behavior. Removed the unused beta badge branch. |
+| `Preferences/Views/Layout/SettingsGroup.swift` | `SettingsGroup` | Native sidebar/compact NavigationLink rows; preserves the compact −5 pt row adjustment at standard text sizes. Accessibility text sizes use natural row expansion. Product routes replace simulated device capabilities and switches. |
+| `Preferences/Views/Layout/AppleAccountSection.swift` | `AccountSectionLabel` | Same 60 × 60 pt image allocation, HStack and title3/footnote text. Public person symbol and accurate shared-service-account copy replace Apple's account icon and simulated sign-in. |
+| Original `AppsView` | `PublicSettings/Views/AppAndGeneralViews.swift` / `AppsView` | Restores alphabetic sections and native section index, search and native rows. Lists real known iTorah products, and displays observed connection status instead of an unconditional green “synced” label. |

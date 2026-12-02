@@ -23,7 +23,6 @@ $(SRCROOT)/PublicSettings/Services/BiometricSecurityService.swift
 $(SRCROOT)/PublicSettings/Services/ProviderValidationService.swift
 $(SRCROOT)/PublicSettings/Services/SettingsModel.swift
 $(SRCROOT)/PublicSettings/Testing
-$(SRCROOT)/PublicSettings/Testing/OriginalComponentReference.swift
 $(SRCROOT)/PublicSettings/Testing/SharingProbe.swift
 $(SRCROOT)/PublicSettings/Views
 $(SRCROOT)/PublicSettings/Views/AppAndGeneralViews.swift

@@ -1,221 +1,95 @@
 import SwiftUI
 
-// Adapted from Preferences/Templates at upstream 053339b604d3c9581591ce22d6da1ff2e7d21224.
-// The original native List/Label/LabeledContent/Toggle geometry is retained.
-// See docs/ui-parity.md for the exact public-API and accessibility changes.
-
-struct CustomList<Content: View>: View {
-    var title = ""
-    var topPadding = false
+struct SettingsPage<Content: View>: View {
+    let title: String
     @ViewBuilder let content: Content
 
     var body: some View {
         List { content }
+            .listStyle(.insetGrouped)
             .navigationTitle(LocalizedStringKey(title))
             .navigationBarTitleDisplayMode(.inline)
-            .padding(.top, topPadding ? 0 : -17.5)
-            .padding(.horizontal, UIDevice.current.userInterfaceIdiom == .pad ? -4 : 0)
     }
 }
 
-struct SLink<Destination: View>: View {
-    var title: String
-    var icon: String
-    var subtitle: String
-    var status: String
-    var badgeCount: Int
-    private let destinationBuilder: () -> Destination
+struct SettingsNavigationRow<Destination: View>: View {
+    let title: String
+    let icon: String
+    let status: String
+    private let destination: () -> Destination
 
     init(
         _ title: String,
-        icon: String = "",
-        subtitle: String = "",
+        icon: String,
         status: String = "",
-        badgeCount: Int = 0,
         @ViewBuilder destination: @escaping () -> Destination
     ) {
         self.title = title
         self.icon = icon
-        self.subtitle = subtitle
         self.status = status
-        self.badgeCount = badgeCount
-        self.destinationBuilder = destination
+        self.destination = destination
     }
 
     var body: some View {
-        NavigationLink(destination: destinationBuilder) {
-            Label {
-                LabeledContent {
-                    if !status.isEmpty {
-                        Text(LocalizedStringKey(status))
-                            .foregroundStyle(.placeholder)
-                    }
-                } label: {
-                    Text(LocalizedStringKey(title))
-                    if !subtitle.isEmpty { Text(LocalizedStringKey(subtitle)) }
-                }
-            } icon: {
-                if !icon.isEmpty { IconView(icon) }
-            }
-            .badge(badgeCount)
-            .badgeProminence(.increased)
+        NavigationLink {
+            destination()
+        } label: {
+            SettingsRow(title, icon: icon, status: status)
         }
     }
 }
 
-struct SLabel: View {
-    var title: String
-    var icon: String
-    var status: String
-    var badgeCount: Int
-    var selected: Bool
+struct SettingsRow: View {
+    let title: String
+    let icon: String
+    let status: String
 
-    init(_ title: String, icon: String = "", status: String = "", badgeCount: Int = 0, selected: Bool = false) {
+    init(_ title: String, icon: String = "", status: String = "") {
         self.title = title
         self.icon = icon
         self.status = status
-        self.badgeCount = badgeCount
-        self.selected = selected
     }
 
     var body: some View {
-        Label {
-            LabeledContent {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            if !icon.isEmpty {
+                Image(systemName: icon)
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.indigo)
+                    .accessibilityHidden(true)
+            }
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(LocalizedStringKey(title))
+                    .foregroundStyle(.primary)
                 if !status.isEmpty {
                     Text(LocalizedStringKey(status))
-                        .foregroundStyle(.placeholder)
-                        .fontWeight(selected ? .semibold : .none)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
                 }
-            } label: {
-                Text(LocalizedStringKey(title))
-            }
-        } icon: {
-            if !icon.isEmpty { IconView(icon) }
-        }
-        .badge(badgeCount)
-        .badgeProminence(.increased)
-    }
-}
-
-/// The public SF Symbols branch of the original IconView, including its 29 × 29 tile.
-/// App-owned assets can be added explicitly; this never loads another app's bundle.
-struct IconView: View {
-    let icon: String
-    init(_ icon: String = "") { self.icon = icon }
-
-    var body: some View {
-        if !icon.isEmpty {
-            Image(systemName: icon)
-                .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(.white)
-                .frame(width: 29, height: 29)
-                .background(iconColor)
-                .clipShape(RoundedRectangle(cornerRadius: 6.5, style: .continuous))
-                .accessibilityHidden(true)
-        }
-    }
-
-    private var iconColor: Color {
-        if icon.contains("sparkles") || icon.contains("bubble") { return .blue }
-        if icon.contains("note") || icon.contains("slider") { return .orange }
-        if icon.contains("character") || icon.contains("book") { return .purple }
-        if icon.contains("magnifyingglass") || icon.contains("network") { return .teal }
-        if icon.contains("wrench") || icon.contains("hammer") { return .gray }
-        if icon.contains("lock") || icon.contains("shield") { return .green }
-        if icon.contains("person") || icon.contains("stethoscope") { return .indigo }
-        return .blue
-    }
-}
-
-struct IconToggle: View {
-    var title: String
-    @Binding var isOn: Bool
-    var icon: String
-    var subtitle: String
-
-    init(_ title: String, isOn: Binding<Bool>, icon: String, subtitle: String = "") {
-        self.title = title
-        self._isOn = isOn
-        self.icon = icon
-        self.subtitle = subtitle
-    }
-
-    var body: some View {
-        Toggle(isOn: $isOn) {
-            Label {
-                Text(LocalizedStringKey(title))
-                if !subtitle.isEmpty { Text(LocalizedStringKey(subtitle)) }
-            } icon: {
-                if !icon.isEmpty { IconView(icon) }
             }
         }
+        .padding(.vertical, 5)
     }
 }
 
-struct Placard: View {
-    @State private var opacity = 0.0
-    @State private var frameY = 0.0
-    var title: String
-    var icon = ""
-    var description = ""
-    @Binding var isVisible: Bool
+struct SettingsOverview: View {
+    let symbol: String
+    let summary: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            IconView(icon)
-                .scaleEffect(2)
-                .padding([.top, .leading], 15)
+        VStack(alignment: .leading, spacing: 12) {
+            Image(systemName: symbol)
+                .font(.title.weight(.semibold))
+                .foregroundStyle(.indigo)
                 .accessibilityHidden(true)
-            Text(LocalizedStringKey(title))
-                .font(.title2.bold())
-                .padding(.top, 19)
-                .padding(.bottom, -5)
-            Text(LocalizedStringKey(description))
-                .font(.headline)
-                .fontWeight(.regular)
-                .foregroundStyle(.secondary)
-                .padding(.bottom, 2)
+            Text(LocalizedStringKey(summary))
+                .font(.callout)
+                .foregroundStyle(.primary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .fixedSize(horizontal: false, vertical: true)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                Text(LocalizedStringKey(title))
-                    .fontWeight(.semibold)
-                    .opacity(frameY < 50 ? opacity : 0)
-            }
-        }
-        .overlay {
-            GeometryReader { geometry in
-                Color.clear
-                    .onChange(of: geometry.frame(in: .scrollView).minY) { _, newValue in
-                        frameY = newValue
-                        opacity = (frameY - 50) / -30
-                    }
-            }
-        }
-        .onAppear { isVisible = false }
-        .onDisappear { isVisible = true }
-    }
-}
-
-/// The original SettingsGroup link rows, with product routes replacing device simulations.
-struct SettingsGroup: View {
-    let routes: [SettingsRoute]
-    @Binding var selection: SettingsRoute?
-    @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    var body: some View {
-        Section {
-            ForEach(routes) { route in
-                NavigationLink(value: route) {
-                    SLabel(route.title, icon: route.symbol, selected: selection == route)
-                }
-                .foregroundStyle(.primary)
-                .padding(.vertical, sizeClass == .compact && !dynamicTypeSize.isAccessibilitySize ? -5 : 0)
-                .accessibilityIdentifier("route.\(route.rawValue)")
-            }
-        }
+        .padding(.vertical, 12)
+        .listRowBackground(Color.indigo.opacity(0.10))
     }
 }
