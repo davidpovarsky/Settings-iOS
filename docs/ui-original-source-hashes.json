@@ -1,0 +1,10 @@
+{
+  "upstreamCommit": "053339b604d3c9581591ce22d6da1ff2e7d21224",
+  "files": {
+    "Preferences/Templates/CustomList.swift": "c7af24c1fc823d399895f3c1f78bbd615080f213f267c8acfadecd40530df20c",
+    "Preferences/Templates/SLink.swift": "59953c4ef96d37541b283bbda220d64ccd3df232506bac2ed0a34bb7e7e0da3d",
+    "Preferences/Templates/SLabel.swift": "d7658257550ca175cb8e3fb975cf000188d32fdb138c4016e5f430b76a97bf6a",
+    "Preferences/Templates/IconToggle.swift": "4af393b8a4a26a53d45009ed097962cb191d483c080ae165f3764c6d1d8f384e",
+    "Preferences/Templates/Placard.swift": "10e3481e78b907e8ec63a0931cfed2d82b31584a0257ffd618295b577e4a6464"
+  }
+}

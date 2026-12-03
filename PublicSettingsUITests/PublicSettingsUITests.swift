@@ -1,0 +1,139 @@
+import XCTest
+
+final class PublicSettingsUITests: XCTestCase {
+    override func setUpWithError() throws { continueAfterFailure = false }
+
+    func testNativeNavigationAndProviderEditor() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        attach(app, "public-main-iphone-en")
+        let ai = app.buttons["route.ai"]
+        XCTAssertTrue(ai.waitForExistence(timeout: 8))
+        ai.tap()
+        let provider = app.buttons["provider.openai"]
+        XCTAssertTrue(provider.waitForExistence(timeout: 5))
+        provider.tap()
+        XCTAssertTrue(app.buttons["credential.add"].waitForExistence(timeout: 5))
+        app.buttons["credential.add"].tap()
+        XCTAssertTrue(app.secureTextFields.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["credential.save"].isEnabled)
+        attach(app, "provider-empty-editor")
+    }
+
+    /// Run on the dedicated fresh simulator with no existing OpenAI account.
+    func testBackgroundingCancelsPendingCredentialSave() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "ai", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let provider = app.buttons["provider.openai"]
+        XCTAssertTrue(provider.waitForExistence(timeout: 8))
+        provider.tap()
+        app.buttons["credential.add"].tap()
+        let secret = app.secureTextFields["credential.secret"]
+        XCTAssertTrue(secret.waitForExistence(timeout: 5))
+        secret.tap()
+        secret.typeText("synthetic-ui-authentication-probe")
+        app.buttons["credential.save"].tap()
+        let approve = app.buttons["credential.approveEndpoint"].firstMatch
+        XCTAssertTrue(approve.waitForExistence(timeout: 5))
+        approve.tap()
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        let save = app.buttons["credential.save"]
+        XCTAssertTrue(save.waitForExistence(timeout: 8))
+        let disabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == false"), object: save)
+        XCTAssertEqual(XCTWaiter.wait(for: [disabled], timeout: 8), .completed)
+        if app.alerts.buttons["OK"].exists { app.alerts.buttons["OK"].tap() }
+        attach(app, "background-cancelled-credential-save")
+        app.buttons["Cancel"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Not Configured"].exists)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "account.")).count, 0)
+    }
+
+    func testTwoSeparateAppsExchangeSharedKeychainAndContainerData() {
+        let nonce = UUID().uuidString
+        let app = XCUIApplication()
+        let peer = XCUIApplication(bundleIdentifier: "com.itorah.settings.qa.peer")
+        addTeardownBlock {
+            peer.terminate()
+            app.terminate()
+            app.launchArguments = ["--sharing-cleanup", nonce]
+            app.launch()
+        }
+        app.launchArguments = ["--sharing-write", nonce]
+        app.launch()
+        assertLabel(app.staticTexts["sharing.result"], equals: "write-passed")
+        app.terminate()
+        peer.launchArguments = ["--sharing-reply", nonce]
+        peer.launch()
+        assertLabel(peer.staticTexts["sharing.peer.result"], equals: "peer-passed")
+        peer.terminate()
+        app.launchArguments = ["--sharing-verify", nonce]
+        app.launch()
+        assertLabel(app.staticTexts["sharing.result"], equals: "cross-app-passed")
+        attach(app, "cross-app-verification")
+        app.terminate()
+        app.launchArguments = ["--sharing-cleanup", nonce]
+        app.launch()
+        assertLabel(app.staticTexts["sharing.result"], equals: "cleanup-passed")
+    }
+
+    func testHebrewRTLAndAccessibilityText() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "security", "-AppleLanguages", "(he)", "-AppleLocale", "he_IL",
+                               "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        XCTAssertTrue(app.otherElements["screen.security"].waitForExistence(timeout: 8)
+                      || app.collectionViews["screen.security"].exists)
+        let authentication = app.staticTexts["אימות זהות"]
+        if !authentication.exists { app.swipeUp() }
+        XCTAssertTrue(authentication.exists)
+        attach(app, "hebrew-accessibility-security")
+    }
+
+    func testHebrewTabletSidebarAndAppDirectory() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let apps = app.buttons["route.apps"]
+        XCTAssertTrue(apps.waitForExistence(timeout: 8))
+        attach(app, "tablet-hebrew-main")
+        apps.tap()
+        let hanlin = app.buttons["app.hanlin"]
+        XCTAssertTrue(hanlin.waitForExistence(timeout: 5))
+        attach(app, "tablet-hebrew-apps-selection")
+        hanlin.tap()
+        let detail = app.collectionViews["screen.app.hanlin"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 5) || app.otherElements["screen.app.hanlin"].exists)
+    }
+
+    func testHebrewTabletAppsHeaderIsBelowNavigationBar() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        let apps = app.buttons["route.apps"]
+        XCTAssertTrue(apps.waitForExistence(timeout: 8))
+        apps.tap()
+        let header = app.staticTexts["H"]
+        XCTAssertTrue(header.waitForExistence(timeout: 5))
+        let navigationBar = app.navigationBars["אפליקציות"]
+        XCTAssertTrue(navigationBar.exists)
+        XCTAssertGreaterThanOrEqual(header.frame.minY, navigationBar.frame.maxY)
+        attach(app, "tablet-hebrew-apps-header-corrected")
+    }
+
+    private func assertLabel(_ element: XCUIElement, equals expected: String, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: 8), file: file, line: line)
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", expected), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [expectation], timeout: 8), .completed,
+                       "Expected \(expected); got \(element.label)", file: file, line: line)
+    }
+
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

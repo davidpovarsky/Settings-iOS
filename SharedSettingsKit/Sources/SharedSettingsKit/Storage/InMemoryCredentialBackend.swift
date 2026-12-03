@@ -30,6 +30,15 @@ public final class InMemoryCredentialBackend: CredentialStorageBackend, @uncheck
         storage.removeValue(forKey: fullKey(key: key, accessGroup: accessGroup))
     }
 
+    public func insertIfAbsent(data: Data, key: String, accessGroup: String?) throws -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        let address = fullKey(key: key, accessGroup: accessGroup)
+        guard storage[address] == nil else { return false }
+        storage[address] = data
+        return true
+    }
+
     public func contains(key: String, accessGroup: String?) throws -> Bool {
         lock.lock()
         defer { lock.unlock() }
@@ -40,5 +49,12 @@ public final class InMemoryCredentialBackend: CredentialStorageBackend, @uncheck
         lock.lock()
         defer { lock.unlock() }
         storage.removeAll()
+    }
+
+    public func keys(accessGroup: String?) throws -> [String] {
+        lock.lock()
+        defer { lock.unlock() }
+        let prefix = "\(accessGroup ?? "default")::"
+        return storage.keys.filter { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) }.sorted()
     }
 }

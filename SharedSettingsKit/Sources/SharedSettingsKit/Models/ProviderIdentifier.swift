@@ -29,6 +29,12 @@ public struct ProviderIdentifier: RawRepresentable, Hashable, Codable, Sendable,
         return ProviderIdentifier(rawValue: "ai.custom.\(clean)")
     }
 
+    /// Use a persisted UUID for new custom providers so colliding/renamed labels never
+    /// accidentally select another provider's credential or endpoint.
+    public static func customAI(identifier: UUID = UUID()) -> ProviderIdentifier {
+        ProviderIdentifier(rawValue: "ai.custom.\(identifier.uuidString.lowercased())")
+    }
+
     // MARK: - Search Providers
     public static let tavily = ProviderIdentifier(rawValue: "search.tavily.primary")
     public static let bochaAI = ProviderIdentifier(rawValue: "search.bochaai.primary")
