@@ -29,6 +29,7 @@ $(SRCROOT)/PublicSettings/Views
 $(SRCROOT)/PublicSettings/Views/AppAndGeneralViews.swift
 $(SRCROOT)/PublicSettings/Views/ContentView.swift
 $(SRCROOT)/PublicSettings/Views/CredentialViews.swift
+$(SRCROOT)/PublicSettings/Views/ITorahAccountCenter.swift
 $(SRCROOT)/PublicSettings/iTorahSettings.entitlements
 $(SRCROOT)/SharedSettingsKit/Sources
 $(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit

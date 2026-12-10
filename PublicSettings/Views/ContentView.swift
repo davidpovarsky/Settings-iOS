@@ -19,6 +19,12 @@ struct ContentView: View {
             List(selection: $selection) {
                 if searchText.isEmpty {
                     Section {
+                        NavigationLink(value: SettingsRoute.itorahAccount) {
+                            ITorahAccountSectionLabel()
+                        }
+                        .accessibilityIdentifier("route.itorahAccount")
+                    }
+                    Section {
                         NavigationLink(value: SettingsRoute.accounts) {
                             AccountSectionLabel()
                         }
@@ -62,6 +68,7 @@ struct SettingsDestination: View {
 
     @ViewBuilder var body: some View {
         switch route {
+        case .itorahAccount: ITorahAccountCenter()
         case .accounts: AccountsView()
         case .apps: AppsView()
         case .ai: ProvidersView(category: .ai)
