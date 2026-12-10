@@ -149,6 +149,85 @@ final class PublicSettingsUITests: XCTestCase {
         attach(app, "tablet-hebrew-apps-header-corrected")
     }
 
+    func testITorahAccountRegistrationIsNotLive() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let route = app.buttons["route.itorahAccount"]
+        XCTAssertTrue(route.waitForExistence(timeout: 8))
+        XCTAssertEqual(app.buttons.matching(identifier: "route.itorahAccount").count, 1)
+        XCTAssertFalse(app.buttons["route.account"].exists)
+        XCTAssertFalse(app.buttons["route.accounts"].exists)
+        attach(app, "single-account-sidebar")
+        route.tap()
+        let create = app.buttons["itorah.account.create"]
+        XCTAssertTrue(create.waitForExistence(timeout: 8))
+        attach(app, "itorah-account-signed-out")
+        create.tap()
+        XCTAssertTrue(app.staticTexts["itorah.account.registrationUnavailable"].waitForExistence(timeout: 8)
+                      || app.otherElements["itorah.account.registrationUnavailable"].exists)
+        XCTAssertEqual(app.secureTextFields.count, 0)
+        XCTAssertEqual(app.textFields.count, 0)
+        attach(app, "itorah-account-registration-gated")
+        app.buttons["itorah.account.setup.close"].tap()
+        XCTAssertTrue(create.waitForExistence(timeout: 5))
+    }
+
+    func testITorahAccountProviderManagementIsNested() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "itorahAccount", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let providers = app.buttons["itorah.account.providerAccounts"]
+        if !providers.isHittable { app.swipeUp() }
+        XCTAssertTrue(providers.waitForExistence(timeout: 8))
+        XCTAssertTrue(providers.isHittable)
+        providers.tap()
+        let sharedStorage = app.staticTexts["Shared Storage"]
+        XCTAssertTrue(sharedStorage.waitForExistence(timeout: 8))
+        attach(app, "nested-service-accounts")
+    }
+
+    func testITorahAccountLocalFixtureLifecycle() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "itorahAccount", "--itorah-account-fixture",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let create = app.buttons["itorah.account.create"]
+        XCTAssertTrue(create.waitForExistence(timeout: 8))
+        create.tap()
+        let name = app.textFields["itorah.account.fixture.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        let next = app.buttons["itorah.account.fixture.continue"]
+        XCTAssertFalse(next.isEnabled)
+        name.tap()
+        name.typeText("iTorah QA")
+        XCTAssertTrue(next.isEnabled)
+        XCTAssertTrue(next.isHittable)
+        attach(app, "itorah-account-before-confirmation")
+        next.tap()
+        let closed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: app.textFields["itorah.account.fixture.name"])
+        let result = XCTWaiter.wait(for: [closed], timeout: 10)
+        attach(app, "itorah-account-after-confirmation")
+        XCTAssertEqual(result, .completed, "The setup sheet should dismiss on confirmation.")
+        XCTAssertTrue(app.staticTexts["itorah.account.name"].waitForExistence(timeout: 8))
+        XCTAssertEqual(app.staticTexts["itorah.account.name"].label, "iTorah QA")
+        attach(app, "itorah-account-local-fixture")
+        let plans = app.buttons["itorah.account.subscriptions"]
+        if !plans.isHittable { app.swipeUp() }
+        plans.tap()
+        XCTAssertTrue(app.staticTexts["iTorah Plus"].waitForExistence(timeout: 5))
+        attach(app, "itorah-account-sample-subscription")
+    }
+
+    func testITorahAccountHebrewEntry() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "itorahAccount", "-AppleLanguages", "(he)", "-AppleLocale", "he_IL"]
+        app.launch()
+        XCTAssertTrue(app.buttons["itorah.account.create"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["חשבון iTorah"].exists)
+        attach(app, "itorah-account-hebrew")
+    }
+
     private func assertLabel(_ element: XCUIElement, equals expected: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 8), file: file, line: line)
         let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", expected), object: element)

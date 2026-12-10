@@ -16,6 +16,7 @@
 		3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 295330806318A8BFBAA65455 /* Localizable.strings */; };
 		494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */; };
 		49FC9A331EFE63805DBE59DF /* PublicSettingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */; };
+		2B31552F316026C945A8F001 /* ITorahAccountCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B31552F316026C945A8F002 /* ITorahAccountCenter.swift */; };
 		569CC2B149601805BEF0E07C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD0D1C7436981696E7E9C1A /* ContentView.swift */; };
 		6A600AA5631AA4D88F55AE52 /* PublicSettingsUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */; };
 		6FB7B74AD9C7634220BA9CBA /* ProviderValidationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9C2568E7DEE1EB17B58B6C /* ProviderValidationService.swift */; };
@@ -76,6 +77,7 @@
 		C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderValidationTests.swift; sourceTree = "<group>"; };
 		C22B68822E377C08EA43D22C /* SharingProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharingProbe.swift; sourceTree = "<group>"; };
 		CD4674ABB7F2E753B95CF0BA /* SettingsPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPresentation.swift; sourceTree = "<group>"; };
+		2B31552F316026C945A8F002 /* ITorahAccountCenter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITorahAccountCenter.swift; sourceTree = "<group>"; };
 		DAD0D1C7436981696E7E9C1A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicSettingsUITests.swift; sourceTree = "<group>"; };
 		F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 			isa = PBXGroup;
 			children = (
 				848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */,
+				2B31552F316026C945A8F002 /* ITorahAccountCenter.swift */,
 				DAD0D1C7436981696E7E9C1A /* ContentView.swift */,
 				B82337D45285CBE66C9DA805 /* CredentialViews.swift */,
 			);
@@ -443,6 +446,7 @@
 			files = (
 				9A3C505A9D499E9FBE9E0310 /* AppAndGeneralViews.swift in Sources */,
 				494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */,
+				2B31552F316026C945A8F001 /* ITorahAccountCenter.swift in Sources */,
 				569CC2B149601805BEF0E07C /* ContentView.swift in Sources */,
 				FDE6482298E4EF71C57AAFA0 /* CredentialViews.swift in Sources */,
 				916AA05761FD059EB13BCE7A /* OriginalComponentReference.swift in Sources */,
