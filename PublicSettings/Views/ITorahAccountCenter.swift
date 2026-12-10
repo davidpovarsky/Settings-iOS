@@ -133,6 +133,8 @@ struct ITorahAccountCenter: View {
                 accountLink(.personal)
                 accountLink(.security)
                 accountLink(.privacy)
+                SLink("Service Accounts & API Keys", icon: "key.fill") { AccountsView() }
+                    .accessibilityIdentifier("itorah.account.providerAccounts")
             }
             Section("iTorah Services") {
                 accountLink(.subscriptions)
@@ -149,7 +151,7 @@ struct ITorahAccountCenter: View {
                 }
                 .accessibilityIdentifier("itorah.account.website")
             } footer: {
-                Text("The website is a read-only preview. Your existing shared provider accounts are managed separately.")
+                Text("The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys.")
             }
             #if DEBUG
             if isFixtureEnabled && fixtureName != nil {

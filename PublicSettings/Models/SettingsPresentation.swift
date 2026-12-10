@@ -30,7 +30,7 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
     var title: String {
         switch self {
         case .itorahAccount: "iTorah Account"
-        case .accounts: "Accounts & API Keys"
+        case .accounts: "Service Accounts & API Keys"
         case .apps: "Apps"
         case .ai: "AI Providers"
         case .search: "Search Providers"
@@ -44,7 +44,7 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
     var symbol: String {
         switch self {
         case .itorahAccount: "person.crop.circle.fill"
-        case .accounts: "person.crop.circle.fill"
+        case .accounts: "key.fill"
         case .apps: "square.grid.2x2.fill"
         case .ai: "sparkles"
         case .search: "magnifyingglass"

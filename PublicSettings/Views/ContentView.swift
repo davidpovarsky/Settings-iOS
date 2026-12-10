@@ -24,12 +24,6 @@ struct ContentView: View {
                         }
                         .accessibilityIdentifier("route.itorahAccount")
                     }
-                    Section {
-                        NavigationLink(value: SettingsRoute.accounts) {
-                            AccountSectionLabel()
-                        }
-                        .accessibilityIdentifier("route.account")
-                    }
                     SettingsGroup(routes: [.general, .ai, .search, .tools], selection: $selection)
                     SettingsGroup(routes: [.security], selection: $selection)
                     SettingsGroup(routes: [.apps], selection: $selection)
@@ -81,29 +75,6 @@ struct SettingsDestination: View {
     }
 }
 
-/// The original AppleAccountSection HStack, image size and text styles, with iTorah content.
-private struct AccountSectionLabel: View {
-    var body: some View {
-        HStack {
-            Image(systemName: "person.crop.circle.fill")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.blue)
-                .frame(width: 60, height: 60)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading) {
-                Text("Accounts & API Keys")
-                    .bold()
-                    .font(.title3)
-                Text("Manage the service accounts shared by your iTorah apps.")
-                    .foregroundStyle(.secondary)
-                    .font(.footnote)
-            }
-            .padding(.leading, 0)
-        }
-    }
-}
-
 struct AccountsView: View {
     @EnvironmentObject private var model: SettingsModel
     @State private var showingTitle = true
@@ -113,11 +84,11 @@ struct AccountsView: View {
     }
 
     var body: some View {
-        CustomList(title: showingTitle ? "Accounts & API Keys" : "") {
+        CustomList(title: showingTitle ? "Service Accounts & API Keys" : "") {
             Section {
                 Placard(
-                    title: "Accounts & API Keys",
-                    icon: "person.crop.circle.fill",
+                    title: "Service Accounts & API Keys",
+                    icon: "key.fill",
                     description: "Manage service credentials on this device and choose which account your iTorah apps use.",
                     isVisible: $showingTitle
                 )

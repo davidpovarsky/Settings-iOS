@@ -155,7 +155,10 @@ final class PublicSettingsUITests: XCTestCase {
         app.launch()
         let route = app.buttons["route.itorahAccount"]
         XCTAssertTrue(route.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["route.account"].exists)
+        XCTAssertEqual(app.buttons.matching(identifier: "route.itorahAccount").count, 1)
+        XCTAssertFalse(app.buttons["route.account"].exists)
+        XCTAssertFalse(app.buttons["route.accounts"].exists)
+        attach(app, "single-account-sidebar")
         route.tap()
         let create = app.buttons["itorah.account.create"]
         XCTAssertTrue(create.waitForExistence(timeout: 8))
@@ -168,6 +171,20 @@ final class PublicSettingsUITests: XCTestCase {
         attach(app, "itorah-account-registration-gated")
         app.buttons["itorah.account.setup.close"].tap()
         XCTAssertTrue(create.waitForExistence(timeout: 5))
+    }
+
+    func testITorahAccountProviderManagementIsNested() {
+        let app = XCUIApplication()
+        app.launchArguments = ["--screen", "itorahAccount", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let providers = app.buttons["itorah.account.providerAccounts"]
+        if !providers.isHittable { app.swipeUp() }
+        XCTAssertTrue(providers.waitForExistence(timeout: 8))
+        XCTAssertTrue(providers.isHittable)
+        providers.tap()
+        let sharedStorage = app.staticTexts["Shared Storage"]
+        XCTAssertTrue(sharedStorage.waitForExistence(timeout: 8))
+        attach(app, "nested-service-accounts")
     }
 
     func testITorahAccountLocalFixtureLifecycle() {

@@ -242,3 +242,5 @@
 "Device Allowance" = "Device Allowance";
 "This test account does not have a live identity, connected devices, or support records." = "This test account does not have a live identity, connected devices, or support records.";
 "Local test account — sample information only." = "Local test account — sample information only.";
+"Service Accounts & API Keys" = "Service Accounts & API Keys";
+"The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys." = "The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys.";

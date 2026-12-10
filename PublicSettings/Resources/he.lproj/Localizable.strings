@@ -242,3 +242,5 @@
 "Device Allowance" = "מכסת מכשירים";
 "This test account does not have a live identity, connected devices, or support records." = "לחשבון הבדיקה אין זהות אמיתית, מכשירים מקושרים או פניות תמיכה.";
 "Local test account — sample information only." = "חשבון בדיקה מקומי — מידע להמחשה בלבד.";
+"Service Accounts & API Keys" = "חשבונות ספקים ומפתחות API";
+"The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys." = "האתר הוא תצוגה לקריאה בלבד. חשבונות הספקים הקיימים מנוהלים תחת חשבונות ספקים ומפתחות API.";
