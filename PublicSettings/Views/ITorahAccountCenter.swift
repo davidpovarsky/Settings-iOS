@@ -67,9 +67,14 @@ private enum ITorahAccountPage: String {
     }
 }
 
+private enum ITorahAccountSetupMode: String, Identifiable {
+    case create, signIn
+    var id: String { rawValue }
+}
+
 struct ITorahAccountCenter: View {
-    @State private var showingCreate = false
-    @State private var showingSignIn = false
+    @State private var setupMode: ITorahAccountSetupMode?
+    @State private var pendingFixtureName: String?
     @State private var showingSignOut = false
     // Debug fixtures are never persisted, sent to a provider, or built as live credentials.
     @State private var fixtureName: String?
@@ -106,14 +111,14 @@ struct ITorahAccountCenter: View {
             if fixtureName == nil {
                 Section {
                     Button {
-                        showingCreate = true
+                        setupMode = .create
                     } label: {
                         SLabel("Create iTorah Account", icon: "person.badge.plus",
                                status: isFixtureEnabled ? "Preview" : "Not Yet Available")
                     }
                     .accessibilityIdentifier("itorah.account.create")
                     Button {
-                        showingSignIn = true
+                        setupMode = .signIn
                     } label: {
                         SLabel("Sign In to iTorah", icon: "person.crop.circle",
                                status: isFixtureEnabled ? "Preview" : "Not Yet Available")
@@ -158,17 +163,16 @@ struct ITorahAccountCenter: View {
             #endif
         }
         .accessibilityIdentifier("screen.itorahAccount")
-        .sheet(isPresented: $showingCreate) {
-            NavigationStack {
-                ITorahAccountSetupSheet(isCreation: true, fixtureAllowed: isFixtureEnabled) { name in
-                    fixtureName = name
-                }
+        .sheet(item: $setupMode, onDismiss: {
+            if let name = pendingFixtureName {
+                fixtureName = name
+                pendingFixtureName = nil
             }
-        }
-        .sheet(isPresented: $showingSignIn) {
+        }) { mode in
             NavigationStack {
-                ITorahAccountSetupSheet(isCreation: false, fixtureAllowed: isFixtureEnabled) { name in
-                    fixtureName = name
+                ITorahAccountSetupSheet(isCreation: mode == .create, fixtureAllowed: isFixtureEnabled) { name in
+                    pendingFixtureName = name
+                    setupMode = nil
                 }
             }
         }
@@ -195,7 +199,17 @@ private struct ITorahAccountSetupSheet: View {
     let fixtureAllowed: Bool
     let onFixture: (String) -> Void
     @State private var name = ""
+    @FocusState private var nameFocused: Bool
     private var normalizedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var validName: Bool { !normalizedName.isEmpty && normalizedName.count <= 100 }
+
+    #if DEBUG
+    private func completeFixture() {
+        guard fixtureAllowed && validName else { return }
+        nameFocused = false
+        onFixture(normalizedName)
+    }
+    #endif
 
     var body: some View {
         Form {
@@ -220,14 +234,10 @@ private struct ITorahAccountSetupSheet: View {
                 Section {
                     TextField("Display Name", text: $name)
                         .textContentType(.name)
+                        .focused($nameFocused)
+                        .submitLabel(.continue)
+                        .onSubmit { completeFixture() }
                         .accessibilityIdentifier("itorah.account.fixture.name")
-                    Button("Continue with Test Account") {
-                        guard !normalizedName.isEmpty && normalizedName.count <= 100 else { return }
-                        onFixture(normalizedName)
-                        dismiss()
-                    }
-                    .disabled(normalizedName.isEmpty || normalizedName.count > 100)
-                    .accessibilityIdentifier("itorah.account.fixture.continue")
                 } header: {
                     Text("Test Account")
                 } footer: {
@@ -247,6 +257,15 @@ private struct ITorahAccountSetupSheet: View {
                 Button("Cancel") { dismiss() }
                     .accessibilityIdentifier("itorah.account.setup.close")
             }
+            #if DEBUG
+            if fixtureAllowed {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Continue", action: completeFixture)
+                        .disabled(!validName)
+                        .accessibilityIdentifier("itorah.account.fixture.continue")
+                }
+            }
+            #endif
         }
         .accessibilityIdentifier("screen.itorahAccount.setup")
     }
