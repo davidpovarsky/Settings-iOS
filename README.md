@@ -88,3 +88,6 @@ The alert audio and vibration files, localization, and related resources can be 
 - **visionOS Settings** https://github.com/zhrispineda/Settings-visionOS
 - **watchOS Settings** https://github.com/zhrispineda/Settings-watchOS
 - **tvOS Settings** https://github.com/zhrispineda/Settings-tvOS
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
