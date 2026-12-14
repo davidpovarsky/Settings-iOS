@@ -70,11 +70,21 @@ public final class SharedAccountStore: @unchecked Sendable {
     }
 
     /// Called only after a user confirms a legacy key's intended destination.
+    /// A stale confirmation cannot replace an already-bound API key or OAuth record.
     public func confirmLegacyPrimary(for providerID: ProviderIdentifier, displayName: String,
                                       approvedEndpoint: URL) throws {
         try preferences.withExclusiveAccess {
+            let reference = CredentialReference(providerID: providerID)
+            do {
+                guard try credentials.record(for: reference) == nil else {
+                    throw SharedSettingsError.migrationConflict
+                }
+                throw SharedSettingsError.accountNotFound
+            } catch SharedSettingsError.legacyCredentialRequiresMigration {
+                // Only an unbound legacy item may enter this explicit migration path.
+            }
             guard let value = try credentials.credential(for: providerID) else { throw SharedSettingsError.accountNotFound }
-            let record = CredentialRecord(reference: CredentialReference(providerID: providerID), secret: value,
+            let record = CredentialRecord(reference: reference, secret: value,
                                           approvedEndpoint: approvedEndpoint)
             try save(record, displayName: displayName)
         }

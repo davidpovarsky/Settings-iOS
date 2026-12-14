@@ -1,0 +1,18 @@
+{
+  "binaries": [
+    {
+      "path": "/Users/m1/caches/managed/derived/6e6c741447b72c363b25a0e5/SwiftPM/out/Products/Debug/SharedSettingsKitTests.xctest/Contents/MacOS/SharedSettingsKitTests",
+      "bytes": 1442208,
+      "sha256": "a9a725200d5f774cb672374c46b45e3194923c8f855d3d63bb843cfb4ea0e436"
+    }
+  ],
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "swift": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+  "sdk": "27.0\n",
+  "workspace": "/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2",
+  "retained": true,
+  "host_alias": "scaleway-mac-2",
+  "source_digest": "0c036033775d6cf5ae5d25f8f1b342a5fda7e196cc0d83f02b2b0075fe72509f",
+  "signing": "not required for macOS Swift package; no iOS archive/device acceptance"
+}

@@ -1,0 +1,33 @@
+{
+  "base_sha": "b5ab87df90847a91b11bfeeb0a98e28de55844d8",
+  "scope": "Original SharedSettingsKit package with legacy confirmation guard plus 5 regression tests",
+  "files": {
+    "SharedSettingsKit/Package.swift": "ed3d6a935e764a4ac5de06d988e28be19cfe121686aaec7415f0db5d8e49b370",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift": "d879ac35562bb343a7090df4776cf6fe8162a9c83f899cd551d2f883a6847864",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift": "cc1ec2ed1694d90acee578d01e32fe60691ffed50e6eed3ed4805e07b2541ff8",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift": "e62f0374fd2c5d58cb3ab4404671bcaae189d9f35b6257a8915c3673ed3dc315",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialMetadata.swift": "967b91a9d5329522006b67a2928543e455f7904392e8048dea540fd3c1fba70b",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift": "15aa7d6ac1eeb0b8561cfd7b38b1aa03c66ef5c1989794cf9467f967641641cb",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderCategory.swift": "e35a9d8815bc42963aea7e1c339435713d37f7efdd752e5c32192e34db33b01a",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderDescriptor.swift": "1827d8811708aed383dd2830133fde639ef5e7e61d7f363d89a0dc47a9e364fa",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderIdentifier.swift": "a2cf4b35dc586849aec294f2715202cdfd6e08625aa8c0a8e4718a880b0593ba",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Models/SharedSettingsError.swift": "95daec3d69dd9de1d380fee50ac6586467392fc7232a71fc56e11bb4e0ba8689",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift": "2db0643f80aa2fed903718f2686001ea59301d85e0a72a9f2e17f7c553d0569d",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Security/EndpointSecurity.swift": "becd479c986e1640b9590715ea9d60294f50f806c2d1dfdab4c12ae623ba1450",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Security/SecretMasker.swift": "40f1cefae91d1866bd1d37cdcdaba1ce24d12575a60595a6d7489b62fdbc07e5",
+    "SharedSettingsKit/Sources/SharedSettingsKit/SharedAppClient.swift": "f15709899efe8743df279b56d903a912f21954e52e49fa026675f5f4dd6fa56b",
+    "SharedSettingsKit/Sources/SharedSettingsKit/SharedSettingsKit.swift": "555af012decb6e7e3c814ff4bee4b1356cdba7a08a1462c717bd6b82a759a4f1",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift": "1e807296b70d055dc13e202c4f1c1e5f89044e3e091c61893ae9f20b29edd983",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift": "d53ef6f53bb2aaf02881f959788b6cc75de02f1bad86ae1de8d12e7055dbd951",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift": "b1df65214d00d43f42c0d4edd17625f7301155d6438605a9da92fef694873f69",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift": "92ec8554e7dfe5602b043d781d7a54d5673f44412b132241bfc37b20a2fb12d4",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift": "52922e73ffbe790d5a4a7d5549a8a80e59694cf91578af78b8e21bb509529dd3",
+    "SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift": "ddd6ab348be3da7078f84ee1f11d4b94d48949acbbdedcb51c49aaf721331a4d",
+    "SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift": "485ecfa57bb2fe4a17ec80120502350f46e0d0f69fe1d527f3702e17745ea1ff",
+    "SharedSettingsKit/Tests/SharedSettingsKitTests/MigrationRecoveryTests.swift": "66a00dece22b4c1bd3da1036cf88adf92263cdd8a1fe81ab1ab6b02bc995838c",
+    "SharedSettingsKit/Tests/SharedSettingsKitTests/SharedAccountSecurityTests.swift": "d33de488c836049f06b02b1259ec31646f7f23036f9154439359783f8088a06c",
+    "SharedSettingsKit/Tests/SharedSettingsKitTests/SharedContainerPersistenceTests.swift": "8f404c481646bd0413cfc5626fe041168e0dfdd4530a3aa9fa3b0a89b4a00ddc",
+    "SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift": "1302b05c1f230266749f2ef22e9b445418668f5a914b1d37278538fd2407e072"
+  },
+  "source_digest": "0c036033775d6cf5ae5d25f8f1b342a5fda7e196cc0d83f02b2b0075fe72509f"
+}
