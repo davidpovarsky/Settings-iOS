@@ -49,6 +49,10 @@ Use Markdown checkboxes where useful:
 
 ## Done
 
+- [x] 2026-12-14: Reject stale legacy confirmations after another client has bound
+  the primary credential. Preserve its origin, OAuth context and metadata.
+  Five new regression cases plus 31 original native SDK checks passed; original
+  failures and exact source/toolchain receipts are in `evidence/amir-v5-0357ceb2/`.
 - [x] Separate the public iTorah Settings product from private-API research sources.
   - Implemented: 2026-11-30. Public target, source/binary gate and Lab isolation.
   - Native archive verification is tracked in release evidence, not inferred here.

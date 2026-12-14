@@ -1,0 +1,156 @@
+Building for debugging...
+[Planning deferred tasks]
+[12 / 52]
+[29 / 53] SharedSettingsKit
+[32 / 98]
+[34 / 98]
+[37 / 98]
+[39 / 98]
+[42 / 98]
+[44 / 98]
+[46 / 98]
+[48 / 98]
+[51 / 98]
+[52 / 98]
+[54 / 98]
+[57 / 98]
+[59 / 98]
+[60 / 98]
+[61 / 98]
+[62 / 98]
+[63 / 98]
+[65 / 98] SharedSettingsKit
+[67 / 98] SharedSettingsKit
+[74 / 98] SharedSettingsKit
+[75 / 98] SharedSettingsKit
+[76 / 98] SharedSettingsKit
+[77 / 98] SharedSettingsKitTests-product
+[79 / 98] SharedSettingsKit
+[80 / 98] SharedSettingsKit
+[80 / 98]
+[87 / 99] SharedSettingsKitTests-product
+[91 / 139]
+[93 / 139]
+[94 / 139]
+[96 / 139]
+[97 / 139]
+[98 / 139]
+[100 / 139]
+[101 / 139]
+[103 / 139]
+[105 / 139]
+[108 / 139]
+[110 / 139]
+[112 / 139]
+[115 / 139]
+[117 / 139]
+[119 / 139]
+[121 / 139]
+[123 / 139] SharedSettingsKitTests-product
+[125 / 139] SharedSettingsKitTests-product
+[130 / 139] SharedSettingsKitTests-product
+[132 / 139] SharedSettingsKitTests-product
+[133 / 139] SharedSettingsKitTests-product
+[133 / 139] AllIncludingTests
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:36:40: [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m34 |[0;0m         // Initially absent
+ [0;36m35 |[0;0m         XCTAssertNil(try credentialStore.credential(for: provider))
+ [0;36m36 |[0;0m         XCTAssertFalse(credentialStore.hasCredential(for: provider))
+    [0;36m|[0;0m                                        `- [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m37 |[0;0m 
+ [0;36m38 |[0;0m         // Save
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:41:39: [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m39 |[0;0m         try credentialStore.setCredential(secretKey, for: provider)
+ [0;36m40 |[0;0m         XCTAssertEqual(try credentialStore.credential(for: provider), secretKey)
+ [0;36m41 |[0;0m         XCTAssertTrue(credentialStore.hasCredential(for: provider))
+    [0;36m|[0;0m                                       `- [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m42 |[0;0m 
+ [0;36m43 |[0;0m         // Update
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:51:40: [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m49 |[0;0m         try credentialStore.deleteCredential(for: provider)
+ [0;36m50 |[0;0m         XCTAssertNil(try credentialStore.credential(for: provider))
+ [0;36m51 |[0;0m         XCTAssertFalse(credentialStore.hasCredential(for: provider))
+    [0;36m|[0;0m                                        `- [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m52 |[0;0m     }
+ [0;36m53 |[0;0m 
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:78:38: [1;33mwarning: [1;39m'maskedCredential(for:)' is deprecated: Use throwing maskedCredentialValue(for:) to handle Keychain failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m76 |[0;0m         let testKey = "sk-ant-api03-1234567890abcdefghij"
+ [0;36m77 |[0;0m 
+ [0;36m78 |[0;0m         XCTAssertNil(credentialStore.maskedCredential(for: provider))
+    [0;36m|[0;0m                                      `- [1;33mwarning: [1;39m'maskedCredential(for:)' is deprecated: Use throwing maskedCredentialValue(for:) to handle Keychain failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m79 |[0;0m 
+ [0;36m80 |[0;0m         try credentialStore.setCredential(testKey, for: provider)
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:81:39: [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m79 |[0;0m 
+ [0;36m80 |[0;0m         try credentialStore.setCredential(testKey, for: provider)
+ [0;36m81 |[0;0m         XCTAssertTrue(credentialStore.hasCredential(for: provider))
+    [0;36m|[0;0m                                       `- [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m82 |[0;0m 
+ [0;36m83 |[0;0m         let masked = credentialStore.maskedCredential(for: provider)
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:83:38: [1;33mwarning: [1;39m'maskedCredential(for:)' is deprecated: Use throwing maskedCredentialValue(for:) to handle Keychain failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m81 |[0;0m         XCTAssertTrue(credentialStore.hasCredential(for: provider))
+ [0;36m82 |[0;0m 
+ [0;36m83 |[0;0m         let masked = credentialStore.maskedCredential(for: provider)
+    [0;36m|[0;0m                                      `- [1;33mwarning: [1;39m'maskedCredential(for:)' is deprecated: Use throwing maskedCredentialValue(for:) to handle Keychain failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+ [0;36m84 |[0;0m         XCTAssertNotNil(masked)
+ [0;36m85 |[0;0m         XCTAssertTrue(masked!.contains("••••"))
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:164:15: [1;33mwarning: [1;39m'setCustomBaseURL(_:for:)' is deprecated: Use setCustomBaseURLValidated(_:for:) and handle save failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m162 |[0;0m         let customURL = URL(string: "https://my-proxy.com/v1")!
+[0;36m163 |[0;0m         XCTAssertNil(store.customBaseURL(for: .openAI))
+[0;36m164 |[0;0m         store.setCustomBaseURL(customURL, for: .openAI)
+    [0;36m|[0;0m               `- [1;33mwarning: [1;39m'setCustomBaseURL(_:for:)' is deprecated: Use setCustomBaseURLValidated(_:for:) and handle save failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m165 |[0;0m         XCTAssertEqual(store.customBaseURL(for: .openAI), customURL)
+[0;36m166 |[0;0m 
+
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift:224:40: [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m222 |[0;0m         // Reading non-existent key returns nil, does not throw
+[0;36m223 |[0;0m         XCTAssertNil(try credentialStore.credential(for: unconfigured))
+[0;36m224 |[0;0m         XCTAssertFalse(credentialStore.hasCredential(for: unconfigured))
+    [0;36m|[0;0m                                        `- [1;33mwarning: [1;39m'hasCredential(for:)' is deprecated: Use containsCredential(for:) or credentialStatus(for:); Bool cannot describe storage failures.[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration\DeprecatedDeclaration]8;;\]
+[0;36m225 |[0;0m 
+[0;36m226 |[0;0m         // Deleting non-existent key succeeds gracefully
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>
+[135 / 139] AllIncludingTests
+Build complete! (16,44 secs)
+Test Suite 'Selected tests' started at 2026-12-14 17:53:06.130.
+Test Suite 'SharedSettingsKitTests.xctest' started at 2026-12-14 17:53:06.132.
+Test Suite 'LegacyConfirmationTests' started at 2026-12-14 17:53:06.132.
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin]' started.
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:86: error: -[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin] : XCTAssertThrowsError failed: did not throw an error
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:90: error: -[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin] : XCTAssertEqual failed: ("Optional(249 bytes)") is not equal to ("Optional(247 bytes)")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:91: error: -[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin] : XCTAssertEqual failed: ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "Stale sheet", endpoint: https://other.example.test/v1, updatedAt: 2026-12-14 16:53:06 +0000, isDefault: true, requiresEndpointConfirmation: false)]") is not equal to ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "Confirmed", endpoint: https://api.example.test/v1, updatedAt: 2026-12-14 16:53:06 +0000, isDefault: true, requiresEndpointConfirmation: false)]")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:92: error: -[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin] : XCTAssertEqual failed: threw error "unapprovedOrigin"
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testCompletedLegacyConfirmationCannotBeReplayedToAnotherOrigin]' failed (0.070 seconds).
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testMalformedEnvelopeIsPreservedAndNeverTreatedAsLegacy]' started.
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testMalformedEnvelopeIsPreservedAndNeverTreatedAsLegacy]' passed (0.001 seconds).
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testMissingPrimaryCannotCreateAnAccountFromConfirmation]' started.
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testMissingPrimaryCannotCreateAnAccountFromConfirmation]' passed (0.001 seconds).
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata]' started.
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:45: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertThrowsError failed: did not throw an error
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:49: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertEqual failed: ("Optional(247 bytes)") is not equal to ("Optional(263 bytes)")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:50: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertEqual failed: ("Optional(CredentialRecord([REDACTED]))") is not equal to ("Optional(CredentialRecord([REDACTED]))")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:51: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertEqual failed: ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "Stale sheet", endpoint: https://other.example.test/v1, updatedAt: 2026-12-14 16:53:06 +0000, isDefault: true, requiresEndpointConfirmation: false)]") is not equal to ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "Current account", endpoint: https://api.example.test/v1, updatedAt: 2023-11-14 22:13:20 +0000, isDefault: true, requiresEndpointConfirmation: false)]")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:52: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertEqual failed: threw error "unapprovedOrigin"
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:53: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata] : XCTAssertThrowsError failed: did not throw an error
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesBoundAPIKeyAndAccountMetadata]' failed (0.004 seconds).
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken]' started.
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:68: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken] : XCTAssertThrowsError failed: did not throw an error
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:72: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken] : XCTAssertEqual failed: ("Optional(251 bytes)") is not equal to ("Optional(371 bytes)")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:73: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken] : XCTAssertEqual failed: ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "Stale sheet", endpoint: https://other.example.test/v1, updatedAt: 2026-12-14 16:53:06 +0000, isDefault: true, requiresEndpointConfirmation: false)]") is not equal to ("[SharedSettingsKit.CredentialAccount(reference: SharedSettingsKit.CredentialReference(providerID: ai.openai.primary, accountID: "primary"), displayName: "OAuth account", endpoint: https://api.example.test/v1, updatedAt: 2023-11-14 22:13:20 +0000, isDefault: true, requiresEndpointConfirmation: false)]")
+/Users/m1/builds/Settings-iOS-b5ab87df-legacy-0357ceb2/SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift:74: error: -[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken] : XCTAssertEqual failed: threw error "invalidOAuthClient"
+Test Case '-[SharedSettingsKitTests.LegacyConfirmationTests testStaleConfirmationPreservesOAuthKindClientScopesAndRefreshToken]' failed (0.004 seconds).
+Test Suite 'LegacyConfirmationTests' failed at 2026-12-14 17:53:06.214.
+	 Executed 5 tests, with 14 failures (3 unexpected) in 0.081 (0.081) seconds
+Test Suite 'SharedSettingsKitTests.xctest' failed at 2026-12-14 17:53:06.214.
+	 Executed 5 tests, with 14 failures (3 unexpected) in 0.081 (0.081) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 17:53:06.214.
+	 Executed 5 tests, with 14 failures (3 unexpected) in 0.081 (0.083) seconds
+Note: Some test targets reported failures:
+  - SharedSettingsKitTests (XCTest)
