@@ -1,0 +1,254 @@
+path	category	comparison	object	mode	bytes
+.github/workflows/live-activity-bridge.yml	בנייה וכלים	ללא התאמה במקור	6aac6cd9be8a452ebf4744a51daa2d5a523585ef	100644	1261
+.github/workflows/testflight.yml	בנייה וכלים	ללא התאמה במקור	695e942107b355815cec28425dc67c4282b80671	100644	17756
+.gitignore	אחר	ללא התאמה במקור	74759139de3f17e1cf70e91a889d442e1fd4c6d3	100644	283
+AGENTS.md	תיעוד וראיות	ללא התאמה במקור	5bd7037949596a7714fcd332ef40015aa8e6a16f	100644	1368
+Assets/iOS26Dark.png	משאבים ותרגום	זהה למקור	276310ccdabe963b7f936fe03b3cea36bf2a308a	100644	2235884
+Assets/iOS26Light.png	משאבים ותרגום	זהה למקור	6860fb47872aa695dfb532a1f6e09a779dadf0a7	100644	2265514
+Assets/iPadOS26Dark.png	משאבים ותרגום	זהה למקור	6842d6817acde5f1ff22f3a959a3e5e652204ba4	100644	2302199
+Assets/iPadOS26Light.png	משאבים ותרגום	זהה למקור	79596783f4a7a1aaa9927e9631fb023c01a07154	100644	2327409
+PROJECT_BOARD.md	תיעוד וראיות	ללא התאמה במקור	720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08	100644	1330
+Preferences.xcodeproj/project.pbxproj	בנייה וכלים	נתיב משותף שהשתנה	93a280e58dfc4a96742ddb3a4cfddec8e6b905ae	100644	125616
+Preferences.xcodeproj/project.xcworkspace/contents.xcworkspacedata	אחר	נתיב משותף שהשתנה	a1bed3339fb83151b4a1f889585447d6ab71a914	100644	205
+Preferences.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	בנייה וכלים	זהה למקור	18d981003d68d0546c4804ac2ff47dd97c6e7921	100644	238
+Preferences.xcodeproj/xcshareddata/xcschemes/Preferences.xcscheme	בנייה וכלים	נתיב משותף שהשתנה	974f559734784db433cc9c6b0118afd8a03e0dfc	100644	5047
+Preferences/Assets.xcassets/AccentColor.colorset/Contents.json	משאבים ותרגום	זהה למקור	eb8789700816459c1e1480e0b34781d9fb78a1ca	100644	123
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png	משאבים ותרגום	ללא התאמה במקור	68109c15cb9b848b166af7498f4bf7f1a04fc8e7	100644	17961
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@1x-ipad.png	משאבים ותרגום	ללא התאמה במקור	70f8d264f961de3d8355e750925238a9c8a148aa	100644	839
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x-ipad.png	משאבים ותרגום	ללא התאמה במקור	c67d3fd825826894908b43ffc00d16b1bc780e20	100644	2218
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x.png	משאבים ותרגום	ללא התאמה במקור	c67d3fd825826894908b43ffc00d16b1bc780e20	100644	2218
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@3x.png	משאבים ותרגום	ללא התאמה במקור	d0a3aa83b2c7118effa10beb87843b9b7216f9aa	100644	3844
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@1x-ipad.png	משאבים ותרגום	ללא התאמה במקור	c06c74016b2bc646b7dfade9fb601f0eda769f3d	100644	1556
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x-ipad.png	משאבים ותרגום	ללא התאמה במקור	2fa70dbef254cf630bce9c00e8c4c900e9fc68cd	100644	3690
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x.png	משאבים ותרגום	ללא התאמה במקור	2fa70dbef254cf630bce9c00e8c4c900e9fc68cd	100644	3690
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@3x.png	משאבים ותרגום	ללא התאמה במקור	ca006658cf76d45164add9658e69795a9e1a8767	100644	6177
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@1x-ipad.png	משאבים ותרגום	ללא התאמה במקור	c67d3fd825826894908b43ffc00d16b1bc780e20	100644	2218
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x-ipad.png	משאבים ותרגום	ללא התאמה במקור	590c6edfdd5e8803ef4f30ee3f3eb8039b6cdb1a	100644	5554
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x.png	משאבים ותרגום	ללא התאמה במקור	590c6edfdd5e8803ef4f30ee3f3eb8039b6cdb1a	100644	5554
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@3x.png	משאבים ותרגום	ללא התאמה במקור	37bd2cf66288d021c2c72ac572df16e0483e06f3	100644	8992
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-60@2x.png	משאבים ותרגום	ללא התאמה במקור	37bd2cf66288d021c2c72ac572df16e0483e06f3	100644	8992
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-60@3x.png	משאבים ותרגום	ללא התאמה במקור	46a7422b650309049b2a6204c1c58ca591ce8927	100644	14623
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-76@1x.png	משאבים ותרגום	ללא התאמה במקור	98b1f14153d127172ec65f73100f747674ebdc9b	100644	5171
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-76@2x.png	משאבים ותרגום	ללא התאמה במקור	13c7fbb42271261d6cb13ada9b63dfa60994f5ac	100644	11786
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-83.5@2x.png	משאבים ותרגום	ללא התאמה במקור	9629ce5ceb37dc9c4720042482c4d1122db2c5f9	100644	13070
+Preferences/Assets.xcassets/AppIcon.appiconset/Contents.json	משאבים ותרגום	ללא התאמה במקור	ff407f96e8d0b9639ecaa70467d7cae9fc55abf9	100644	2395
+Preferences/Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	73c00596a7fca3f3d4bdd64053b69d86745f9e10	100644	63
+Preferences/Components/MGHelper.swift	רכיבי ממשק	זהה למקור	83f18fe48a046c9de37b95efef2998eb5e351db4	100644	2995
+Preferences/Components/Preferences-Bridging-Header.h	רכיבי ממשק	זהה למקור	af84449ac56867ebfd47334b8e358b077d42989e	100644	44
+Preferences/Components/SettingsLogger.swift	רכיבי ממשק	זהה למקור	330d0029c4d24a3ecf50c59cc05ff56efb9ba931	100644	1393
+Preferences/Components/UIApplicationShortcutIconHelper.m	רכיבי ממשק	זהה למקור	f09ce9ee50da199693a13fc5609046e97232dadd	100644	1636
+Preferences/Components/UIKit/AKProximityAuthViewController.swift	מצב ובקרים	זהה למקור	a5e770e89f51a6b002ae768e591e522bf9b74ae5	100644	2806
+Preferences/Components/UIKit/HLPHelpViewController.swift	מצב ובקרים	זהה למקור	c68d4001c071eeaede58ae68fd9e0bb88611c1c5	100644	1131
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	רכיבי ממשק	זהה למקור	0deed752bd3b8df2fd4d8ae5e764738e99d9ce4d	100644	1867
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	מצב ובקרים	זהה למקור	ff43513b05c17e0a53eef9b21bc13d1af56dcafa	100644	2619
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacyLinkView.swift	מסכים ותצוגה	זהה למקור	ef3ba456415f68e1bd07ff4931d8dd89873abf10	100644	1316
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacySplashController.swift	מצב ובקרים	זהה למקור	f0da38ee44c50429400f5a4bd617b053a5b0fe5a	100644	2527
+Preferences/Components/UIKit/OnBoardingKit/OBWelcomeController.swift	מצב ובקרים	זהה למקור	4a47ceb48899937d28037f80bf1329dc73d37714	100644	1766
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	מסכים ותצוגה	זהה למקור	c395980d067f429f5a05c2eae511b613bb331611	100644	4013
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	מסכים ותצוגה	זהה למקור	8782617c3e74e2e4171df98e395d5a48d7b46985	100644	1540
+Preferences/Components/UIKit/UIKitRepresentables.swift	רכיבי ממשק	זהה למקור	1c178f21d5ee476df95ab42c1211177650088e37	100644	4443
+Preferences/ContentView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	15815f4a650730c3f87f2e0dd6a372c02a78d723	100644	8513
+Preferences/Extensions/StringExtensions.swift	מימוש נוסף	זהה למקור	418999d2f297498009bced6c880ab2d011f6e492	100644	1009
+Preferences/Extensions/UIDeviceExtensions.swift	מימוש נוסף	נתיב משותף שהשתנה	e705a1c872b4c38bcc78189f5848e72ac556714d	100644	11088
+Preferences/Extensions/UIImageExtensions.swift	מימוש נוסף	זהה למקור	0a59735f2502a10402cb0e43fb05284be02dd84c	100644	1635
+Preferences/Extensions/UIViewControllerExtensions.swift	מימוש נוסף	זהה למקור	e4e73bb87896117a91f9a369775f3469c22e3590	100644	198
+Preferences/Extensions/UIWindowExtensions.swift	מימוש נוסף	זהה למקור	ebac2a4a4330a38aeff8882fb012080039195a1b	100644	288
+Preferences/Extensions/ViewExtensions.swift	מימוש נוסף	זהה למקור	ef17389502ee7d27e226c253e25d2ed2915c3ae4	100644	588
+Preferences/Info.plist	בנייה וכלים	נתיב משותף שהשתנה	fd8946ee8dfe09b513fea7b81cac6d05d9f046cd	100644	930
+Preferences/Models/PrimarySettingsListModel.swift	מודלים וחוזים	נתיב משותף שהשתנה	08913e60f13cdc133ee54b97e38121c135e2a5fc	100644	17059
+Preferences/Preferences.entitlements	בנייה וכלים	נתיב משותף שהשתנה	a2e9abeb70782915ac6ba8aa0d550c964cd8d21a	100644	425
+Preferences/PreferencesApp.swift	מימוש נוסף	זהה למקור	ccb0d6155fa95deb0573e8c17627937196084228	100644	4640
+Preferences/Preview Content/Preview Assets.xcassets/Contents.json	משאבים ותרגום	זהה למקור	73c00596a7fca3f3d4bdd64053b69d86745f9e10	100644	63
+Preferences/PrivacyInfo.xcprivacy	אחר	ללא התאמה במקור	5704beda8f6061dddefc74c325dba37bc5fdce4f	100644	598
+Preferences/Resources/Localizable.xcstrings	משאבים ותרגום	נתיב משותף שהשתנה	b1e6d693eef22783a03adf36f17434a1ad6d0a01	100644	1058528
+Preferences/Resources/Wallpapers/.gitkeep	משאבים ותרגום	ללא התאמה במקור	77579d3aab2963496bdebbefc1d118ce23f21eb3	100644	89
+Preferences/Services/BiometricSecurityService.swift	שירותים וגישור	ללא התאמה במקור	1fc4701b3a29d51474470a3f54fd2437d01aa23c	100644	2722
+Preferences/Services/ProviderValidationService.swift	שירותים וגישור	ללא התאמה במקור	71b3af257c845f1d07b94c916b2086c25ee57060	100644	7286
+Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift	שירותים וגישור	ללא התאמה במקור	0082a463c481b2da91eda07c078f9ad7a628cc3a	100644	4569
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	שירותים וגישור	ללא התאמה במקור	29f8fdf3df78f297a0cf960310acd103d4068cab	100644	10727
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	שירותים וגישור	ללא התאמה במקור	50eb8d5901b070c04f8c8345c1e3eaac1ee86755	100644	28137
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	שירותים וגישור	ללא התאמה במקור	4f9056781b6965bc33a80467118b991de0f613df	100644	10387
+Preferences/Services/WallpaperPrivate/WallpaperPrivateCapabilities.swift	שירותים וגישור	ללא התאמה במקור	fe341b0e2dbd0f39666810b2191cd68f3598bff5	100644	7146
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	שירותים וגישור	ללא התאמה במקור	0214a126256f113f9a1ce4b561d25eb5a6915e42	100644	13224
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	מודלים וחוזים	ללא התאמה במקור	b4109c54b9d564768f6042dcc425490c07422dae	100644	15318
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	שירותים וגישור	ללא התאמה במקור	6843a35b96231ee8b715180c9d165cac3a11e601	100644	9601
+Preferences/SettingsApp.icon/Assets/2.low.cog.svg	משאבים ותרגום	זהה למקור	3b71bac017f9a84be01a3fad78add5b953a31d37	100644	20081
+Preferences/SettingsApp.icon/Assets/3.top.cog.svg	משאבים ותרגום	זהה למקור	a133468c63a210712e248f8b8c3ef4b2f820505d	100644	20217
+Preferences/SettingsApp.icon/icon.json	אחר	זהה למקור	e4b9fcacb3b191064becd1be371dd8832aa7972c	100644	2323
+Preferences/Templates/AppPermissionsView.swift	מסכים ותצוגה	זהה למקור	f3e5ad5e142f5ff5acc30fa16f20d070a1418880	100644	4300
+Preferences/Templates/ControllerBridgeView.swift	מסכים ותצוגה	זהה למקור	e31d0f9f713cf6f010c045f4edfe89a662d4b164	100644	1612
+Preferences/Templates/CustomList.swift	רכיבי ממשק	נתיב משותף שהשתנה	e8f4b260d637e6cc9398ea7e946f28d3a63bca18	100644	1058
+Preferences/Templates/IconToggle.swift	רכיבי ממשק	זהה למקור	0c168cc3a8800319dd4b67accf48df3e65a66a73	100644	1444
+Preferences/Templates/IconView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	43b938214d5969d5f8d72b973148df8b16dde291	100644	2534
+Preferences/Templates/PermissionsView.swift	מסכים ותצוגה	זהה למקור	df535b9b5c7ceb023af1af5fc7b246a3f42a49a5	100644	8577
+Preferences/Templates/Placard.swift	רכיבי ממשק	זהה למקור	33a9ed1257399fba5dbef7ef2db43aff4e6529c7	100644	3368
+Preferences/Templates/SLabel.swift	רכיבי ממשק	זהה למקור	d50eb89f361d19ed4a99e37fab72bda2a82ab72d	100644	2163
+Preferences/Templates/SLink.swift	רכיבי ממשק	זהה למקור	b6cbd355dec651e681d83c3db8c8731aa04d7df2	100644	3211
+Preferences/Templates/SearchDetailView.swift	מסכים ותצוגה	זהה למקור	427e12450046aaef5d1222e2d4390d5177992933	100644	1612
+Preferences/Templates/SelectOptionList.swift	רכיבי ממשק	נתיב משותף שהשתנה	b34bef44f1a287aabca3ec2e5eb126075c7ab70b	100644	3315
+Preferences/Templates/SiriDetailView.swift	מסכים ותצוגה	זהה למקור	2396791254cbe3fd525d047e25b9bccf03e38e02	100644	3035
+Preferences/Views/Apple Account/AppleAccountView.swift	מסכים ותצוגה	זהה למקור	ceab2f3dcf2bdf0fc92e34c6fff4a7a84e432b85	100644	1399
+Preferences/Views/Apple Account/Sheets/AppleAccountLoginView.swift	מסכים ותצוגה	זהה למקור	f000c626884dc4f442a297676bfcf4e558313a06	100644	4568
+Preferences/Views/Apple Account/Sheets/ForgotPasswordView.swift	מסכים ותצוגה	זהה למקור	e1ea7dda018745c4eac35c4b2cc6c082d70c9f38	100644	3717
+Preferences/Views/Apple Account/Sheets/ParentGuardianSignInView.swift	מסכים ותצוגה	זהה למקור	5a65906a69758cbb222a6e7420b63a615837fd09	100644	3212
+Preferences/Views/Apple Account/Sheets/SelectSignInOptionView.swift	מסכים ותצוגה	זהה למקור	e1e95988e4b2b3c3ddeb3b5ae84b8f9f9e9c4d17	100644	5752
+Preferences/Views/Apps/AppStoreView.swift	מסכים ותצוגה	זהה למקור	585f0633846040cf8afd32f52497116596209d56	100644	4727
+Preferences/Views/Apps/BooksView.swift	מסכים ותצוגה	זהה למקור	353df96c627bf38c19123a2de74effa86fee53e2	100644	11691
+Preferences/Views/Apps/CalendarView.swift	מסכים ותצוגה	זהה למקור	dc64bc1bfabfe63661ec2009b1da4069ef505a63	100644	552
+Preferences/Views/Apps/ContactsView.swift	מסכים ותצוגה	זהה למקור	266089aa43ef7988ba6081501f84d63246881a78	100644	786
+Preferences/Views/Apps/DefaultAppsView.swift	מסכים ותצוגה	זהה למקור	63b2a8b1cfcd1dccc634cc402c052d229b0fbd99	100644	2603
+Preferences/Views/Apps/FilesView.swift	מסכים ותצוגה	זהה למקור	2cc6bb276325bfdc46d7658589fbd90b761785a5	100644	554
+Preferences/Views/Apps/FitnessView.swift	מסכים ותצוגה	זהה למקור	bb1683ad888f1f7815bdaa9193068d0cf8aa5992	100644	372
+Preferences/Views/Apps/HealthView.swift	מסכים ותצוגה	זהה למקור	1465ea1b39f6236cef3dfca2bc2c256c3fab77ab	100644	516
+Preferences/Views/Apps/MapsView.swift	מסכים ותצוגה	זהה למקור	b677f299141d806a0481eb1a017d2b3ca3228a8d	100644	435
+Preferences/Views/Apps/MessagesView.swift	מסכים ותצוגה	זהה למקור	cfd3ced718c9a68901e0a893df601f1a844492f2	100644	612
+Preferences/Views/Apps/NewsView.swift	מסכים ותצוגה	זהה למקור	1f418898bd9ac1342caea717bf7fbeace6e69286	100644	441
+Preferences/Views/Apps/PasswordsView.swift	מסכים ותצוגה	זהה למקור	c71326f844398cbcb32bbf5a1de40f4dabb58889	100644	468
+Preferences/Views/Apps/PhotosView.swift	מסכים ותצוגה	זהה למקור	0d1ae2082156c328987cde3fc606e49cc4cbd1be	100644	706
+Preferences/Views/Apps/RemindersView.swift	מסכים ותצוגה	זהה למקור	8690f3ed2990ff612cb8e1f1c37f1265a743e9ca	100644	458
+Preferences/Views/Apps/SafariView.swift	מסכים ותצוגה	זהה למקור	3405bfed1bd03b94ca67da66ada5a72be1f185be	100644	371
+Preferences/Views/Apps/ShortcutsView.swift	מסכים ותצוגה	זהה למקור	66f34dfad5b1d8b7bec8f47836a2aa684e4a3e28	100644	466
+Preferences/Views/Apps/TranslateView.swift	מסכים ותצוגה	זהה למקור	43d9e99547af35bcd7bcdb02574752392599e7f8	100644	504
+Preferences/Views/AppsView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	b6b90e0d3ee579c5b7bfd1bc4d7c4b79657931f6	100644	3499
+Preferences/Views/Attention/FocusView.swift	מסכים ותצוגה	זהה למקור	a6c091437d694852df5e0895b35e7ce46469e50b	100644	3672
+Preferences/Views/Attention/Notifications/AnnounceNotificationsView.swift	מסכים ותצוגה	זהה למקור	b4d291a514294e7be133dae615455b2c11eaa49d	100644	852
+Preferences/Views/Attention/Notifications/EnhancedSafetyAlertsView.swift	מסכים ותצוגה	זהה למקור	a1f8923e0e2d7725507bdadb7520e87ab6842ee3	100644	2728
+Preferences/Views/Attention/Notifications/ScheduledSummaryView.swift	מסכים ותצוגה	זהה למקור	4cf92e02eb071e7033b6575da9678ca08ac6fc49	100644	676
+Preferences/Views/Attention/Notifications/ScreenSharingView.swift	מסכים ותצוגה	זהה למקור	9fa29de51e1f1d875cbddc3b5586c0de076281a5	100644	819
+Preferences/Views/Attention/Notifications/SiriSuggestionsView.swift	מסכים ותצוגה	זהה למקור	59c101c742fd81068b58a263b9c1b11a3c550816	100644	3145
+Preferences/Views/Attention/NotificationsView.swift	מסכים ותצוגה	זהה למקור	7f020d27f0eae5a7b87306bfdced161490ee8e3f	100644	15294
+Preferences/Views/Attention/Screen Time/AlwaysAllowedView.swift	מסכים ותצוגה	זהה למקור	5a9010dafdce688f375bab34d8e0fd3bfa06d79b	100644	4052
+Preferences/Views/Attention/Screen Time/AppLimitsView.swift	מסכים ותצוגה	זהה למקור	69c54415d6a4a67d2f8b253a936ad5e9c1382896	100644	659
+Preferences/Views/Attention/Screen Time/AppWebsiteActivityView.swift	מסכים ותצוגה	זהה למקור	9203fbcecaa0fa5b62bbe1e39c704d06eee8a3a6	100644	1160
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AllowedAppsView.swift	מסכים ותצוגה	זהה למקור	b5b3326ca5387c9a651266ab59b807bc9a169b7a	100644	2146
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AppInstallationsPurchasesView.swift	מסכים ותצוגה	זהה למקור	8b259a89d37f0808af053d3ef7578ea3a5d28577	100644	4355
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/AppRestrictionsView.swift	מסכים ותצוגה	זהה למקור	f18d05c194054edfb23d1adda229b3e2454351c2	100644	925
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/MoviesView.swift	מסכים ותצוגה	זהה למקור	9fe33848567e5b81dd39d8d3e92597f03b8e38a9	100644	1122
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/TVView.swift	מסכים ותצוגה	זהה למקור	8fce10410a2b1b8fdea52019b739d58cee6a8a2e	100644	1096
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/WebContentView.swift	מסכים ותצוגה	זהה למקור	52f9e3b9b8dc76e9f16b8fa7d313dfe985bb38cc	100644	3459
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentPrivacyRestrictionsDetailView.swift	מסכים ותצוגה	זהה למקור	b9fe237b268e5fe59dc56f60eb3a84670fe3be8f	100644	5142
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentRestrictionsView.swift	מסכים ותצוגה	זהה למקור	b252b25a20e44b1a4e1a74c5dd5e3d6f7455b266	100644	10011
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/AppClipsView.swift	מסכים ותצוגה	זהה למקור	995fe71bae7160bdab00ba1d89a3529c1f16f441	100644	2509
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationAlertsView.swift	מסכים ותצוגה	זהה למקור	34d38f9e6c7abe90d55c65ecf2305243dc5320dc	100644	715
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationPermissionsDetailView.swift	מסכים ותצוגה	זהה למקור	12f253d3dc4e73b4efd72cb2612e8f5f935ed511	100644	1827
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/SystemServicesView.swift	מסכים ותצוגה	זהה למקור	102800bbbc80795adb05822adae881ae0e6befb6	100644	6119
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/RestrictionsLocationServicesView.swift	מסכים ותצוגה	זהה למקור	9f895862d460569dc31575dee3b98ec524a0790e	100644	9967
+Preferences/Views/Attention/Screen Time/ContentPrivacyRestrictionsView.swift	מסכים ותצוגה	זהה למקור	41372edd0bed0105ac0f98867bbf20a4df97a056	100644	9385
+Preferences/Views/Attention/Screen Time/DowntimeView.swift	מסכים ותצוגה	זהה למקור	f2e5a6c6ebc78ad903173cbef6f9c7dcffd4d86e	100644	3697
+Preferences/Views/Attention/Screen Time/ScreenDistanceView.swift	מסכים ותצוגה	זהה למקור	44c71b456b49accb6c301112e3f348ef896f1f36	100644	754
+Preferences/Views/Attention/Screen Time/Sheets/AppWebsiteActivitySheetView.swift	מסכים ותצוגה	זהה למקור	369bfc0abc4a3fe06fba81dee493117b61e7fb63	100644	4853
+Preferences/Views/Attention/Screen Time/Sheets/ScreenDistanceSheetView.swift	מסכים ותצוגה	זהה למקור	f4019bcd04852c2ccba26e304b0c255c76a48250	100644	2020
+Preferences/Views/Attention/Screen Time/Sheets/SensitivePhotosVideosProtectionSheetView.swift	מסכים ותצוגה	זהה למקור	430db730f50c4ee113d3c459ef30fb23c4153347	100644	2078
+Preferences/Views/Attention/ScreenTimeView.swift	מסכים ותצוגה	זהה למקור	2d56ffa9ad4ed8a672fc87a156f77a27b75188cd	100644	8018
+Preferences/Views/Attention/SoundsAndHapticsView.swift	מסכים ותצוגה	זהה למקור	6a780d4f2e3d67e0de21cd1bdc9d96924af5ee87	100644	533
+Preferences/Views/Developer/AccessoryDeveloperView.swift	מסכים ותצוגה	זהה למקור	f37bb6ea0024f2f934ae67d05fe4aabd73bf145e	100644	444
+Preferences/Views/Developer/CarrierSettingsView.swift	מסכים ותצוגה	זהה למקור	d30ccc0cb6d13dc3f6f0b3eb2de99e25db5668b6	100644	408
+Preferences/Views/Developer/ContinuityDebuggingView.swift	מסכים ותצוגה	זהה למקור	0ef2ca7db00fe1f58ddc35ccc948c20fe9f8edca	100644	431
+Preferences/Views/Developer/Debug/DebugSearchView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	236e35cbe795afa4887583ac4df81b38f6e2b001	100644	1363
+Preferences/Views/Developer/Debug/DebugSettingsView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	f18453b0f5f0019597036976c14eb7d61608a6ec	100644	1076
+Preferences/Views/Developer/DebugView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	99888421e9c8889978a298b3dd8c992da111938f	100644	4717
+Preferences/Views/Developer/DeveloperView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	b7659661cc864a22123958bf4d36696dff38ffa4	100644	1938
+Preferences/Views/Developer/FaceTimeDebuggingView.swift	מסכים ותצוגה	זהה למקור	b1dbe0bac70ff42884bdf1965c639183c35d70c3	100644	428
+Preferences/Views/Developer/InternalSettingsView.swift	מסכים ותצוגה	זהה למקור	11309219a6dfd6b62f43ff1118e4dca756a1044b	100644	445
+Preferences/Views/Developer/iMessageDebuggingView.swift	מסכים ותצוגה	זהה למקור	2d9b8358ae90c22f1cd1a98978a7f4a69791cdc6	100644	427
+Preferences/Views/FollowUpItems.swift	מסכים ותצוגה	זהה למקור	a0e75d7b369c96bdb487a22b644e868ff3f0acb6	100644	1949
+Preferences/Views/FollowUpView.swift	מסכים ותצוגה	זהה למקור	1513c79eac17026c43e18faecfc577d5fe3e4841	100644	2540
+Preferences/Views/Hub/AIProvidersView.swift	מסכים ותצוגה	ללא התאמה במקור	71a9eeb2d73bb11d38b1a861a51828a3662f9727	100644	5127
+Preferences/Views/Hub/DiagnosticsView.swift	מסכים ותצוגה	ללא התאמה במקור	2a9e61857da76a6d97ec1f532def432cdc90e624	100644	5310
+Preferences/Views/Hub/MyAppsViews.swift	מסכים ותצוגה	ללא התאמה במקור	7a1cdadf562af1ae9c749d316685bc9fc84da648	100644	4397
+Preferences/Views/Hub/ProviderDetailView.swift	מסכים ותצוגה	ללא התאמה במקור	dffab2756f8b2178f85ee8b2e02e02a22ca52b7f	100644	13283
+Preferences/Views/Hub/SearchAndToolProvidersView.swift	מסכים ותצוגה	ללא התאמה במקור	708add2368b16f83a67a38d40d36eb315524ca2e	100644	4240
+Preferences/Views/Hub/SecuritySettingsView.swift	מסכים ותצוגה	ללא התאמה במקור	18c04ed66ceb0e52a5785c123b662c1abfa61caf	100644	2548
+Preferences/Views/Hub/SharedSettingsViews.swift	מסכים ותצוגה	ללא התאמה במקור	8a6d0029ec4368f152b20e3c623a46b137513f2b	100644	3853
+Preferences/Views/Layout/AppleAccountSection.swift	רכיבי ממשק	זהה למקור	10c35fc470958493e64531be6314de5ec5027fa9	100644	968
+Preferences/Views/Layout/DeviceSupervisionView.swift	מסכים ותצוגה	זהה למקור	e14f37b64a0acf56ceab3add0e68d5f8172976f5	100644	2231
+Preferences/Views/Layout/SettingsGroup.swift	מסכים ותצוגה	נתיב משותף שהשתנה	0b9fc4ff4873695feef5b458b1440834d1136a2a	100644	9411
+Preferences/Views/Main/AccessibilityView.swift	מסכים ותצוגה	זהה למקור	fb49b1c0d7bf398ce42272fa4559c5fcf7c206c7	100644	407
+Preferences/Views/Main/ActionButtonView.swift	מסכים ותצוגה	זהה למקור	6d7b786f57f5fbf93e4392d7b8af9a135ea3bead	100644	324
+Preferences/Views/Main/ApplePencilView.swift	מסכים ותצוגה	זהה למקור	3a94dd5bbbb275410e47d0e11251b1c62806b75f	100644	385
+Preferences/Views/Main/Camera/CameraControlView.swift	מסכים ותצוגה	זהה למקור	e0f53661393435b7632780c49f9f48325dd7d2ae	100644	574
+Preferences/Views/Main/Camera/FocalLengthView.swift	מסכים ותצוגה	זהה למקור	8bdce3266bc3dada37da0ab0ae9c6911f0a67a00	100644	3131
+Preferences/Views/Main/Camera/FormatsView.swift	מסכים ותצוגה	זהה למקור	7e9c2342855c4b6a3062daf0c52cb059329e5651	100644	5205
+Preferences/Views/Main/Camera/RecordCinematicView.swift	מסכים ותצוגה	זהה למקור	6027f7b5698cae364c167802d088e4dec2dee1ab	100644	1540
+Preferences/Views/Main/Camera/RecordSlomoView.swift	מסכים ותצוגה	זהה למקור	b4ddeff1821a6594be544281bc47fd191fdc7518	100644	3825
+Preferences/Views/Main/Camera/RecordSoundView.swift	מסכים ותצוגה	זהה למקור	c25f6d9203a220d2b347e655375dec0c6a5678d9	100644	2410
+Preferences/Views/Main/Camera/RecordVideoView.swift	מסכים ותצוגה	זהה למקור	6db6acfafc5352634c8818cfeff7b2b5b314f7af	100644	7731
+Preferences/Views/Main/CameraView.swift	מסכים ותצוגה	זהה למקור	b19eca4ef946e7c3005d50873f22d270979b82f8	100644	18031
+Preferences/Views/Main/ControlCenterView.swift	מסכים ותצוגה	זהה למקור	384778fa9987d12834459fbb528acc43c14c2544	100644	381
+Preferences/Views/Main/DisplayBrightnessView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	7d09fb159409f5a81768986f708cfcbecd094495	100644	11999
+Preferences/Views/Main/General/About/NameView.swift	מסכים ותצוגה	זהה למקור	6648cffd49dfc4a4d3fff348072e899e8a572fe3	100644	1568
+Preferences/Views/Main/General/About/SEIDView.swift	מסכים ותצוגה	זהה למקור	4a95c39336349f1480f689a7b2131dc85b32936f	100644	742
+Preferences/Views/Main/General/AboutView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	8a789452ceb5c62b617690c05d74da295b2addd1	100644	10641
+Preferences/Views/Main/General/AirDropView.swift	מסכים ותצוגה	זהה למקור	1dc737b31c33532fd0b33441e59924623c52386c	100644	2990
+Preferences/Views/Main/General/AppleCareWarrantyView.swift	מסכים ותצוגה	זהה למקור	56efe2bd5c4cc72a2bb1739d4323972edaded911	100644	800
+Preferences/Views/Main/General/AutoFillPasswordsView.swift	מסכים ותצוגה	זהה למקור	764d569a43dd27b3e67d53aabdd32882a2ba1ea2	100644	2755
+Preferences/Views/Main/General/BackgroundAppRefreshView.swift	מסכים ותצוגה	זהה למקור	3efbce463ef8ed8211c95d5ab0353d51394d3af1	100644	4066
+Preferences/Views/Main/General/DateTimeView.swift	מסכים ותצוגה	זהה למקור	e77a5a2a291ef14bc24d129b7f698262c253cb9d	100644	470
+Preferences/Views/Main/General/DictionaryView.swift	מסכים ותצוגה	זהה למקור	6967f0c34c78ad8b4d86013515f2441ad4ac98cd	100644	505
+Preferences/Views/Main/General/FontsView.swift	מסכים ותצוגה	זהה למקור	649a069eb4581d7d9bfe8da5380c3c5220aac691	100644	433
+Preferences/Views/Main/General/KeyboardView.swift	מסכים ותצוגה	זהה למקור	2e9083ec08931a2d58f844a6ed366b69c6e1eff5	100644	523
+Preferences/Views/Main/General/ScreenCaptureView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	9327ce8291db7bc77bda191bc778512304d0b0bb	100644	2173
+Preferences/Views/Main/General/Software Update/AutomaticUpdateView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	bc31e9286404181df242be1b33badf22b9a6c45e	100644	2687
+Preferences/Views/Main/General/SoftwareUpdateView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	8c22984dc590522e598a88209baeeb39153db1d0	100644	5844
+Preferences/Views/Main/General/TVProviderView.swift	מסכים ותצוגה	זהה למקור	86467f7fce286b5b5b1f6637d652f29adc644728	100644	6228
+Preferences/Views/Main/General/VPNDeviceManagementView.swift	מסכים ותצוגה	זהה למקור	4d5669b490e73529bbd18dbf0613cd9c37381ae5	100644	635
+Preferences/Views/Main/GeneralView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	407b9c1d264e368b632287c10d54fceb4de626c4	100644	10494
+Preferences/Views/Main/HomeScreenAppLibraryView.swift	מסכים ותצוגה	זהה למקור	556ee2d673fd7c5873acfd33eb569cde30670999	100644	1627
+Preferences/Views/Main/MultitaskingAndGesturesView.swift	מסכים ותצוגה	זהה למקור	57b2fcbcd7a18c97c01cddfcced1aac64e07d1d3	100644	483
+Preferences/Views/Main/SearchView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	eefe0e634b3b67071d538766b0ba5532bbc1a1d4	100644	1415
+Preferences/Views/Main/Siri/Language/EnglishIndiaView.swift	מסכים ותצוגה	זהה למקור	9f73b1ddaf1dcbeccbb289a9a0646dc5e31237b0	100644	1722
+Preferences/Views/Main/Siri/SiriLanguageView.swift	מסכים ותצוגה	זהה למקור	47b293c37c7f8fd6b7b7f870d7ca111fef574933	100644	2041
+Preferences/Views/Main/Siri/SiriVoiceView.swift	מסכים ותצוגה	זהה למקור	925672d575dd8aefb8777448467746ba0002576a	100644	3245
+Preferences/Views/Main/SiriView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	b8d83732b4d04a0f681d878a3e3fdff4d8a69a76	100644	16385
+Preferences/Views/Main/StandByView.swift	מסכים ותצוגה	זהה למקור	f29ffbf37664d3eca9f21ffe34a4e4c04cc1b393	100644	373
+Preferences/Views/Main/Wallpaper/CustomWallpapersView.swift	מסכים ותצוגה	ללא התאמה במקור	8290b283e7d98dd91b69ac5a6eafe2ff610db23f	100644	24968
+Preferences/Views/Main/WallpaperView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	a516489369405b5aa7d9a64597968394d1ada657	100644	1002
+Preferences/Views/Radios/BatteryView.swift	מסכים ותצוגה	זהה למקור	837273b58a6903503b153373f632d82ce52da9d7	100644	584
+Preferences/Views/Radios/BluetoothView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	9fe20a008a8603b1b22cbb9321fe830c9eee8f7b	100644	4226
+Preferences/Views/Radios/CellularView.swift	מסכים ותצוגה	זהה למקור	ec63f5a9e85e2cbba0cfd57ae0b847a3c5d57502	100644	1270
+Preferences/Views/Radios/HotspotView.swift	מסכים ותצוגה	זהה למקור	33f796aec43a02d1c611cc983101a3a696ee8b54	100644	1114
+Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift	מסכים ותצוגה	זהה למקור	04a1b699fc7966d6cbd960c5b5be306894b46e3c	100644	6135
+Preferences/Views/Radios/Network/Network Detail/ConfigureIPView.swift	מסכים ותצוגה	זהה למקור	7e821ec4bd9b58a34f306949aae3d6884fdbb48b	100644	4234
+Preferences/Views/Radios/Network/Network Detail/ConfigureProxyView.swift	מסכים ותצוגה	זהה למקור	bf25bd0dcb3c2edad0f0b208883f164ff0a146f6	100644	4915
+Preferences/Views/Radios/Network/NetworkDetailView.swift	מסכים ותצוגה	זהה למקור	d7e1060a2da6c1f72dcc1ca26ca43272df2447be	100644	4518
+Preferences/Views/Radios/Network/Other Network/SecurityView.swift	מסכים ותצוגה	זהה למקור	dc6cca27afd44fda7fd9f44bde64841898b2249e	100644	2072
+Preferences/Views/Radios/Network/OtherNetworkView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	4269a3e084c4dd64f9ccc9f45e2801b6da18ba86	100644	5064
+Preferences/Views/Radios/NetworkView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	24997690af27db44da982f43e8aba395a3fa0e71	100644	9114
+Preferences/Views/Security/BiometricPasscodeView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	6475a911fb35475738dc5751079fcf03cb6d456e	100644	12255
+Preferences/Views/Security/EmergencySOSView.swift	מסכים ותצוגה	זהה למקור	adcfc19ca6f9b3855d54b18712c0080d3ddc64d2	100644	384
+Preferences/Views/Security/Privacy & Security/AppleAdvertisingView.swift	מסכים ותצוגה	זהה למקור	97c2d999692bc22cc74cf3eb6870a95dd952f9b3	100644	1923
+Preferences/Views/Security/Privacy & Security/Health/HeadphoneAudioLevelsView.swift	מסכים ותצוגה	זהה למקור	156dcc557a440715045726ddbf4ba56b099e2736	100644	618
+Preferences/Views/Security/Privacy & Security/JournalingSuggestionsView.swift	מסכים ותצוגה	זהה למקור	979c7e40a7ec8cbd6f13742f4b73d2fd736d0d13	100644	557
+Preferences/Views/Security/Privacy & Security/LocationServicesView.swift	מסכים ותצוגה	זהה למקור	1bc05a03899940bfd6b23a4bbfcd89bc097e9b0f	100644	4330
+Preferences/Views/Security/Privacy & Security/SafetyCheckView.swift	מסכים ותצוגה	זהה למקור	82550830c4097e10c6d96475d89bdd01bea5f726	100644	1266
+Preferences/Views/Security/Privacy & Security/TrackingView.swift	מסכים ותצוגה	זהה למקור	fbd39f1e6b59f83f7752a28e4915f5cce6e0cee2	100644	1513
+Preferences/Views/Security/PrivacySecurityView.swift	מסכים ותצוגה	נתיב משותף שהשתנה	f11d99ccf23dcad477aa97a665c1e63345db319c	100644	17862
+Preferences/Views/Services/GameCenterView.swift	מסכים ותצוגה	זהה למקור	57948a75bbd5e3779b5aaec15a2ee420a15eaabd	100644	455
+Preferences/Views/Services/WalletView.swift	מסכים ותצוגה	זהה למקור	be9300c4359a403f610e0c901125be7bd412bdd2	100644	3946
+Preferences/Views/SettingsSearchView.swift	מסכים ותצוגה	זהה למקור	548ab7adf5293623f6272261b1bf3fc2c42de855	100644	1390
+README.md	תיעוד וראיות	נתיב משותף שהשתנה	1eed42b0218a2c5602a99cbcf1018b60abd45b91	100644	5304
+SettingsTests.xctestplan	בדיקות	זהה למקור	0cfab4f32c326bf99441afcb704d7c0260df4eb4	100644	727
+SettingsTests/SettingsTests.swift	בדיקות	זהה למקור	269251129ee927bf244afe6d0f5bdf5a1c5b31d8	100644	4354
+SettingsTests/WallpaperPrivateTests.swift	בדיקות	ללא התאמה במקור	5e42548a7abfedae673734dea840bc4a91b547c4	100644	6986
+SettingsTopLevelPanesRenderTests/SettingsTestsLaunchTests.swift	בדיקות	זהה למקור	dcb0ce4d0ff1daa1edc43e9e34a18e420973d10f	100644	814
+SettingsTopLevelPanesRenderTests/SettingsTopLevelPanesRenderTests.swift	בדיקות	זהה למקור	028b0dbf87d7fcf1d2a8868d527b2b8c298078dc	100644	35025
+SharedSettingsKit/Package.swift	בנייה וכלים	ללא התאמה במקור	f7523be2e5a3dff5c4b4f8f2010a6d41e08f1d17	100644	670
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	שירותים וגישור	ללא התאמה במקור	c4f1dcfaa1b1f8e7d882fe24282f4ff8513492ed	100644	2933
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	אחסון ונתונים	ללא התאמה במקור	e89e87bce63741572ec822c84dd6f5334225b90b	100644	2934
+SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift	מודלים וחוזים	ללא התאמה במקור	3efae84db261800aca4295aab433e3923c985547	100644	2416
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialMetadata.swift	מודלים וחוזים	ללא התאמה במקור	e7ebb88865f4c78be6341bfa694c852694bf2d83	100644	1060
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderCategory.swift	מודלים וחוזים	ללא התאמה במקור	77f95c858df0a7305fd7d4c6a6b1035ef2890315	100644	684
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderDescriptor.swift	מודלים וחוזים	ללא התאמה במקור	5e7f1d929e2895a8a4b6783fdf60bd5038fff988	100644	1187
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderIdentifier.swift	מודלים וחוזים	ללא התאמה במקור	0e955bb056e7d5b2881293dd814f14a14d102a94	100644	3081
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	מימוש נוסף	ללא התאמה במקור	32c4bfcde0fa9660a7ab53f2817f74121e1f1325	100644	9302
+SharedSettingsKit/Sources/SharedSettingsKit/Security/SecretMasker.swift	מימוש נוסף	ללא התאמה במקור	1b30b52dadf486679e2321a6037c6fa8f81c270f	100644	1636
+SharedSettingsKit/Sources/SharedSettingsKit/SharedSettingsKit.swift	מימוש נוסף	ללא התאמה במקור	3d4cf10e851f625ddb6d582e7532481b23c33a0f	100644	164
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	אחסון ונתונים	ללא התאמה במקור	398edb7950ec19a33ea6c0681f61529ba13fb815	100644	397
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	אחסון ונתונים	ללא התאמה במקור	89cf377fc8d8607e787fb1396298274710040e46	100644	1407
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	אחסון ונתונים	ללא התאמה במקור	405bf7bcad443bcbd1d3f8f5d709fd154bfb6de5	100644	4273
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	מצב ובקרים	ללא התאמה במקור	c56bb35922ef4e77512f3272d67f0733bd871ff2	100644	3218
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	מצב ובקרים	ללא התאמה במקור	6b94b216285e21bf2f98570de1a8f432119c5549	100644	4995
+SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift	בדיקות	ללא התאמה במקור	90cfcfe709b2466f6d98b423501eb0a587b04744	100644	9573
+scripts/validate-project-board.sh	בנייה וכלים	ללא התאמה במקור	830231a8479d23b1b6cc86c17317d73b11289f81	100755	500
+utilities/scripts/mint-settings-profile.py	בנייה וכלים	ללא התאמה במקור	1173052232895e667c58eb896bc029359a1b0084	100644	4810
+utilities/scripts/verify-testflight-build.py	בנייה וכלים	ללא התאמה במקור	1012c4bc365bbe5f126e146502466e9a1808d84b	100644	2403
