@@ -24,12 +24,13 @@ struct DiagnosticPresentation: Identifiable {
 }
 
 enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
-    case accounts, apps, ai, search, tools, security, general, diagnostics
+    case itorahAccount, accounts, apps, ai, search, tools, security, general, diagnostics
 
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .accounts: "Accounts & API Keys"
+        case .itorahAccount: "iTorah Account"
+        case .accounts: "Service Accounts & API Keys"
         case .apps: "Apps"
         case .ai: "AI Providers"
         case .search: "Search Providers"
@@ -42,7 +43,8 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
 
     var symbol: String {
         switch self {
-        case .accounts: "person.crop.circle.fill"
+        case .itorahAccount: "person.crop.circle.fill"
+        case .accounts: "key.fill"
         case .apps: "square.grid.2x2.fill"
         case .ai: "sparkles"
         case .search: "magnifyingglass"
