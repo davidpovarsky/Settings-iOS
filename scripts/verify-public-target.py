@@ -28,13 +28,16 @@ FORBIDDEN = (
     r"com\.apple\.(?:posterboard|posterboardservices)|mach-lookup\.global-name",
 )
 ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
-                   "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog"}
+                   "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog",
+                   "AppIntents", "GeoToolbox", "UserNotifications", "AuthenticationServices",
+                   "ActivityKit", "WidgetKit", "UniformTypeIdentifiers",
+                   "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors"}
 
 
 def write_input_list(root: Path) -> None:
     """Declare every read to Xcode; parent-directory inputs are not recursive."""
     paths = []
-    for relative in ("PublicSettings", "SharedSettingsKit/Sources"):
+    for relative in ("PublicSettings", "SharedSettingsKit/Sources", "iTorahSettingsNotificationService", "iTorahSettingsWidgets"):
         directory = root / relative
         paths.extend([directory, *directory.rglob("*")])
     entries = sorted({"$(SRCROOT)/" + str(p.relative_to(root)) for p in paths})
@@ -78,18 +81,22 @@ def project_check(root: Path) -> dict:
     expected = {str(p.relative_to(root)) for p in (root / "PublicSettings").rglob("*.swift")}
     if set(compiled) != expected or len(compiled) != len(expected):
         raise ValueError("Generated production source phase differs from the reviewed PublicSettings sources")
-    if target.get("dependencies"):
-        raise ValueError("Production target must not depend on Lab or QA targets")
-    products = [objects[p].get("productName") for p in target.get("packageProductDependencies", [])]
-    if products != ["SharedSettingsKit"]:
-        raise ValueError("Unreviewed production package dependency")
+    allowed_target_deps = {"iTorahSettingsNotificationService", "iTorahSettingsWidgets"}
+    dep_names = {objects[objects[d]["target"]]["name"] for d in target.get("dependencies", [])}
+    if not dep_names.issubset(allowed_target_deps):
+        raise ValueError(f"Production target must not depend on Lab or QA targets: {dep_names - allowed_target_deps}")
+    products = {objects[p].get("productName") for p in target.get("packageProductDependencies", [])}
+    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine"}:
+        raise ValueError(f"Unreviewed production package dependency: {products}")
     return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 
 
 def source_check(root: Path) -> dict:
     failures = []
     files = sorted([*root.joinpath("PublicSettings").rglob("*.swift"),
-                    *root.joinpath("SharedSettingsKit/Sources").rglob("*.swift")])
+                    *root.joinpath("SharedSettingsKit/Sources").rglob("*.swift"),
+                    *root.joinpath("iTorahSettingsNotificationService").rglob("*.swift"),
+                    *root.joinpath("iTorahSettingsWidgets").rglob("*.swift")])
     if not files:
         failures.append("Public sources are missing")
     for file in files:
@@ -104,7 +111,7 @@ def source_check(root: Path) -> dict:
             if module not in ALLOWED_IMPORTS:
                 failures.append(f"Unreviewed module {module}: {file.relative_to(root)}")
     config = root.joinpath("project.yml").read_text()
-    production = config.split("  iTorahSettings:\n", 1)[1].split("  SharingPeer:\n", 1)[0]
+    production = config.split("  iTorahSettings:\n", 1)[1].split("  iTorahSettingsNotificationService:\n", 1)[0]
     if "path: PublicSettings" not in production or "Preferences" in production:
         failures.append("Production target must only compile PublicSettings and SharedSettingsKit")
     if "SWIFT_OBJC_BRIDGING_HEADER" in production or "OTHER_LDFLAGS" in production:
@@ -113,8 +120,10 @@ def source_check(root: Path) -> dict:
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
     ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
-    if set(ent) != {"com.apple.security.application-groups", "keychain-access-groups"}:
+    if set(ent) != {"aps-environment", "com.apple.security.application-groups", "keychain-access-groups"}:
         failures.append("Unreviewed production entitlement")
+    if ent.get("aps-environment") not in {"development", "production"}:
+        failures.append("Invalid aps-environment entitlement")
     if ent.get("com.apple.security.application-groups") != ["group.com.itorah.shared"]:
         failures.append("Wrong App Group")
     if ent.get("keychain-access-groups") != ["$(AppIdentifierPrefix)com.itorah.shared.credentials"]:

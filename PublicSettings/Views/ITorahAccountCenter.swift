@@ -1,3 +1,4 @@
+import BarkPushEngine
 import SwiftUI
 
 /// This is the first-party iTorah account, not an Apple or provider credential.
@@ -73,6 +74,7 @@ private enum ITorahAccountSetupMode: String, Identifiable {
 }
 
 struct ITorahAccountCenter: View {
+    @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
     @State private var setupMode: ITorahAccountSetupMode?
     @State private var pendingFixtureName: String?
     @State private var showingSignOut = false
@@ -141,6 +143,10 @@ struct ITorahAccountCenter: View {
                 accountLink(.filtering)
                 accountLink(.ai)
                 accountLink(.devices)
+                SLink("Push & Shortcuts Engine", icon: "bell.badge.fill", status: pushSMCP.statusBadge) {
+                    ITorahPushSMCPStatusView(coordinator: pushSMCP)
+                }
+                .accessibilityIdentifier("itorah.account.pushSmcpEngine")
             }
             Section {
                 SLink("Connected iTorah Apps", icon: "square.grid.2x2.fill") { AppsView() }
@@ -374,4 +380,78 @@ private struct ITorahAccountDetail: View {
         }
     }
     #endif
+}
+
+
+private struct ITorahPushSMCPStatusView: View {
+    @ObservedObject var coordinator: ITorahPushSMCPCoordinator
+    @State private var showingTitle = true
+
+    var body: some View {
+        CustomList(title: showingTitle ? "Push & Shortcuts Engine" : "") {
+            Section {
+                Placard(
+                    title: "Push & Shortcuts Engine",
+                    icon: "bell.badge.fill",
+                    description: "Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities powered by BarkPushEngine and iTorahShortcutsKit.",
+                    isVisible: $showingTitle
+                )
+            }
+            Section("Device Push Status") {
+                SLabel("Push Engine", icon: "bell.badge", status: coordinator.statusBadge)
+                LabeledContent("Bundle ID", value: ITorahPairingClient.bundleIdentifier)
+                LabeledContent("Push Endpoint", value: ITorahPairingClient.endpoint)
+                if let key = coordinator.deviceKey {
+                    LabeledContent("Device Key", value: String(key.prefix(12)) + "â€¦")
+                } else if let code = coordinator.pairingCode {
+                    LabeledContent("Pairing Code", value: code)
+                }
+                Button {
+                    Task { await coordinator.enablePushAndRegister() }
+                } label: {
+                    Label(
+                        coordinator.isRegistering ? "Registering Deviceâ€¦" : "Enable Push & Register Device",
+                        systemImage: "dot.radiowaves.left.and.right"
+                    )
+                }
+                .disabled(coordinator.isRegistering)
+                .accessibilityIdentifier("itorah.push.register")
+            }
+            Section("Zero-Copy Account & MCP Connection") {
+                Button {
+                    coordinator.startZeroCopyAccountConnect()
+                } label: {
+                    Label(
+                        coordinator.isConnectingAccount ? "Connectingâ€¦" : "Connect iTorah Account & MCP",
+                        systemImage: "link.badge.plus"
+                    )
+                }
+                .disabled(coordinator.isConnectingAccount)
+                .accessibilityIdentifier("itorah.push.connectAccount")
+                Text("Signs in via Safari and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            if let error = coordinator.lastError {
+                Section("Status Note") {
+                    Text(error)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            if !coordinator.diagnostics.isEmpty {
+                Section("Recent Bridge Events") {
+                    ForEach(Array(coordinator.diagnostics.enumerated()), id: \.offset) { _, entry in
+                        Text(entry)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        .accessibilityIdentifier("screen.itorahAccount.pushSmcpEngine")
+        .onAppear {
+            Task { await coordinator.refreshState() }
+        }
+    }
 }

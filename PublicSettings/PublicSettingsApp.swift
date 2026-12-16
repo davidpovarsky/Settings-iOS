@@ -2,16 +2,25 @@ import SwiftUI
 
 @main
 struct PublicSettingsApp: App {
+    @UIApplicationDelegateAdaptor(ITorahAppDelegate.self) private var appDelegate
     @StateObject private var model = SettingsModel()
+    @StateObject private var pushSMCP = ITorahPushSMCPCoordinator.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             root
                 .environmentObject(model)
-                .onAppear { model.refresh() }
+                .environmentObject(pushSMCP)
+                .onAppear {
+                    model.refresh()
+                    pushSMCP.bootstrap()
+                }
                 .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { model.refresh() }
+                    if phase == .active {
+                        model.refresh()
+                        pushSMCP.refreshOnForeground()
+                    }
                 }
         }
     }

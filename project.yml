@@ -2,7 +2,7 @@ name: iTorahSettings
 options:
   bundleIdPrefix: com.itorah
   deploymentTarget:
-    iOS: "26.2"
+    iOS: "27.0"
   developmentLanguage: en
   createIntermediateGroups: true
   knownRegions: [en, he, Base]
@@ -23,6 +23,12 @@ settings:
 packages:
   SharedSettingsKit:
     path: SharedSettingsKit
+  iTorahShortcutsKit:
+    url: https://github.com/davidpovarsky/iTorahShortcutsKit.git
+    revision: 68f1dfdcdd30c7556a794319dc5496a8624e6b13
+  BarkPushEngine:
+    url: https://github.com/davidpovarsky/Bark.git
+    revision: 41f093dcb866ab4c88cce1eadfa58e0c176281e7
 targets:
   iTorahSettings:
     type: application
@@ -40,6 +46,13 @@ targets:
         CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
     dependencies:
       - package: SharedSettingsKit
+      - package: iTorahShortcutsKit
+      - package: BarkPushEngine
+        product: BarkPushEngine
+      - target: iTorahSettingsNotificationService
+        embed: true
+      - target: iTorahSettingsWidgets
+        embed: true
     preBuildScripts:
       - name: Verify public distribution boundary
         path: scripts/verify-public-target.sh
@@ -52,6 +65,40 @@ targets:
         inputFileLists:
           - $(SRCROOT)/scripts/public-target-inputs.xcfilelist
         outputFiles: []
+  iTorahSettingsNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iTorahSettingsNotificationService
+        excludes: [Info.plist, iTorahSettingsNotificationService.entitlements]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.notification-service
+        PRODUCT_NAME: iTorahSettingsNotificationService
+        INFOPLIST_FILE: iTorahSettingsNotificationService/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: iTorahSettingsNotificationService/iTorahSettingsNotificationService.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: BarkPushEngine
+        product: BarkNotificationProcessors
+  iTorahSettingsWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: iTorahSettingsWidgets
+        excludes: [Info.plist, iTorahSettingsWidgets.entitlements]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.widgets
+        PRODUCT_NAME: iTorahSettingsWidgets
+        INFOPLIST_FILE: iTorahSettingsWidgets/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: iTorahSettingsWidgets/iTorahSettingsWidgets.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: BarkPushEngine
+        product: BarkPushEngine
   SharingPeer:
     type: application
     platform: iOS
@@ -78,6 +125,11 @@ targets:
     dependencies:
       - target: iTorahSettings
       - package: SharedSettingsKit
+      - package: BarkPushEngine
+        product: BarkPushEngine
+      - package: BarkPushEngine
+        product: BarkNotificationProcessors
+      - package: iTorahShortcutsKit
   PublicSettingsUITests:
     type: bundle.ui-testing
     platform: iOS
