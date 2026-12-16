@@ -278,3 +278,4 @@
 "Unable to save device push credentials in Keychain." = "Unable to save device push credentials in Keychain.";
 "Unexpected response from the iTorah Push server. Please retry." = "Unexpected response from the iTorah Push server. Please retry.";
 "The iTorah Push server returned an error (HTTP %d). Please retry." = "The iTorah Push server returned an error (HTTP %d). Please retry.";
+"Connected Accounts & Services" = "Connected Accounts & Services";

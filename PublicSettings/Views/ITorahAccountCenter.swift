@@ -170,6 +170,8 @@ struct ITorahAccountCenter: View {
                 accountLink(.personal)
                 accountLink(.security)
                 accountLink(.privacy)
+                SLink("Connected Accounts & Services", icon: "link.circle.fill") { ITorahConnectedServicesView(store: accountStore) }
+                    .accessibilityIdentifier("itorah.account.connectedServices")
                 SLink("Service Accounts & API Keys", icon: "key.fill") { AccountsView() }
                     .accessibilityIdentifier("itorah.account.providerAccounts")
             }

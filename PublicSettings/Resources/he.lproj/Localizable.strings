@@ -278,3 +278,4 @@
 "Unable to save device push credentials in Keychain." = "לא ניתן לשמור את פרטי הפוש בצרור המפתחות.";
 "Unexpected response from the iTorah Push server. Please retry." = "התקבלה תגובה לא צפויה משרת הפוש של iTorah. נסה שוב.";
 "The iTorah Push server returned an error (HTTP %d). Please retry." = "שרת הפוש של iTorah החזיר שגיאה (HTTP %d). נסה שוב.";
+"Connected Accounts & Services" = "חשבונות ושירותים מחוברים";

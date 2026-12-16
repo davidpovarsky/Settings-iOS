@@ -120,7 +120,7 @@ def source_check(root: Path) -> dict:
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
     ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
-    if set(ent) != {"aps-environment", "com.apple.security.application-groups", "keychain-access-groups"}:
+    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.security.application-groups", "keychain-access-groups"}:
         failures.append("Unreviewed production entitlement")
     if ent.get("aps-environment") not in {"development", "production"}:
         failures.append("Invalid aps-environment entitlement")
