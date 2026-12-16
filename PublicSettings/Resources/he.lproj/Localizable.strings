@@ -279,3 +279,6 @@
 "Unexpected response from the iTorah Push server. Please retry." = "התקבלה תגובה לא צפויה משרת הפוש של iTorah. נסה שוב.";
 "The iTorah Push server returned an error (HTTP %d). Please retry." = "שרת הפוש של iTorah החזיר שגיאה (HTTP %d). נסה שוב.";
 "Connected Accounts & Services" = "חשבונות ושירותים מחוברים";
+"iTorah Account, Push & MCP" = "חשבון iTorah, פוש ו־MCP";
+"Add Another Account" = "הוספת חשבון נוסף";
+"Other Accounts" = "חשבונות נוספים";

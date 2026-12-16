@@ -279,3 +279,6 @@
 "Unexpected response from the iTorah Push server. Please retry." = "Unexpected response from the iTorah Push server. Please retry.";
 "The iTorah Push server returned an error (HTTP %d). Please retry." = "The iTorah Push server returned an error (HTTP %d). Please retry.";
 "Connected Accounts & Services" = "Connected Accounts & Services";
+"iTorah Account, Push & MCP" = "iTorah Account, Push & MCP";
+"Add Another Account" = "Add Another Account";
+"Other Accounts" = "Other Accounts";

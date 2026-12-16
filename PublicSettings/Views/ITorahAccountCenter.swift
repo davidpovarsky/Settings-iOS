@@ -18,7 +18,7 @@ struct ITorahAccountSectionLabel: View {
             VStack(alignment: .leading, spacing: 3) {
                 if let account = accountStore.activeAccount {
                     Text(account.displayName).font(.title3.bold())
-                    Text("Connected to iTorah Account")
+                    Text("iTorah Account, Push & MCP")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -89,7 +89,6 @@ struct ITorahAccountCenter: View {
     @ObservedObject private var accountStore = ITorahAccountStore.shared
     @State private var setupMode: ITorahAccountSetupMode?
     @State private var nativeAuthMode: ITorahAuthMode?
-    @State private var showingAccountSheet = false
     @State private var pendingFixtureName: String?
     @State private var showingSignOut = false
     // Debug fixtures are never persisted, sent to a provider, or built as live credentials.
@@ -108,15 +107,19 @@ struct ITorahAccountCenter: View {
                 VStack(spacing: 12) {
                     ITorahAccountAvatar(
                         account: accountStore.activeAccount,
-                        size: 78,
-                        showStatusRing: accountStore.isSignedIn
+                        size: 84,
+                        showStatusRing: false
                     )
                     if let fixtureName {
                         Text(fixtureName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
                         Text("Test account — local preview").font(.footnote).foregroundStyle(.secondary)
                     } else if let account = accountStore.activeAccount {
                         Text(account.displayName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
-                        Text("Connected to iTorah Account").font(.footnote).foregroundStyle(.secondary)
+                        if account.username != account.displayName && !account.username.isEmpty {
+                            Text(account.username).font(.subheadline).foregroundStyle(.secondary)
+                        } else {
+                            Text("Connected to iTorah Account").font(.subheadline).foregroundStyle(.secondary)
+                        }
                     } else {
                         Text("iTorah Account").font(.title2.bold())
                         Text("One account for your iTorah apps and services.")
@@ -156,15 +159,6 @@ struct ITorahAccountCenter: View {
                     Text(LocalizedStringKey(isFixtureEnabled ? "Local test accounts are not real iTorah accounts." :
                         "Sign in or create your iTorah account to sync push notifications, Shortcuts MCP, and connected services."))
                 }
-            } else if fixtureName == nil && accountStore.isSignedIn {
-                Section {
-                    Button {
-                        showingAccountSheet = true
-                    } label: {
-                        SLabel("Switch or Manage Accounts", icon: "person.2.circle.fill", status: "Connected")
-                    }
-                    .accessibilityIdentifier("itorah.account.switcher")
-                }
             }
             Section("Account") {
                 accountLink(.personal)
@@ -197,7 +191,39 @@ struct ITorahAccountCenter: View {
                 Text("The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys.")
             }
             if fixtureName == nil && accountStore.isSignedIn {
+                let otherSessions = accountStore.savedSessions.filter { $0.account.subject != accountStore.activeAccount?.subject }
+                if !otherSessions.isEmpty {
+                    Section("Other Accounts") {
+                        ForEach(otherSessions) { session in
+                            Button {
+                                accountStore.switchAccount(to: session.account.subject)
+                            } label: {
+                                HStack(spacing: 12) {
+                                    ITorahAccountAvatar(account: session.account, size: 32, showStatusRing: false)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(session.account.displayName)
+                                            .font(.body)
+                                            .foregroundStyle(.primary)
+                                        if session.account.username != session.account.displayName {
+                                            Text(session.account.username)
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                        }
+                                    }
+                                    Spacer()
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
                 Section {
+                    Button {
+                        nativeAuthMode = .signIn
+                    } label: {
+                        SLabel("Add Another Account", icon: "person.badge.plus")
+                    }
+                    .accessibilityIdentifier("itorah.account.addAnother")
                     Button(role: .destructive) {
                         Task { await accountStore.signOut() }
                     } label: {
@@ -218,20 +244,10 @@ struct ITorahAccountCenter: View {
             #endif
         }
         .accessibilityIdentifier("screen.itorahAccount")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                ITorahAccountButton(store: accountStore) {
-                    showingAccountSheet = false
-                }
-            }
-        }
         .sheet(item: $nativeAuthMode) { mode in
             ITorahAuthView(store: accountStore, initialMode: mode) { _ in
                 Task { await pushSMCP.syncPushToSignedInAccount() }
             }
-        }
-        .sheet(isPresented: $showingAccountSheet) {
-            ITorahAccountSheet(store: accountStore)
         }
         .sheet(item: $setupMode, onDismiss: {
             if let name = pendingFixtureName {
@@ -256,7 +272,7 @@ struct ITorahAccountCenter: View {
 
     private func accountLink(_ page: ITorahAccountPage) -> some View {
         SLink(page.title, icon: page.symbol,
-              status: fixtureName != nil ? "Preview" : (accountStore.isSignedIn ? "Connected" : "Not Connected")) {
+              status: fixtureName != nil ? "Preview" : (accountStore.isSignedIn ? "" : "Not Connected")) {
             ITorahAccountDetail(page: page, fixtureName: $fixtureName)
         }
         .accessibilityIdentifier("itorah.account." + page.rawValue)
