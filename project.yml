@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: NA6HPWARQ2
-    CURRENT_PROJECT_VERSION: "2105"
+    CURRENT_PROJECT_VERSION: "2106"
     MARKETING_VERSION: "1.1.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -31,7 +31,7 @@ packages:
     revision: 41f093dcb866ab4c88cce1eadfa58e0c176281e7
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: c86a5f0cfef7d0f253539df93a310fef2c245b72
+    revision: c1b36667f92c6912ac9f1a67fc70f4767f6f6f7b
 targets:
   iTorahSettings:
     type: application

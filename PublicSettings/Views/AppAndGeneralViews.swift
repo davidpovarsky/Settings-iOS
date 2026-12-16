@@ -119,7 +119,7 @@ struct GeneralSettingsView: View {
                 Text("Manage this app's language and system permissions in Settings.")
             }
             Section("About") {
-                LabeledContent("App", value: "iTorah Settings")
+                LabeledContent("App") { Text("iTorah Account") }
                 LabeledContent("Version", value: version)
                 SLink("Privacy & Security", icon: "hand.raised.fill") { SecuritySettingsView() }
                 SLink("Diagnostics", icon: "stethoscope") { DiagnosticsView() }

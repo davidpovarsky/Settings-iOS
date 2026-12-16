@@ -264,13 +264,13 @@
 "Push Endpoint" = "Push Endpoint";
 "Device Key" = "Device Key";
 "Pairing Code" = "Pairing Code";
-"Registering Deviceâ€¦" = "Registering Deviceâ€¦";
+"Registering Device…" = "Registering Device…";
 "Enable Push & Register Device" = "Enable Push & Register Device";
 "Account & MCP Connection" = "Account & MCP Connection";
 "Connect iTorah Account & MCP" = "Connect iTorah Account & MCP";
 "Sync Device Push & MCP Now" = "Sync Device Push & MCP Now";
 "Open MCP Web Portal" = "Open MCP Web Portal";
-"Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required." = "Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.";
+"Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog — no manual copying required." = "Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog — no manual copying required.";
 "Status Note" = "Status Note";
 "Recent Bridge Events" = "Recent Bridge Events";
 "Notification permission was not granted." = "Notification permission was not granted.";

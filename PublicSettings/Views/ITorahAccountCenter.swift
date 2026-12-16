@@ -113,7 +113,7 @@ struct ITorahAccountCenter: View {
                     )
                     if let fixtureName {
                         Text(fixtureName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
-                        Text("Test account â€” local preview").font(.footnote).foregroundStyle(.secondary)
+                        Text("Test account — local preview").font(.footnote).foregroundStyle(.secondary)
                     } else if let account = accountStore.activeAccount {
                         Text(account.displayName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
                         Text("Connected to iTorah Account").font(.footnote).foregroundStyle(.secondary)
@@ -467,7 +467,7 @@ private struct ITorahPushSMCPStatusView: View {
                 LabeledContent("Bundle ID", value: ITorahPairingClient.bundleIdentifier)
                 LabeledContent("Push Endpoint", value: ITorahPairingClient.endpoint)
                 if let key = coordinator.deviceKey {
-                    LabeledContent("Device Key", value: String(key.prefix(12)) + "â€¦")
+                    LabeledContent("Device Key", value: String(key.prefix(12)) + "…")
                 } else if let code = coordinator.pairingCode {
                     LabeledContent("Pairing Code", value: code)
                 }
@@ -475,7 +475,7 @@ private struct ITorahPushSMCPStatusView: View {
                     Task { await coordinator.enablePushAndRegister() }
                 } label: {
                     Label(
-                        LocalizedStringKey(coordinator.isRegistering ? "Registering Deviceâ€¦" : "Enable Push & Register Device"),
+                        LocalizedStringKey(coordinator.isRegistering ? "Registering Device…" : "Enable Push & Register Device"),
                         systemImage: "dot.radiowaves.left.and.right"
                     )
                 }
@@ -503,7 +503,7 @@ private struct ITorahPushSMCPStatusView: View {
                         Label("Open MCP Web Portal", systemImage: "arrow.up.right.square")
                     }
                 }
-                Text("Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.")
+                Text("Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog — no manual copying required.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
