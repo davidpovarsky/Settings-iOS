@@ -244,3 +244,37 @@
 "Local test account — sample information only." = "Local test account — sample information only.";
 "Service Accounts & API Keys" = "Service Accounts & API Keys";
 "The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys." = "The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys.";
+
+// Push & Shortcuts Engine + Live iTorah Account
+"Connected to iTorah Account" = "Connected to iTorah Account";
+"Sign in or create your iTorah account to sync push notifications, Shortcuts MCP, and connected services." = "Sign in or create your iTorah account to sync push notifications, Shortcuts MCP, and connected services.";
+"Switch or Manage Accounts" = "Switch or Manage Accounts";
+"Sign Out of iTorah Account" = "Sign Out of iTorah Account";
+"Connected" = "Connected";
+"Push Ready" = "Push Ready";
+"Pairing Pending" = "Pairing Pending";
+"Registering" = "Registering";
+"Off" = "Off";
+"Push & Shortcuts Engine" = "Push & Shortcuts Engine";
+"Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities." = "Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities.";
+"Device Push Status" = "Device Push Status";
+"Push Engine" = "Push Engine";
+"Connected Account" = "Connected Account";
+"Bundle ID" = "Bundle ID";
+"Push Endpoint" = "Push Endpoint";
+"Device Key" = "Device Key";
+"Pairing Code" = "Pairing Code";
+"Registering Deviceâ€¦" = "Registering Deviceâ€¦";
+"Enable Push & Register Device" = "Enable Push & Register Device";
+"Account & MCP Connection" = "Account & MCP Connection";
+"Connect iTorah Account & MCP" = "Connect iTorah Account & MCP";
+"Sync Device Push & MCP Now" = "Sync Device Push & MCP Now";
+"Open MCP Web Portal" = "Open MCP Web Portal";
+"Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required." = "Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.";
+"Status Note" = "Status Note";
+"Recent Bridge Events" = "Recent Bridge Events";
+"Notification permission was not granted." = "Notification permission was not granted.";
+"Automatic App Attest registration is unavailable on this device." = "Automatic App Attest registration is unavailable on this device.";
+"Unable to save device push credentials in Keychain." = "Unable to save device push credentials in Keychain.";
+"Unexpected response from the iTorah Push server. Please retry." = "Unexpected response from the iTorah Push server. Please retry.";
+"The iTorah Push server returned an error (HTTP %d). Please retry." = "The iTorah Push server returned an error (HTTP %d). Please retry.";

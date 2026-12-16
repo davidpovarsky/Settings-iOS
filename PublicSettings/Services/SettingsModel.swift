@@ -54,7 +54,7 @@ final class SettingsModel: ObservableObject {
         do {
             _ = try credentials.containsCredential(for: ProviderIdentifier(rawValue: "diagnostics.permission-probe"))
             if !verifiedThisLaunch, preferences.isAppGroupAccessible {
-                let descriptor = AppDescriptor(id: "settings", displayName: "iTorah Settings",
+                let descriptor = AppDescriptor(id: "settings", displayName: "iTorah Account",
                     bundleIdentifier: "com.itorah.settings", iconSymbol: "gearshape.fill",
                     summary: "Shared account settings", expectedProviders: providers.map(\.id))
                 _ = try SharedAppClient(app: descriptor, credentials: credentials, preferences: preferences)

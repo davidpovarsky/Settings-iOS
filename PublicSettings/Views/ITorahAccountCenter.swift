@@ -1,23 +1,34 @@
 import BarkPushEngine
+import iTorahAccountKit
+import iTorahAccountUI
 import SwiftUI
 
 /// This is the first-party iTorah account, not an Apple or provider credential.
 /// The service is not accepting real registrations until the identity backend is ready.
 struct ITorahAccountSectionLabel: View {
+    @ObservedObject private var accountStore = ITorahAccountStore.shared
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(systemName: "person.crop.circle.fill")
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.indigo)
-                .frame(width: 60, height: 60)
-                .accessibilityHidden(true)
+            ITorahAccountAvatar(
+                account: accountStore.activeAccount,
+                size: 58,
+                showStatusRing: accountStore.isSignedIn
+            )
             VStack(alignment: .leading, spacing: 3) {
-                Text("iTorah Account").font(.title3.bold())
-                Text("One account for your iTorah apps and services.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                if let account = accountStore.activeAccount {
+                    Text(account.displayName).font(.title3.bold())
+                    Text("Connected to iTorah Account")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text("iTorah Account").font(.title3.bold())
+                    Text("One account for your iTorah apps and services.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
         .padding(.vertical, 3)
@@ -25,7 +36,7 @@ struct ITorahAccountSectionLabel: View {
 }
 
 private enum ITorahAccountURLs {
-    static let preview = URL(string: "https://api.itorah.pp.ua/services-demo/")!
+    static let preview = URL(string: "https://mcp.itorah.pp.ua/")!
 }
 
 private enum ITorahAccountPage: String {
@@ -75,7 +86,10 @@ private enum ITorahAccountSetupMode: String, Identifiable {
 
 struct ITorahAccountCenter: View {
     @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
+    @ObservedObject private var accountStore = ITorahAccountStore.shared
     @State private var setupMode: ITorahAccountSetupMode?
+    @State private var nativeAuthMode: ITorahAuthMode?
+    @State private var showingAccountSheet = false
     @State private var pendingFixtureName: String?
     @State private var showingSignOut = false
     // Debug fixtures are never persisted, sent to a provider, or built as live credentials.
@@ -92,13 +106,17 @@ struct ITorahAccountCenter: View {
         CustomList(title: "iTorah Account", topPadding: true) {
             Section {
                 VStack(spacing: 12) {
-                    Image(systemName: "person.crop.circle.fill")
-                        .font(.system(size: 76))
-                        .foregroundStyle(Color.indigo)
-                        .accessibilityHidden(true)
+                    ITorahAccountAvatar(
+                        account: accountStore.activeAccount,
+                        size: 78,
+                        showStatusRing: accountStore.isSignedIn
+                    )
                     if let fixtureName {
                         Text(fixtureName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
-                        Text("Test account — local preview").font(.footnote).foregroundStyle(.secondary)
+                        Text("Test account â€” local preview").font(.footnote).foregroundStyle(.secondary)
+                    } else if let account = accountStore.activeAccount {
+                        Text(account.displayName).font(.title2.bold()).accessibilityIdentifier("itorah.account.name")
+                        Text("Connected to iTorah Account").font(.footnote).foregroundStyle(.secondary)
                     } else {
                         Text("iTorah Account").font(.title2.bold())
                         Text("One account for your iTorah apps and services.")
@@ -110,25 +128,42 @@ struct ITorahAccountCenter: View {
                 .padding(.vertical, 14)
                 .listRowBackground(Color.clear)
             }
-            if fixtureName == nil {
+            if fixtureName == nil && !accountStore.isSignedIn {
                 Section {
                     Button {
-                        setupMode = .create
+                        if isFixtureEnabled {
+                            setupMode = .create
+                        } else {
+                            nativeAuthMode = .signUp
+                        }
                     } label: {
                         SLabel("Create iTorah Account", icon: "person.badge.plus",
-                               status: isFixtureEnabled ? "Preview" : "Not Yet Available")
+                               status: isFixtureEnabled ? "Preview" : "")
                     }
                     .accessibilityIdentifier("itorah.account.create")
                     Button {
-                        setupMode = .signIn
+                        if isFixtureEnabled {
+                            setupMode = .signIn
+                        } else {
+                            nativeAuthMode = .signIn
+                        }
                     } label: {
                         SLabel("Sign In to iTorah", icon: "person.crop.circle",
-                               status: isFixtureEnabled ? "Preview" : "Not Yet Available")
+                               status: isFixtureEnabled ? "Preview" : "")
                     }
                     .accessibilityIdentifier("itorah.account.signin")
                 } footer: {
                     Text(LocalizedStringKey(isFixtureEnabled ? "Local test accounts are not real iTorah accounts." :
-                        "Live account registration is not available yet. You can explore the services below."))
+                        "Sign in or create your iTorah account to sync push notifications, Shortcuts MCP, and connected services."))
+                }
+            } else if fixtureName == nil && accountStore.isSignedIn {
+                Section {
+                    Button {
+                        showingAccountSheet = true
+                    } label: {
+                        SLabel("Switch or Manage Accounts", icon: "person.2.circle.fill", status: "Connected")
+                    }
+                    .accessibilityIdentifier("itorah.account.switcher")
                 }
             }
             Section("Account") {
@@ -159,6 +194,16 @@ struct ITorahAccountCenter: View {
             } footer: {
                 Text("The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys.")
             }
+            if fixtureName == nil && accountStore.isSignedIn {
+                Section {
+                    Button(role: .destructive) {
+                        Task { await accountStore.signOut() }
+                    } label: {
+                        Text("Sign Out of iTorah Account").frame(maxWidth: .infinity)
+                    }
+                    .accessibilityIdentifier("itorah.account.signout")
+                }
+            }
             #if DEBUG
             if isFixtureEnabled && fixtureName != nil {
                 Section {
@@ -171,6 +216,21 @@ struct ITorahAccountCenter: View {
             #endif
         }
         .accessibilityIdentifier("screen.itorahAccount")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                ITorahAccountButton(store: accountStore) {
+                    showingAccountSheet = false
+                }
+            }
+        }
+        .sheet(item: $nativeAuthMode) { mode in
+            ITorahAuthView(store: accountStore, initialMode: mode) { _ in
+                Task { await pushSMCP.syncPushToSignedInAccount() }
+            }
+        }
+        .sheet(isPresented: $showingAccountSheet) {
+            ITorahAccountSheet(store: accountStore)
+        }
         .sheet(item: $setupMode, onDismiss: {
             if let name = pendingFixtureName {
                 fixtureName = name
@@ -194,7 +254,7 @@ struct ITorahAccountCenter: View {
 
     private func accountLink(_ page: ITorahAccountPage) -> some View {
         SLink(page.title, icon: page.symbol,
-              status: fixtureName == nil ? "Not Connected" : "Preview") {
+              status: fixtureName != nil ? "Preview" : (accountStore.isSignedIn ? "Connected" : "Not Connected")) {
             ITorahAccountDetail(page: page, fixtureName: $fixtureName)
         }
         .accessibilityIdentifier("itorah.account." + page.rawValue)
@@ -385,7 +445,9 @@ private struct ITorahAccountDetail: View {
 
 private struct ITorahPushSMCPStatusView: View {
     @ObservedObject var coordinator: ITorahPushSMCPCoordinator
+    @ObservedObject private var accountStore = ITorahAccountStore.shared
     @State private var showingTitle = true
+    @State private var showingAuth = false
 
     var body: some View {
         CustomList(title: showingTitle ? "Push & Shortcuts Engine" : "") {
@@ -393,12 +455,15 @@ private struct ITorahPushSMCPStatusView: View {
                 Placard(
                     title: "Push & Shortcuts Engine",
                     icon: "bell.badge.fill",
-                    description: "Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities powered by BarkPushEngine and iTorahShortcutsKit.",
+                    description: "Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities.",
                     isVisible: $showingTitle
                 )
             }
             Section("Device Push Status") {
                 SLabel("Push Engine", icon: "bell.badge", status: coordinator.statusBadge)
+                if let account = accountStore.activeAccount {
+                    LabeledContent("Connected Account", value: account.displayName)
+                }
                 LabeledContent("Bundle ID", value: ITorahPairingClient.bundleIdentifier)
                 LabeledContent("Push Endpoint", value: ITorahPairingClient.endpoint)
                 if let key = coordinator.deviceKey {
@@ -410,25 +475,35 @@ private struct ITorahPushSMCPStatusView: View {
                     Task { await coordinator.enablePushAndRegister() }
                 } label: {
                     Label(
-                        coordinator.isRegistering ? "Registering Deviceâ€¦" : "Enable Push & Register Device",
+                        LocalizedStringKey(coordinator.isRegistering ? "Registering Deviceâ€¦" : "Enable Push & Register Device"),
                         systemImage: "dot.radiowaves.left.and.right"
                     )
                 }
                 .disabled(coordinator.isRegistering)
                 .accessibilityIdentifier("itorah.push.register")
             }
-            Section("Zero-Copy Account & MCP Connection") {
-                Button {
-                    coordinator.startZeroCopyAccountConnect()
-                } label: {
-                    Label(
-                        coordinator.isConnectingAccount ? "Connectingâ€¦" : "Connect iTorah Account & MCP",
-                        systemImage: "link.badge.plus"
-                    )
+            Section("Account & MCP Connection") {
+                if accountStore.isSignedIn {
+                    Button {
+                        Task { await coordinator.syncPushToSignedInAccount() }
+                    } label: {
+                        Label("Sync Device Push & MCP Now", systemImage: "arrow.triangle.2.circlepath.circle.fill")
+                    }
+                    .accessibilityIdentifier("itorah.push.syncNow")
+                } else {
+                    Button {
+                        showingAuth = true
+                    } label: {
+                        Label("Connect iTorah Account & MCP", systemImage: "link.badge.plus")
+                    }
+                    .accessibilityIdentifier("itorah.push.connectAccount")
                 }
-                .disabled(coordinator.isConnectingAccount)
-                .accessibilityIdentifier("itorah.push.connectAccount")
-                Text("Signs in via Safari and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.")
+                if let webURL = ITorahPushSMCPCoordinator.buildConnectURL(pushKey: coordinator.deviceKey) {
+                    Link(destination: webURL) {
+                        Label("Open MCP Web Portal", systemImage: "arrow.up.right.square")
+                    }
+                }
+                Text("Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -450,6 +525,11 @@ private struct ITorahPushSMCPStatusView: View {
             }
         }
         .accessibilityIdentifier("screen.itorahAccount.pushSmcpEngine")
+        .sheet(isPresented: $showingAuth) {
+            ITorahAuthView(store: accountStore, initialMode: .signIn) { _ in
+                Task { await coordinator.syncPushToSignedInAccount() }
+            }
+        }
         .onAppear {
             Task { await coordinator.refreshState() }
         }

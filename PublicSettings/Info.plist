@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>iTorah Settings</string>
+	<string>iTorah Account</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -67,8 +67,10 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>iTorahAccountBaseURL</key>
+	<string>https://mcp.itorah.pp.ua</string>
 	<key>iTorahConnectBaseURL</key>
-	<string>https://api.itorah.pp.ua/connect</string>
+	<string>https://mcp.itorah.pp.ua/connect</string>
 	<key>iTorahPairingKeychainService</key>
 	<string>com.itorah.settings.pairing</string>
 	<key>iTorahPushBundleID</key>

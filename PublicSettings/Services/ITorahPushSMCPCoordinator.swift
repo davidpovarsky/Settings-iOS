@@ -1,6 +1,6 @@
-import AuthenticationServices
 import BarkPushEngine
 import Foundation
+import iTorahAccountKit
 import iTorahShortcutsKit
 import SwiftUI
 import UIKit
@@ -15,17 +15,18 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     @Published private(set) var pairingCode: String?
     @Published private(set) var lastError: String?
     @Published private(set) var isRegistering = false
-    @Published private(set) var isConnectingAccount = false
-    @Published private(set) var accountConnected = false
     @Published private(set) var diagnostics: [String] = []
 
     private var bootstrapped = false
     private var darwinObserverInstalled = false
-    private var authSession: ASWebAuthenticationSession?
+
+    var accountStore: ITorahAccountStore { ITorahAccountStore.shared }
+    var accountConnected: Bool { accountStore.isSignedIn }
+    var connectedAccountName: String? { accountStore.activeAccount?.displayName }
 
     var statusBadge: String {
         if deviceKey != nil {
-            return accountConnected ? "Connected" : "Push Ready"
+            return accountStore.activeSession?.pushLinked == true ? "Connected" : "Push Ready"
         }
         if pairingCode != nil {
             return "Pairing Pending"
@@ -39,16 +40,24 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
            url.scheme == "https" {
             return url
         }
-        return URL(string: "https://api.itorah.pp.ua/connect")!
+        return URL(string: "https://mcp.itorah.pp.ua/connect")!
     }
 
-    static func buildConnectURL(pushKey: String?, bundleID: String = ITorahPairingClient.bundleIdentifier) -> URL? {
+    static func buildConnectURL(
+        pushKey: String?,
+        app: String = "smcp",
+        mode: String? = nil,
+        bundleID: String = ITorahPairingClient.bundleIdentifier
+    ) -> URL? {
         var components = URLComponents(url: connectBaseURL, resolvingAgainstBaseURL: false)
         var items = [
-            URLQueryItem(name: "app", value: "smcp"),
+            URLQueryItem(name: "app", value: app),
             URLQueryItem(name: "bundle_id", value: bundleID),
             URLQueryItem(name: "redirect_uri", value: "itorahsettings://oauth/callback"),
         ]
+        if let mode, mode == "signup" || mode == "signin" {
+            items.append(URLQueryItem(name: "mode", value: mode))
+        }
         if let pushKey, pushKey.range(of: "^[a-f0-9]{64}$", options: .regularExpression) != nil {
             items.append(URLQueryItem(name: "push_key", value: pushKey))
         }
@@ -60,12 +69,19 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         guard !bootstrapped else { return }
         bootstrapped = true
         deviceKey = ITorahPairingClient.cachedDeviceKey()
+        accountStore.setPushKeyProvider { [weak self] in
+            self?.deviceKey ?? ITorahPairingClient.cachedDeviceKey()
+        }
         installDarwinBridgeObserver()
         Task {
             await ITorahBridgeRelay.shared.configureHostSubmitHandler { draft in
                 try await iTorahHostBridge.submit(draft)
             }
             await refreshState()
+            await accountStore.refreshActiveProfile()
+            if let key = deviceKey {
+                await accountStore.linkPushKeyIfSignedIn(key)
+            }
             if authorizationStatus == .authorized || authorizationStatus == .provisional {
                 UIApplication.shared.registerForRemoteNotifications()
             }
@@ -75,6 +91,10 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func refreshOnForeground() {
         Task {
             await refreshState()
+            await accountStore.refreshActiveProfile()
+            if let key = deviceKey {
+                await accountStore.linkPushKeyIfSignedIn(key)
+            }
             await ITorahBridgeRelay.drainInbox()
         }
     }
@@ -93,13 +113,13 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             let granted = try await iTorahBridge.shared.requestAuthorization()
             authorizationStatus = await iTorahBridge.shared.authorizationStatus()
             guard granted else {
-                lastError = "Notification permission was not granted."
+                lastError = NSLocalizedString("Notification permission was not granted.", comment: "")
                 return
             }
             isRegistering = true
             UIApplication.shared.registerForRemoteNotifications()
         } catch {
-            lastError = error.localizedDescription
+            lastError = Self.friendlyError(error)
         }
     }
 
@@ -112,7 +132,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
 
     func handleAPNsRegistrationFailure(_ error: Error) {
         isRegistering = false
-        lastError = error.localizedDescription
+        lastError = Self.friendlyError(error)
     }
 
     func registerDeviceToken(_ hexToken: String) async {
@@ -123,6 +143,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             let key = try await ITorahPairingClient.registeredKey(token: hexToken)
             deviceKey = key
             pairingCode = nil
+            await accountStore.linkPushKeyIfSignedIn(key)
             await ITorahBridgeRelay.drainInbox()
             await refreshState()
         } catch ITorahPairingClient.RegistrationError.unsupported {
@@ -130,7 +151,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         } catch ITorahPairingClient.RegistrationError.server(let status) where status == 503 || status == 403 {
             await fallbackPairingCodeRegistration(hexToken)
         } catch {
-            lastError = error.localizedDescription
+            lastError = Self.friendlyError(error)
         }
     }
 
@@ -140,12 +161,13 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             case .paired(let key):
                 deviceKey = key
                 pairingCode = nil
+                await accountStore.linkPushKeyIfSignedIn(key)
             case .pending(let code, _):
                 pairingCode = code
             }
             await refreshState()
         } catch {
-            lastError = error.localizedDescription
+            lastError = Self.friendlyError(error)
         }
     }
 
@@ -158,41 +180,27 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         return .newData
     }
 
-    func startZeroCopyAccountConnect() {
-        guard let url = Self.buildConnectURL(pushKey: deviceKey) else {
-            lastError = "Invalid iTorah connect URL."
-            return
-        }
-        isConnectingAccount = true
-        lastError = nil
-        let session = ASWebAuthenticationSession(
-            url: url,
-            callbackURLScheme: "itorahsettings"
-        ) { [weak self] callbackURL, error in
-            Task { @MainActor in
-                guard let self else { return }
-                self.isConnectingAccount = false
-                self.authSession = nil
-                if let error {
-                    let nsError = error as NSError
-                    if nsError.domain == ASWebAuthenticationSessionErrorDomain,
-                       nsError.code == ASWebAuthenticationSessionError.canceledLogin.rawValue {
-                        return
-                    }
-                    self.lastError = error.localizedDescription
-                    return
-                }
-                if callbackURL != nil {
-                    self.accountConnected = true
-                    await ITorahBridgeRelay.drainInbox()
-                    await self.refreshState()
-                }
+    func syncPushToSignedInAccount() async {
+        guard let key = deviceKey ?? ITorahPairingClient.cachedDeviceKey() else { return }
+        await accountStore.linkPushKeyIfSignedIn(key)
+        await refreshState()
+    }
+
+    static func friendlyError(_ error: Error) -> String {
+        if let regError = error as? ITorahPairingClient.RegistrationError {
+            switch regError {
+            case .unsupported:
+                return NSLocalizedString("Automatic App Attest registration is unavailable on this device.", comment: "")
+            case .keychain:
+                return NSLocalizedString("Unable to save device push credentials in Keychain.", comment: "")
+            case .invalidResponse:
+                return NSLocalizedString("Unexpected response from the iTorah Push server. Please retry.", comment: "")
+            case .server(let code):
+                let format = NSLocalizedString("The iTorah Push server returned an error (HTTP %d). Please retry.", comment: "")
+                return String(format: format, code)
             }
         }
-        session.presentationContextProvider = self
-        session.prefersEphemeralWebBrowserSession = false
-        authSession = session
-        session.start()
+        return error.localizedDescription
     }
 
     private func installDarwinBridgeObserver() {
@@ -212,21 +220,6 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             nil,
             .deliverImmediately
         )
-    }
-}
-
-extension ITorahPushSMCPCoordinator: ASWebAuthenticationPresentationContextProviding {
-    nonisolated func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
-        MainActor.assumeIsolated {
-            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-            if let keyWindow = scenes.flatMap(\.windows).first(where: \.isKeyWindow) {
-                return keyWindow
-            }
-            if let window = scenes.first?.windows.first {
-                return window
-            }
-            return ASPresentationAnchor()
-        }
     }
 }
 

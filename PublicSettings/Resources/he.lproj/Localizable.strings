@@ -244,3 +244,37 @@
 "Local test account — sample information only." = "חשבון בדיקה מקומי — מידע להמחשה בלבד.";
 "Service Accounts & API Keys" = "חשבונות ספקים ומפתחות API";
 "The website is a read-only preview. Your existing provider accounts are managed under Service Accounts & API Keys." = "האתר הוא תצוגה לקריאה בלבד. חשבונות הספקים הקיימים מנוהלים תחת חשבונות ספקים ומפתחות API.";
+
+// ×ž× ×•×¢ ×¤×•×© ×•×§×™×¦×•×¨×™ ×“×¨×š + ×—×©×‘×•×Ÿ iTorah ××ž×™×ª×™
+"Connected to iTorah Account" = "×ž×—×•×‘×¨ ×œ×—×©×‘×•×Ÿ iTorah";
+"Sign in or create your iTorah account to sync push notifications, Shortcuts MCP, and connected services." = "×”×ª×—×‘×¨ ××• ×¦×•×¨ ×—×©×‘×•×Ÿ iTorah ×›×“×™ ×œ×¡× ×›×¨×Ÿ ×”×ª×¨××•×ª ×¤×•×©, ×§×™×¦×•×¨×™ ×“×¨×š (MCP) ×•×©×™×¨×•×ª×™× ×ž×§×•×©×¨×™×.";
+"Switch or Manage Accounts" = "×”×—×œ×¤×ª ×—×©×‘×•×Ÿ ×•× ×™×”×•×œ ×¤×¨×•×¤×™×œ";
+"Sign Out of iTorah Account" = "×”×ª× ×ª×§×•×ª ×ž×—×©×‘×•×Ÿ iTorah";
+"Connected" = "×ž×—×•×‘×¨";
+"Push Ready" = "×¤×•×© ×¤×¢×™×œ";
+"Pairing Pending" = "×ž×ž×ª×™×Ÿ ×œ×¦×™×ž×•×“";
+"Registering" = "×ž×ª×‘×¦×¢ ×¨×™×©×•×";
+"Off" = "×›×‘×•×™";
+"Push & Shortcuts Engine" = "×ž× ×•×¢ ×¤×•×© ×•×§×™×¦×•×¨×™ ×“×¨×š";
+"Native iTorah APNs push delivery, Shortcuts bridge execution, and Live Activities." = "×”×ª×¨××•×ª ×¤×•×© ×ž×§×•×¨×™×•×ª ×©×œ iTorah, ×”×¤×¢×œ×ª ×’×©×¨ ×§×™×¦×•×¨×™ ×“×¨×š (MCP) ×•×¤×¢×™×œ×•×™×•×ª ×—×™×•×ª.";
+"Device Push Status" = "×ž×¦×‘ ×”×ª×¨××•×ª ×”×¤×•×© ×‘×ž×›×©×™×¨";
+"Push Engine" = "×ž× ×•×¢ ×¤×•×©";
+"Connected Account" = "×—×©×‘×•×Ÿ ×ž×—×•×‘×¨";
+"Bundle ID" = "×ž×–×”×” ××¤×œ×™×§×¦×™×”";
+"Push Endpoint" = "×©×¨×ª ×¤×•×©";
+"Device Key" = "×ž×¤×ª×— ×ž×›×©×™×¨";
+"Pairing Code" = "×§×•×“ ×¦×™×ž×•×“";
+"Registering Deviceâ€¦" = "×¨×•×©× ××ª ×”×ž×›×©×™×¨â€¦";
+"Enable Push & Register Device" = "×”×¤×¢×œ×ª ×¤×•×© ×•×¨×™×©×•× ×ž×›×©×™×¨";
+"Account & MCP Connection" = "×—×™×‘×•×¨ ×—×©×‘×•×Ÿ ×•Ö¾MCP";
+"Connect iTorah Account & MCP" = "×—×™×‘×•×¨ ×—×©×‘×•×Ÿ iTorah ×•Ö¾MCP";
+"Sync Device Push & MCP Now" = "×¡× ×›×¨×•×Ÿ ×¤×•×© ×•Ö¾MCP ×œ×—×©×‘×•×Ÿ ×¢×›×©×™×•";
+"Open MCP Web Portal" = "×¤×ª×™×—×ª ×¤×•×¨×˜×œ ×”Ö¾MCP ×‘×“×¤×“×¤×Ÿ";
+"Signs in natively and automatically registers this device's push key and personal Shortcuts MCP catalog â€” no manual copying required." = "×ž×ª×—×‘×¨ ×‘××•×¤×Ÿ ×ž×§×•×¨×™ ×ž×ª×•×š ×”××¤×œ×™×§×¦×™×” ×•×¨×•×©× ××•×˜×•×ž×˜×™×ª ××ª ×ž×¤×ª×— ×”×¤×•×© ×•××ª ×§×˜×œ×•×’ ×§×™×¦×•×¨×™ ×”×“×¨×š ×”××™×©×™ ×©×œ×š â€” ×‘×œ×™ ×œ×”×¢×ª×™×§ ×©×•× ×“×‘×¨.";
+"Status Note" = "×”×•×“×¢×ª ×ž×¢×¨×›×ª";
+"Recent Bridge Events" = "××™×¨×•×¢×™ ×’×©×¨ ××—×¨×•× ×™×";
+"Notification permission was not granted." = "×œ× × ×™×ª× ×” ×”×¨×©××” ×œ×”×ª×¨××•×ª.";
+"Automatic App Attest registration is unavailable on this device." = "×¨×™×©×•× ××•×˜×•×ž×˜×™ ×‘××ž×¦×¢×•×ª App Attest ××™× ×• ×–×ž×™×Ÿ ×‘×ž×›×©×™×¨ ×–×”.";
+"Unable to save device push credentials in Keychain." = "×œ× × ×™×ª×Ÿ ×œ×©×ž×•×¨ ××ª ×¤×¨×˜×™ ×”×¤×•×© ×‘×¦×¨×•×¨ ×”×ž×¤×ª×—×•×ª.";
+"Unexpected response from the iTorah Push server. Please retry." = "×”×ª×§×‘×œ×” ×ª×’×•×‘×” ×œ× ×¦×¤×•×™×” ×ž×©×¨×ª ×”×¤×•×© ×©×œ iTorah. × ×¡×” ×©×•×‘.";
+"The iTorah Push server returned an error (HTTP %d). Please retry." = "×©×¨×ª ×”×¤×•×© ×©×œ iTorah ×”×—×–×™×¨ ×©×’×™××” (HTTP %d). × ×¡×” ×©×•×‘.";
