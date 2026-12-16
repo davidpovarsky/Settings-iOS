@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: NA6HPWARQ2
-    CURRENT_PROJECT_VERSION: "2107"
+    CURRENT_PROJECT_VERSION: "2109"
     MARKETING_VERSION: "1.1.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -31,7 +31,10 @@ packages:
     revision: 41f093dcb866ab4c88cce1eadfa58e0c176281e7
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: b7fde01406e088c3c4f3b92c7f07bd7795c81d27
+    revision: f3d96d9dc8433a30136f9db9921a382d73872004
+  iTorahConduitKit:
+    url: https://github.com/davidpovarsky/iTorahConduitKit.git
+    revision: a901ab190aee4daab8ea609b48c5a68d6b1c4c6a
 targets:
   iTorahSettings:
     type: application
@@ -56,6 +59,8 @@ targets:
         product: iTorahAccountKit
       - package: iTorahAccountKit
         product: iTorahAccountUI
+      - package: iTorahConduitKit
+        product: iTorahConduitKit
       - target: iTorahSettingsNotificationService
         embed: true
       - target: iTorahSettingsWidgets

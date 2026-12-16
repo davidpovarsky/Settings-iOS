@@ -1,6 +1,7 @@
 import BarkPushEngine
 import iTorahAccountKit
 import iTorahAccountUI
+import iTorahConduitKit
 import SwiftUI
 
 /// This is the first-party iTorah account, not an Apple or provider credential.
@@ -164,20 +165,31 @@ struct ITorahAccountCenter: View {
                 accountLink(.personal)
                 accountLink(.security)
                 accountLink(.privacy)
-                SLink("Connected Accounts & Services", icon: "link.circle.fill") { ITorahConnectedServicesView(store: accountStore) }
-                    .accessibilityIdentifier("itorah.account.connectedServices")
-                SLink("Service Accounts & API Keys", icon: "key.fill") { AccountsView() }
-                    .accessibilityIdentifier("itorah.account.providerAccounts")
+                SLink("Connected Accounts & Services", icon: "person.badge.key.fill") {
+                    ITorahConnectedServicesView(store: accountStore)
+                }
+                .accessibilityIdentifier("itorah.account.connectedServices")
+            }
+            Section("Permissions & AI Agents") {
+                SLink("Device Permissions", icon: "hand.raised.app.fill") {
+                    ITorahDevicePermissionsView {
+                        await pushSMCP.enablePushAndRegister()
+                        await pushSMCP.syncPushToSignedInAccount()
+                    }
+                }
+                .accessibilityIdentifier("itorah.account.devicePermissions")
+                SLink("AI Agents & MCP", icon: "sparkles") {
+                    ITorahMCPHubView(store: accountStore)
+                }
+                .accessibilityIdentifier("itorah.account.mcpHub")
             }
             Section("iTorah Services") {
                 accountLink(.subscriptions)
                 accountLink(.filtering)
                 accountLink(.ai)
                 accountLink(.devices)
-                SLink("Push & Shortcuts Engine", icon: "bell.badge.fill", status: pushSMCP.statusBadge) {
-                    ITorahPushSMCPStatusView(coordinator: pushSMCP)
-                }
-                .accessibilityIdentifier("itorah.account.pushSmcpEngine")
+                SLink("Service Accounts & API Keys", icon: "key.fill") { AccountsView() }
+                    .accessibilityIdentifier("itorah.account.providerAccounts")
             }
             Section {
                 SLink("Connected iTorah Apps", icon: "square.grid.2x2.fill") { AppsView() }
@@ -246,7 +258,10 @@ struct ITorahAccountCenter: View {
         .accessibilityIdentifier("screen.itorahAccount")
         .sheet(item: $nativeAuthMode) { mode in
             ITorahAuthView(store: accountStore, initialMode: mode) { _ in
-                Task { await pushSMCP.syncPushToSignedInAccount() }
+                Task {
+                    await pushSMCP.syncPushToSignedInAccount()
+                    ITorahConduitSyncEngine.shared.reconcileBackgroundLocation()
+                }
             }
         }
         .sheet(item: $setupMode, onDismiss: {

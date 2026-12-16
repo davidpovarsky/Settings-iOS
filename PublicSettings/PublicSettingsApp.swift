@@ -1,3 +1,5 @@
+import iTorahAccountKit
+import iTorahConduitKit
 import SwiftUI
 
 @main
@@ -15,11 +17,15 @@ struct PublicSettingsApp: App {
                 .onAppear {
                     model.refresh()
                     pushSMCP.bootstrap()
+                    ITorahConduitSyncEngine.shared.configure {
+                        ITorahAccountStore.shared.activeSession?.sessionToken
+                    }
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
                         model.refresh()
                         pushSMCP.refreshOnForeground()
+                        ITorahConduitSyncEngine.shared.reconcileBackgroundLocation()
                     }
                 }
         }

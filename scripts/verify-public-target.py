@@ -31,7 +31,7 @@ ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentic
                    "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog",
                    "AppIntents", "GeoToolbox", "UserNotifications", "AuthenticationServices",
                    "ActivityKit", "WidgetKit", "UniformTypeIdentifiers",
-                   "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI"}
+                   "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit"}
 
 
 def write_input_list(root: Path) -> None:
@@ -86,7 +86,7 @@ def project_check(root: Path) -> dict:
     if not dep_names.issubset(allowed_target_deps):
         raise ValueError(f"Production target must not depend on Lab or QA targets: {dep_names - allowed_target_deps}")
     products = {objects[p].get("productName") for p in target.get("packageProductDependencies", [])}
-    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "iTorahAccountKit", "iTorahAccountUI"}:
+    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit"}:
         raise ValueError(f"Unreviewed production package dependency: {products}")
     return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 
@@ -120,7 +120,7 @@ def source_check(root: Path) -> dict:
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
     ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
-    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.security.application-groups", "keychain-access-groups"}:
+    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.developer.healthkit", "com.apple.security.application-groups", "keychain-access-groups"}:
         failures.append("Unreviewed production entitlement")
     if ent.get("aps-environment") not in {"development", "production"}:
         failures.append("Invalid aps-environment entitlement")

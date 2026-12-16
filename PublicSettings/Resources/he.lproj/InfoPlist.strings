@@ -1,2 +1,10 @@
 "CFBundleDisplayName" = "חשבון iTorah";
 "NSFaceIDUsageDescription" = "אימות זהותך לצורך הצגה וניהול של פרטי גישה משותפים.";
+"NSLocationWhenInUseUsageDescription" = "שתף את המיקום שלך עם סוכני AI מאושרים של iTorah רק כשתאפשר זאת.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "עדכון מיקום ברקע עבור סוכני ה־AI המאושרים שלך כאשר הרשאת המיקום פעילה.";
+"NSCalendarsFullAccessUsageDescription" = "אפשר לחשבון iTorah גישה ליומן כאשר תפעיל את הרשאת היומן.";
+"NSRemindersFullAccessUsageDescription" = "אפשר לחשבון iTorah גישה לתזכורות כאשר תפעיל את הרשאת התזכורות.";
+"NSContactsUsageDescription" = "בחר אילו אנשי קשר לשתף כאשר הרשאת אנשי הקשר פעילה.";
+"NSPhotoLibraryUsageDescription" = "בחר אילו תמונות לשתף כאשר הרשאת התמונות פעילה.";
+"NSHealthShareUsageDescription" = "אפשר לחשבון iTorah גישה מקומית לקריאת נתוני בריאות כאשר ההרשאה פעילה.";
+"NSHealthUpdateUsageDescription" = "חשבון iTorah אינו כותב נתוני בריאות.";

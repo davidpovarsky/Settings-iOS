@@ -34,6 +34,7 @@
 		833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 846573D95F45BC53793578C2 /* BrandAssets.xcassets */; };
 		862D037FEFD5AB454D326E00 /* SettingsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB369EC9CC2242267EB284E5 /* SettingsComponents.swift */; };
 		8B126C3C305E781F3F89F8E9 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA5B4563119121072C0DE09C /* iTorahShortcutsKit */; };
+		8DB2A54B682839D1F37ABF66 /* iTorahConduitKit in Frameworks */ = {isa = PBXBuildFile; productRef = 603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */; };
 		916AA05761FD059EB13BCE7A /* OriginalComponentReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C24CF58D480AAAA9C968BC3 /* OriginalComponentReference.swift */; };
 		9A3C505A9D499E9FBE9E0310 /* AppAndGeneralViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */; };
 		AE185B50399985DB95A2795E /* iTorahSettingsWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 42167C47854E1B5574973400 /* iTorahSettingsWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -172,6 +173,7 @@
 				070FB46979C8F47F27427DF7 /* BarkPushEngine in Frameworks */,
 				4F26D46587E657F05EA1E11C /* iTorahAccountKit in Frameworks */,
 				B504C397B50C897FF228D5A9 /* iTorahAccountUI in Frameworks */,
+				8DB2A54B682839D1F37ABF66 /* iTorahConduitKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -445,6 +447,7 @@
 				363430984309C3274A852AA3 /* BarkPushEngine */,
 				B07DA3C6ABD8F41C05951381 /* iTorahAccountKit */,
 				D9C5FC38EF75C060CA6BB89E /* iTorahAccountUI */,
+				603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */,
 			);
 			productName = iTorahSettings;
 			productReference = 39BB77B49B7E5B774F1ACF05 /* iTorahSettings.app */;
@@ -537,6 +540,7 @@
 			packageReferences = (
 				B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */,
 				0CA9DB5E9AA041C859207B3E /* XCRemoteSwiftPackageReference "iTorahAccountKit" */,
+				1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */,
 				D8288FE9E443DCFC38550BD0 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */,
 				A57EFCCDC12F90BE90D51903 /* XCLocalSwiftPackageReference "SharedSettingsKit" */,
 			);
@@ -858,7 +862,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2108;
+				CURRENT_PROJECT_VERSION = 2109;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1036,7 +1040,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2108;
+				CURRENT_PROJECT_VERSION = 2109;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1145,7 +1149,15 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = 956c15bb23500404b270d02cf9dba5b8dba1b143;
+				revision = f3d96d9dc8433a30136f9db9921a382d73872004;
+			};
+		};
+		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/davidpovarsky/iTorahConduitKit.git";
+			requirement = {
+				kind = revision;
+				revision = a901ab190aee4daab8ea609b48c5a68d6b1c4c6a;
 			};
 		};
 		B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */ = {
@@ -1180,6 +1192,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */;
 			productName = BarkPushEngine;
+		};
+		603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */;
+			productName = iTorahConduitKit;
 		};
 		890175E65556A949000C252F /* SharedSettingsKit */ = {
 			isa = XCSwiftPackageProductDependency;
