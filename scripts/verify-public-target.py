@@ -31,7 +31,7 @@ ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentic
                    "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog",
                    "AppIntents", "GeoToolbox", "UserNotifications", "AuthenticationServices",
                    "ActivityKit", "WidgetKit", "UniformTypeIdentifiers",
-                   "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit"}
+                   "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}
 
 
 def write_input_list(root: Path) -> None:
@@ -86,7 +86,7 @@ def project_check(root: Path) -> dict:
     if not dep_names.issubset(allowed_target_deps):
         raise ValueError(f"Production target must not depend on Lab or QA targets: {dep_names - allowed_target_deps}")
     products = {objects[p].get("productName") for p in target.get("packageProductDependencies", [])}
-    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit"}:
+    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}:
         raise ValueError(f"Unreviewed production package dependency: {products}")
     return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 

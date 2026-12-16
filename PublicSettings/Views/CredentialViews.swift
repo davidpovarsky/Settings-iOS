@@ -29,11 +29,7 @@ struct ProviderDetailView: View {
                     .accessibilityIdentifier("credential.add")
                 }
             }
-            if accounts.isEmpty && provider.id != .appleMaps {
-                Section {} footer: {
-                    Text("Add an API key to share this service with compatible iTorah apps. Each account has its own approved HTTPS endpoint.")
-                }
-            }
+
             Section("About This Service") {
                 Text(LocalizedStringKey(provider.description))
                     .foregroundStyle(.secondary)
@@ -115,8 +111,6 @@ struct CredentialAccountView: View {
                 .accessibilityIdentifier("credential.edit")
             } header: {
                 Text("Credential")
-            } footer: {
-                Text("Authentication is required to reveal, change or delete a credential. Revealed keys are hidden when you leave this screen or the app becomes inactive.")
             }
 
             Section {
@@ -155,8 +149,6 @@ struct CredentialAccountView: View {
                     .disabled(account.requiresEndpointConfirmation)
                     .accessibilityIdentifier("credential.default")
                 }
-            } footer: {
-                Text("Testing sends an authenticated request to the approved service. It does not start a conversation or submit your study content.")
             }
 
             Section {
@@ -165,8 +157,6 @@ struct CredentialAccountView: View {
                     showingDelete = true
                 }
                 .accessibilityIdentifier("credential.delete")
-            } footer: {
-                Text("Deleting removes this saved account for every app that uses the shared group. It does not revoke the key or sign you out of the provider's website.")
             }
         }
         .disabled(isBusy)
@@ -510,8 +500,6 @@ struct AddProviderView: View {
                     .keyboardType(.URL)
                     .environment(\.layoutDirection, .leftToRight)
                     .accessibilityIdentifier("provider.endpoint")
-            } footer: {
-                Text("Provider details are saved for your iTorah apps. You will add and approve an account separately.")
             }
         }
         .disabled(isSaving)

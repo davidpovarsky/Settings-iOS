@@ -1,5 +1,6 @@
-import SwiftUI
+import iTorahConduitKit
 import SharedSettingsKit
+import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var model: SettingsModel
@@ -24,8 +25,9 @@ struct ContentView: View {
                         }
                         .accessibilityIdentifier("route.itorahAccount")
                     }
-                    SettingsGroup(routes: [.general, .ai, .search, .tools], selection: $selection)
-                    SettingsGroup(routes: [.security], selection: $selection)
+                    SettingsGroup(routes: [.general], selection: $selection)
+                    SettingsGroup(routes: [.ai, .search, .tools], selection: $selection)
+                    SettingsGroup(routes: [.permissions, .security], selection: $selection)
                     SettingsGroup(routes: [.apps], selection: $selection)
                 } else {
                     if matchingRoutes.isEmpty {
@@ -42,14 +44,14 @@ struct ContentView: View {
             .refreshable { model.refresh() }
         } detail: {
             NavigationStack {
-                SettingsDestination(route: selection ?? .general)
+                SettingsDestination(route: selection ?? .itorahAccount)
             }
             .id(selection)
         }
         .accessibilityIdentifier("SettingsList")
         .onAppear {
             model.refresh()
-            if sizeClass != .compact && selection == nil { selection = .general }
+            if sizeClass != .compact && selection == nil { selection = .itorahAccount }
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { model.refresh() }
@@ -58,6 +60,7 @@ struct ContentView: View {
 }
 
 struct SettingsDestination: View {
+    @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
     let route: SettingsRoute
 
     @ViewBuilder var body: some View {
@@ -65,9 +68,14 @@ struct SettingsDestination: View {
         case .itorahAccount: ITorahAccountCenter()
         case .accounts: AccountsView()
         case .apps: AppsView()
-        case .ai: ProvidersView(category: .ai)
+        case .ai: HanlinAIProvidersView()
         case .search: ProvidersView(category: .search)
         case .tools: ProvidersView(category: .tool)
+        case .permissions:
+            ITorahDevicePermissionsView {
+                await pushSMCP.enablePushAndRegister()
+                await pushSMCP.syncPushToSignedInAccount()
+            }
         case .security: SecuritySettingsView()
         case .general: GeneralSettingsView()
         case .diagnostics: DiagnosticsView()
@@ -77,35 +85,17 @@ struct SettingsDestination: View {
 
 struct AccountsView: View {
     @EnvironmentObject private var model: SettingsModel
-    @State private var showingTitle = true
 
     private var configuredProviders: [ProviderDescriptor] {
         model.providers.filter { !model.accounts(for: $0.id).isEmpty }
     }
 
     var body: some View {
-        CustomList(title: showingTitle ? "Service Accounts & API Keys" : "") {
-            Section {
-                Placard(
-                    title: "Service Accounts & API Keys",
-                    icon: "key.fill",
-                    description: "Manage service credentials on this device and choose which account your iTorah apps use.",
-                    isVisible: $showingTitle
-                )
-            }
+        CustomList(title: "Service Accounts & API Keys", topPadding: true) {
             Section {
                 SLabel("Shared Storage", icon: "key.fill", status: model.storage.title)
-            } footer: {
-                Text(LocalizedStringKey(model.storage.detail))
             }
-            if configuredProviders.isEmpty {
-                Section {
-                    Text("No shared accounts yet")
-                        .foregroundStyle(.secondary)
-                } footer: {
-                    Text("Add a service account below. Your existing app accounts are kept until their app verifies a migration.")
-                }
-            } else {
+            if !configuredProviders.isEmpty {
                 Section("Your Accounts") {
                     ForEach(configuredProviders) { provider in
                         providerLink(provider)
@@ -113,12 +103,9 @@ struct AccountsView: View {
                 }
             }
             Section("Add an Account") {
-                SLink("AI Providers", icon: "sparkles") { ProvidersView(category: .ai) }
+                SLink("AI Models & Providers", icon: "sparkles") { HanlinAIProvidersView() }
                 SLink("Search Providers", icon: "magnifyingglass") { ProvidersView(category: .search) }
                 SLink("Developer & Tools", icon: "wrench.and.screwdriver.fill") { ProvidersView(category: .tool) }
-            }
-            Section {} footer: {
-                Text("These are your shared service accounts. Signing in to Apple, Google or another app is handled by that provider's official sign-in flow. This app does not ask for your Apple Account password.")
             }
         }
         .accessibilityIdentifier("screen.accounts")
@@ -145,12 +132,7 @@ struct ProvidersView: View {
     }
 
     var body: some View {
-        CustomList(title: category.rawValue) {
-            if category == .ai && searchText.isEmpty {
-                Section {
-                    SLink("Default AI & Model", icon: "slider.horizontal.3") { DefaultAISettingsView() }
-                }
-            }
+        CustomList(title: category.rawValue, topPadding: true) {
             Section {
                 if providers.isEmpty {
                     ContentUnavailableView.search(text: searchText)
@@ -163,8 +145,6 @@ struct ProvidersView: View {
                         .accessibilityIdentifier(provider.accessibilityID)
                     }
                 }
-            } footer: {
-                Text("Credentials are available only to apps signed and configured for your shared iTorah Keychain group.")
             }
             if category == .ai {
                 Section {
@@ -174,8 +154,6 @@ struct ProvidersView: View {
                         Label("Add Compatible Provider", systemImage: "plus")
                     }
                     .accessibilityIdentifier("provider.add")
-                } footer: {
-                    Text("Use an HTTPS endpoint for a provider that supports the OpenAI API format.")
                 }
             }
         }

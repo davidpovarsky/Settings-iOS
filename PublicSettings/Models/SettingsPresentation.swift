@@ -24,19 +24,20 @@ struct DiagnosticPresentation: Identifiable {
 }
 
 enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
-    case itorahAccount, accounts, apps, ai, search, tools, security, general, diagnostics
+    case itorahAccount, general, ai, search, tools, permissions, security, apps, accounts, diagnostics
 
     var id: String { rawValue }
     var title: String {
         switch self {
         case .itorahAccount: "iTorah Account"
-        case .accounts: "Service Accounts & API Keys"
-        case .apps: "Apps"
-        case .ai: "AI Providers"
+        case .general: "General"
+        case .ai: "AI Models & Providers"
         case .search: "Search Providers"
         case .tools: "Developer & Tools"
+        case .permissions: "Device Permissions"
         case .security: "Privacy & Security"
-        case .general: "General"
+        case .apps: "Apps"
+        case .accounts: "Service Accounts & API Keys"
         case .diagnostics: "Diagnostics"
         }
     }
@@ -44,13 +45,14 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
     var symbol: String {
         switch self {
         case .itorahAccount: "person.crop.circle.fill"
-        case .accounts: "key.fill"
-        case .apps: "square.grid.2x2.fill"
+        case .general: "gearshape.fill"
         case .ai: "sparkles"
         case .search: "magnifyingglass"
         case .tools: "wrench.and.screwdriver.fill"
+        case .permissions: "hand.raised.app.fill"
         case .security: "hand.raised.fill"
-        case .general: "gearshape.fill"
+        case .apps: "square.grid.2x2.fill"
+        case .accounts: "key.fill"
         case .diagnostics: "stethoscope"
         }
     }
