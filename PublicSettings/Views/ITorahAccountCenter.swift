@@ -113,7 +113,7 @@ struct ITorahAccountCenter: View {
             }
 
             if accountStore.isSignedIn {
-                let otherSessions = accountStore.otherSessions
+                let otherSessions = accountStore.visibleOtherSessions
                 if !otherSessions.isEmpty {
                     Section("Other Accounts") {
                         ForEach(otherSessions) { session in
