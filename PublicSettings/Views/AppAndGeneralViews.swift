@@ -140,7 +140,9 @@ struct DiagnosticsView: View {
                         Text(LocalizedStringKey(diagnostic.title))
                     }
                 }
-                LabeledContent("Push Status", value: pushSMCP.statusBadge)
+                LabeledContent("Push Status") {
+                    Text(LocalizedStringKey(pushSMCP.statusBadge))
+                }
                 Button("Refresh") { model.refresh() }
                     .disabled(model.isRefreshing)
             }
