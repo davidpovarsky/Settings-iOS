@@ -21,6 +21,7 @@
 		367D9CFE89C1952FDAFF36CB /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 440601623EC272179FA2C6E3 /* SharedSettingsKit */; };
 		3AE98AA42B9702272A8F82E3 /* ProviderValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */; };
 		3B71CD4DB0FCDB43593DF4BF /* iTorahConduitKit in Frameworks */ = {isa = PBXBuildFile; productRef = 603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */; };
+		3DC809A21270848A1FB6C6A6 /* ITorahSMCPReliabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFB05C12CA9165A5E7E9921C /* ITorahSMCPReliabilityTests.swift */; };
 		3E4CE1B584473CB5A100CE82 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F829E556434B8CF068255879 /* InfoPlist.strings */; };
 		3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 295330806318A8BFBAA65455 /* Localizable.strings */; };
 		494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */; };
@@ -149,6 +150,7 @@
 		E1B284B8FF3D81A70A85EEEC /* PublicSettingsUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicSettingsUITests.swift; sourceTree = "<group>"; };
 		F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		FD71383451C11E23ED0916E0 /* PublicSettingsUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PublicSettingsUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		FFB05C12CA9165A5E7E9921C /* ITorahSMCPReliabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ITorahSMCPReliabilityTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -310,6 +312,7 @@
 		C368AC6E1705EDBDE39F5028 /* PublicSettingsTests */ = {
 			isa = PBXGroup;
 			children = (
+				FFB05C12CA9165A5E7E9921C /* ITorahSMCPReliabilityTests.swift */,
 				C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */,
 				5C04544BEB1AC9987762DD1B /* PushSMCPEngineTests.swift */,
 			);
@@ -642,6 +645,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3DC809A21270848A1FB6C6A6 /* ITorahSMCPReliabilityTests.swift in Sources */,
 				3AE98AA42B9702272A8F82E3 /* ProviderValidationTests.swift in Sources */,
 				56765E788F752FC9492C0D63 /* PushSMCPEngineTests.swift in Sources */,
 			);
@@ -893,7 +897,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2123;
+				CURRENT_PROJECT_VERSION = 2124;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1075,7 +1079,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2123;
+				CURRENT_PROJECT_VERSION = 2124;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
