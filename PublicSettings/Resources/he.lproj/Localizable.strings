@@ -58,8 +58,6 @@
 "Deleting removes this saved account for every app that uses the shared group. It does not revoke the key or sign you out of the provider's website." = "המחיקה מסירה את החשבון השמור לכל האפליקציות המשתמשות בקבוצה המשותפת. היא אינה מבטלת את המפתח אצל הספק ואינה מנתקת אותך מאתר הספק.";
 "Developer & Tools" = "מפתחים וכלים";
 "Device Passcode" = "קוד הגישה למכשיר";
-"Diagnostics" = "אבחון";
-"Diagnostics show configuration and access results only. API keys, tokens and account passwords are never included." = "האבחון מציג רק הגדרות ותוצאות של בדיקות גישה. הוא אינו כולל מפתחות API, אסימוני גישה או סיסמאות לחשבונות.";
 "Edit Account" = "עריכת חשבון";
 "Endpoint Approval Message" = "ניתן לשלוח את פרטי הגישה שלך אל:\n%@";
 "Endpoint Approval Required" = "נדרש אישור לכתובת השירות";
@@ -324,3 +322,5 @@
 "Mute Group for 1 Hour" = "השתק קבוצה לשעה";
 "Copy" = "העתק";
 "Could not sign out other devices. Try again." = "לא ניתן לנתק את שאר המכשירים. נסו שוב.";
+
+"Share a support report" = "שיתוף דוח לתמיכה";

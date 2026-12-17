@@ -1,3 +1,5 @@
+import Core
+import FeedbackUI
 import SharedSettingsKit
 import SwiftUI
 
@@ -97,6 +99,8 @@ struct AppDetailView: View {
 }
 
 struct GeneralSettingsView: View {
+    @EnvironmentObject private var model: SettingsModel
+    @EnvironmentObject private var push: ITorahPushSMCPCoordinator
     @Environment(\.openURL) private var openURL
 
     private var version: String {
@@ -117,48 +121,76 @@ struct GeneralSettingsView: View {
             Section("About") {
                 LabeledContent("App") { Text("iTorah Account") }
                 LabeledContent("Version", value: version)
-                SLink("Diagnostics", icon: "stethoscope") { DiagnosticsView() }
+                    .accessibilityIdentifier("settings.version")
+            }
+            Section {
+                SLink("Share a support report", icon: "square.and.arrow.up") {
+                    AccountSupportReport(model: model, push: push)
+                }
+                .accessibilityIdentifier("settings.supportReport")
             }
         }
         .accessibilityIdentifier("screen.general")
     }
 }
 
-struct DiagnosticsView: View {
-    @EnvironmentObject private var model: SettingsModel
-    @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
+@MainActor
+private struct AccountSupportReport: View {
+    @State private var privacy = DiagnosticsPrivacy()
+    @State private var adapter: AccountReportAdapter
+
+    init(model: SettingsModel, push: ITorahPushSMCPCoordinator) {
+        _adapter = State(initialValue: AccountReportAdapter(model: model, push: push))
+    }
 
     var body: some View {
-        CustomList(title: "Diagnostics", topPadding: true) {
-            Section {
-                ForEach(model.diagnostics) { diagnostic in
-                    LabeledContent {
-                        Text(LocalizedStringKey(diagnostic.value))
-                            .multilineTextAlignment(.trailing)
-                            .textSelection(.enabled)
-                    } label: {
-                        Text(LocalizedStringKey(diagnostic.title))
-                    }
-                }
-                LabeledContent("Push Status") {
-                    Text(LocalizedStringKey(pushSMCP.statusBadge))
-                }
-                Button("Refresh") { model.refresh() }
-                    .disabled(model.isRefreshing)
-            }
-            Section("App Identifiers") {
-                ForEach(model.apps) { app in
-                    LabeledContent {
-                        Text(app.bundleIdentifier)
-                            .font(.caption.monospaced())
-                            .textSelection(.enabled)
-                            .multilineTextAlignment(.trailing)
-                    } label: {
-                        Text(app.displayName)
-                    }
-                }
-            }
-        }
-        .accessibilityIdentifier("screen.diagnostics")
+        FeedbackComposeView(privacy: privacy, transport: nil, hostAdapter: adapter)
+    }
+}
+
+/// Only closed status values cross the manual export boundary.
+@MainActor
+final class AccountReportAdapter: HostDiagnosticsAdapter {
+    typealias Snapshot = HostDiagnosticsSnapshot
+    private let model: SettingsModel
+    private let push: ITorahPushSMCPCoordinator
+
+    init(model: SettingsModel, push: ITorahPushSMCPCoordinator) {
+        self.model = model
+        self.push = push
+    }
+
+    func snapshot() -> Snapshot {
+        let version = ProcessInfo.processInfo.operatingSystemVersion
+        let info = Bundle.main.infoDictionary ?? [:]
+        let accountPin = Snapshot.SDKPin(sdk: .accountKit, revision: info["AccountKitRevision"] as? String ?? "")
+        let pin = Snapshot.SDKPin(sdk: .diagnosticsKit, revision: info["DiagnosticsRevision"] as? String ?? "")
+        let keychain: Snapshot.Availability = model.sharedKeychainAvailable.map { $0 ? .available : .unavailable } ?? .unknown
+        let group: Snapshot.Availability = model.appGroupAvailable ? .available : .unavailable
+        var errors = [Snapshot.Failure]()
+        if keychain == .unavailable { errors.append(.keychainUnavailable) }
+        if group == .unavailable { errors.append(.appGroupUnavailable) }
+        let status: Snapshot.PushStatus
+        if push.authorizationStatus == .denied { status = .denied }
+        else if push.isRegistering { status = .registering }
+        else if push.registrationTimedOut {
+            status = .timedOut
+            errors.append(.pushTimeout)
+        } else if push.lastError != nil {
+            status = .failed
+            errors.append(.pushRegistrationFailed)
+        } else if push.pairingCode != nil { status = .pairingPending }
+        else if push.deviceKey != nil { status = .registered }
+        else if push.authorizationStatus == .notDetermined { status = .notDetermined }
+        else if push.authorizationStatus == .provisional { status = .provisional }
+        else if push.authorizationStatus == .authorized { status = .authorized }
+        else { status = .unknown }
+        return Snapshot(push: status, smcp: push.accountConnected ? .unverified : .disabled,
+                        appGroup: group, keychain: keychain,
+                        os: .init(major: UInt16(clamping: version.majorVersion),
+                                  minor: UInt16(clamping: version.minorVersion),
+                                  patch: UInt16(clamping: version.patchVersion)),
+                        build: UInt32(info["CFBundleVersion"] as? String ?? "") ?? 0,
+                        sdkPins: [accountPin, pin].compactMap { $0 }, errors: errors)
     }
 }

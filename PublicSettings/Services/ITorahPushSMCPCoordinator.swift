@@ -16,7 +16,22 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     @Published private(set) var pairingCode: String?
     @Published private(set) var lastError: String?
     @Published private(set) var isRegistering = false
-    @Published private(set) var diagnostics: [String] = []
+    private(set) var registrationTimedOut = false
+    private var apnsTimeout: Task<Void, Never>?
+    private var pairingInProgress = false
+
+    private func requestAPNs() {
+        guard !isRegistering else { return }
+        isRegistering = true
+        lastError = nil
+        registrationTimedOut = false
+        apnsTimeout = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(30)) } catch { return }
+            guard let self, !Task.isCancelled else { return }
+            self.handleAPNsRegistrationFailure(URLError(.timedOut))
+        }
+        UIApplication.shared.registerForRemoteNotifications()
+    }
 
     private var bootstrapped = false
     private var darwinObserverInstalled = false
@@ -32,7 +47,8 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         if pairingCode != nil {
             return "Pairing Pending"
         }
-        return authorizationStatus == .authorized ? "Registering" : "Off"
+        if isRegistering { return "Registering" }
+        return lastError == nil ? "Off" : "Unavailable"
     }
 
     static var connectBaseURL: URL {
@@ -82,12 +98,13 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
                 try await iTorahHostBridge.submit(draft)
             }
             await refreshState()
+            if lastError == nil,
+               [.authorized, .provisional, .ephemeral].contains(authorizationStatus) {
+                requestAPNs()
+            }
             await accountStore.refreshActiveProfile()
             if let key = deviceKey {
                 await accountStore.linkPushKeyIfSignedIn(key)
-            }
-            if authorizationStatus == .authorized || authorizationStatus == .provisional {
-                UIApplication.shared.registerForRemoteNotifications()
             }
         }
     }
@@ -95,6 +112,10 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func refreshOnForeground() {
         Task {
             await refreshState()
+            if deviceKey == nil, pairingCode == nil, lastError == nil,
+               [.authorized, .provisional, .ephemeral].contains(authorizationStatus) {
+                requestAPNs()
+            }
             await accountStore.refreshActiveProfile()
             if let key = deviceKey {
                 await accountStore.linkPushKeyIfSignedIn(key)
@@ -106,9 +127,6 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func refreshState() async {
         authorizationStatus = await iTorahBridge.shared.authorizationStatus()
         deviceKey = ITorahPairingClient.cachedDeviceKey()
-        if let logs = try? await iTorahBridge.shared.logs() {
-            diagnostics = logs.suffix(12).map { "\($0.message)" }
-        }
     }
 
     func enablePushAndRegister() async {
@@ -120,14 +138,14 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
                 lastError = NSLocalizedString("Notification permission was not granted.", comment: "")
                 return
             }
-            isRegistering = true
-            UIApplication.shared.registerForRemoteNotifications()
+            requestAPNs()
         } catch {
             lastError = Self.friendlyError(error)
         }
     }
 
     func handleAPNsDeviceToken(_ tokenData: Data) {
+        apnsTimeout?.cancel()
         let hex = tokenData.map { String(format: "%02x", $0) }.joined()
         Task {
             await registerDeviceToken(hex)
@@ -135,6 +153,9 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     }
 
     func handleAPNsRegistrationFailure(_ error: Error) {
+        apnsTimeout?.cancel()
+        guard !pairingInProgress else { return }
+        registrationTimedOut = (error as? URLError)?.code == .timedOut
         isRegistering = false
         lastError = Self.friendlyError(error)
     }
@@ -142,7 +163,9 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func registerDeviceToken(_ hexToken: String) async {
         isRegistering = true
         lastError = nil
-        defer { isRegistering = false }
+        registrationTimedOut = false
+        pairingInProgress = true
+        defer { isRegistering = false; pairingInProgress = false }
         do {
             let key = try await ITorahPairingClient.registeredKey(token: hexToken)
             deviceKey = key
@@ -205,7 +228,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
                     userInfo: [NSLocalizedDescriptionKey: NSLocalizedString("Notification permission was not granted.", comment: "")]
                 )
             }
-            UIApplication.shared.registerForRemoteNotifications()
+            requestAPNs()
         }
         guard [.authorized, .provisional, .ephemeral].contains(status) else {
             throw NSError(

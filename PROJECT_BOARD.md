@@ -6,6 +6,8 @@ Do not turn this into a duplicate issue tracker or a dump of temporary thoughts.
 
 ## Inbox
 
+- Account support exports use the shared DiagnosticsKit host adapter with no transport. Keep the adapter stable during preview and verify the JSON appears before tapping Share. APNs authorization alone does not mean registration or pairing succeeded. Validate both SDK revisions when updating dependencies.
+
 Quick captures that still need classification.
 
 ## Ideas & Opportunities

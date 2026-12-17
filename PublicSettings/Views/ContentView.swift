@@ -76,7 +76,6 @@ struct SettingsDestination: View {
             }
         case .security: ITorahAccountSecurityView()
         case .general: GeneralSettingsView()
-        case .diagnostics: DiagnosticsView()
         }
     }
 }
