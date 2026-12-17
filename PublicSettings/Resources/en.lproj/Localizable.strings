@@ -317,3 +317,7 @@
 "A valid SMCP job ID is required." = "A valid SMCP job ID is required.";
 "Unexpected response from the SMCP server." = "Unexpected response from the SMCP server.";
 "MCP Connections" = "MCP Connections";
+"Register SMCP Shortcut" = "Register SMCP Shortcut";
+"Confirms in iTorah Account that the unified iTorah SMCP shortcut is installed and active on this device." = "Confirms in iTorah Account that the unified iTorah SMCP shortcut is installed and active on this device.";
+"Shortcut Name" = "Shortcut Name";
+"Shortcut Version" = "Shortcut Version";

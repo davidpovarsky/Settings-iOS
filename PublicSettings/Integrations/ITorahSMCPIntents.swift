@@ -182,6 +182,18 @@ struct SMCPBridgeClient: Sendable {
         return try await postJSON(path: "registry/manifest", body: body, bearerToken: bearerToken)
     }
 
+    func reportShortcutInstalled(
+        shortcutName: String,
+        shortcutVersion: String,
+        bearerToken: String
+    ) async throws -> String {
+        let body: [String: Any] = [
+            "shortcut_name": shortcutName,
+            "shortcut_version": shortcutVersion,
+        ]
+        return try await postJSON(path: "shortcut-installed", body: body, bearerToken: bearerToken)
+    }
+
     private func postJSON(path: String, body: [String: Any], bearerToken: String) async throws -> String {
         let url = baseURL.appendingPathComponent(path)
         var request = URLRequest(url: url)
@@ -215,6 +227,7 @@ public struct GetPendingSMCPRequestIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        SMCPShortcutInstallTracker.recordRun()
         let token = try await SMCPBridgeClient.resolveBearerToken()
         let json = try await SMCPBridgeClient().fetchNextJob(jobID: jobID, bearerToken: token)
         return .result(value: json)
@@ -292,8 +305,61 @@ public struct SyncSMCPManifestIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        SMCPShortcutInstallTracker.recordRun()
         let token = try await SMCPBridgeClient.resolveBearerToken()
         let reply = try await SMCPBridgeClient().syncManifest(serversRaw: servers, bearerToken: token)
         return .result(value: reply)
+    }
+}
+
+
+enum SMCPShortcutInstallTracker {
+    static let appGroupID = "group.com.itorah.shared"
+
+    static func recordRun(name: String = "iTorah SMCP", version: String = "2.0") {
+        let now = Date().timeIntervalSince1970
+        guard let defaults = UserDefaults(suiteName: appGroupID) else { return }
+        defaults.set(true, forKey: "itorah.smcp.shortcut.installed")
+        defaults.set(name, forKey: "itorah.smcp.shortcut.name")
+        defaults.set(version, forKey: "itorah.smcp.shortcut.version")
+        if defaults.double(forKey: "itorah.smcp.shortcut.installedAt") <= 0 {
+            defaults.set(now, forKey: "itorah.smcp.shortcut.installedAt")
+        }
+        defaults.set(now, forKey: "itorah.smcp.shortcut.lastRunAt")
+        let nextCount = defaults.integer(forKey: "itorah.smcp.shortcut.runCount") + 1
+        defaults.set(nextCount, forKey: "itorah.smcp.shortcut.runCount")
+    }
+}
+
+public struct RegisterSMCPShortcutIntent: AppIntent {
+    public static let title: LocalizedStringResource = "Register SMCP Shortcut"
+    public static let description = IntentDescription("Confirms in iTorah Account that the unified iTorah SMCP shortcut is installed and active on this device.")
+    public static let supportedModes: IntentModes = [.background]
+
+    @Parameter(title: "Shortcut Name", default: "iTorah SMCP")
+    public var shortcutName: String
+
+    @Parameter(title: "Shortcut Version", default: "2.0")
+    public var shortcutVersion: String
+
+    public init() {}
+
+    public func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        let cleanName = shortcutName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let finalName = cleanName.isEmpty ? "iTorah SMCP" : cleanName
+        let cleanVer = shortcutVersion.trimmingCharacters(in: .whitespacesAndNewlines)
+        let finalVer = cleanVer.isEmpty ? "2.0" : cleanVer
+
+        SMCPShortcutInstallTracker.recordRun(name: finalName, version: finalVer)
+
+        if let token = try? await SMCPBridgeClient.resolveBearerToken(),
+           let reply = try? await SMCPBridgeClient().reportShortcutInstalled(
+               shortcutName: finalName,
+               shortcutVersion: finalVer,
+               bearerToken: token
+           ) {
+            return .result(value: reply)
+        }
+        return .result(value: #"{"ok":true,"installed":true}"#)
     }
 }

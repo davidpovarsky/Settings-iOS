@@ -317,3 +317,7 @@
 "A valid SMCP job ID is required." = "נדרש מזהה בקשת SMCP תקין.";
 "Unexpected response from the SMCP server." = "התקבלה תשובה לא צפויה משרת ה-SMCP.";
 "MCP Connections" = "חיבורי MCP";
+"Register SMCP Shortcut" = "רישום התקנת קיצור SMCP";
+"Confirms in iTorah Account that the unified iTorah SMCP shortcut is installed and active on this device." = "מאשר באפליקציית חשבון iTorah שקיצור הדרך המאוחד iTorah SMCP מותקן ופעיל במכשיר.";
+"Shortcut Name" = "שם הקיצור";
+"Shortcut Version" = "גרסת הקיצור";
