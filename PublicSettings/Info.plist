@@ -33,26 +33,30 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>shortcuts</string>
+	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSFaceIDUsageDescription</key>
-	<string>Verify your identity before viewing or changing shared iTorah credentials.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Share your location with authorized iTorah AI agents when you allow it.</string>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Keep location updated in the background for authorized iTorah AI agents when enabled.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Allow iTorah Account to access your Calendar when you enable Calendar permission.</string>
-	<key>NSRemindersFullAccessUsageDescription</key>
-	<string>Allow iTorah Account to access your Reminders when you enable Reminders permission.</string>
 	<key>NSContactsUsageDescription</key>
 	<string>Choose the contacts iTorah Account may access when enabled.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Choose the photos iTorah Account may access when enabled.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Verify your identity before viewing or changing shared iTorah credentials.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Allow iTorah Account to verify local read access to Health data when enabled.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>iTorah Account does not write Health data.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Keep location updated in the background for authorized iTorah AI agents when enabled.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Share your location with authorized iTorah AI agents when you allow it.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose the photos iTorah Account may access when enabled.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Allow iTorah Account to access your Reminders when you enable Reminders permission.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>SharedAppGroup</key>
