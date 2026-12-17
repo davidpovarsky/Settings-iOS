@@ -886,7 +886,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2113;
+				CURRENT_PROJECT_VERSION = 2114;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1064,7 +1064,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2113;
+				CURRENT_PROJECT_VERSION = 2114;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1177,7 +1177,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = 8a467277690a6f37d362522513e751a5d704088b;
+				revision = 2cb4732b3fda9e098bb98c10447a8c9c076159f6;
 			};
 		};
 		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {
@@ -1185,7 +1185,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahConduitKit.git";
 			requirement = {
 				kind = revision;
-				revision = fb080ea45ba6842046fc4d75738261306a42fa2f;
+				revision = 7677576cf5a793c8f42797835d09bd0f1b51d849;
 			};
 		};
 		B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */ = {

@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: NA6HPWARQ2
-    CURRENT_PROJECT_VERSION: "2113"
+    CURRENT_PROJECT_VERSION: "2114"
     MARKETING_VERSION: "1.1.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -31,10 +31,10 @@ packages:
     revision: 41f093dcb866ab4c88cce1eadfa58e0c176281e7
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: 8a467277690a6f37d362522513e751a5d704088b
+    revision: 2cb4732b3fda9e098bb98c10447a8c9c076159f6
   iTorahConduitKit:
     url: https://github.com/davidpovarsky/iTorahConduitKit.git
-    revision: fb080ea45ba6842046fc4d75738261306a42fa2f
+    revision: 7677576cf5a793c8f42797835d09bd0f1b51d849
   HanlinPresentationSDK:
     path: ../../itorah08-hanlin-791ade46-20261216/Packages/HanlinPresentationSDK
 targets:

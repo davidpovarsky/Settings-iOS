@@ -197,8 +197,7 @@ private struct ITorahPersonalInfoView: View {
                             if isSaving {
                                 ProgressView()
                             } else if saved {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(.green)
+                                ITorahInlineCheckmarkBadge(animateOnAppear: true, size: 18)
                             }
                         }
                     }
@@ -215,11 +214,6 @@ private struct ITorahPersonalInfoView: View {
 
                 Section {
                     LabeledContent("Email", value: account.username)
-                    LabeledContent("Account ID") {
-                        Text(String(account.subject.prefix(24)) + "…")
-                            .font(.caption.monospaced())
-                            .foregroundStyle(.secondary)
-                    }
                 }
             } else {
                 Section {
