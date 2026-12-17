@@ -63,9 +63,9 @@ for attempt in range(1, 41):
     if builds:
         state = builds[0]["attributes"]["processingState"]
         print(f"[{attempt}/40] TestFlight build {build_number} processing state: {state}")
-        if state == "FAILED" or builds[0]["attributes"].get("expired"):
+        if state in {"FAILED", "INVALID"} or builds[0]["attributes"].get("expired"):
             raise SystemExit(f"Apple rejected or expired the uploaded build: {state}")
-        if state in {"PROCESSING", "VALID"}:
+        if state == "VALID":
             print(f"TestFlight build {build_number} accepted and in state: {state}")
             raise SystemExit(0)
     else:

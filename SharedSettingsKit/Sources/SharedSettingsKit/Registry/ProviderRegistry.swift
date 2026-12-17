@@ -6,9 +6,61 @@ public final class ProviderRegistry: @unchecked Sendable {
 
     private let lock = NSLock()
     private var providers: [ProviderIdentifier: ProviderDescriptor] = [:]
+    private let preferences: SharedPreferencesStore
+    private var registryFailure: String?
 
-    public init() {
+    public init(preferences: SharedPreferencesStore = .shared) {
+        self.preferences = preferences
         registerDefaultProviders()
+        refreshCustomProviders()
+    }
+
+    public var lastPersistenceFailure: String? {
+        lock.lock(); defer { lock.unlock() }
+        return registryFailure
+    }
+
+    /// Call for user-created providers. It persists across launches and participating apps.
+    public func registerCustom(_ descriptor: ProviderDescriptor) throws {
+        try validateCustom(descriptor)
+        try preferences.writeCodable(descriptor, key: "customProvider.\(descriptor.id.rawValue)")
+        register(descriptor)
+    }
+
+    private func validateCustom(_ descriptor: ProviderDescriptor) throws {
+        guard descriptor.id.rawValue.hasPrefix("ai.custom."), descriptor.category == .ai,
+              descriptor.id.rawValue.count > "ai.custom.".count,
+              !descriptor.displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              descriptor.displayName.count <= 100, let endpoint = descriptor.defaultBaseURL else {
+            throw SharedSettingsError.invalidIdentifier
+        }
+        try CredentialReference(providerID: descriptor.id).validate()
+        _ = try EndpointSecurity.validate(endpoint)
+    }
+
+    public func removeCustom(_ id: ProviderIdentifier) throws {
+        guard id.rawValue.hasPrefix("ai.custom.") else { throw SharedSettingsError.invalidIdentifier }
+        try preferences.writeObject(nil, forKey: "customProvider.\(id.rawValue)")
+        lock.lock(); defer { lock.unlock() }
+        providers.removeValue(forKey: id)
+    }
+
+    private func refreshCustomProviders() {
+        do {
+            let saved: [ProviderDescriptor] = try preferences.allKeys(withPrefix: "customProvider.").compactMap { key in
+                guard let descriptor = try preferences.readCodable(ProviderDescriptor.self, key: key) else { return nil }
+                try validateCustom(descriptor)
+                guard key == "customProvider.\(descriptor.id.rawValue)" else { throw SharedSettingsError.invalidIdentifier }
+                return descriptor
+            }
+            lock.lock(); defer { lock.unlock() }
+            providers = providers.filter { !$0.key.rawValue.hasPrefix("ai.custom.") }
+            for descriptor in saved { providers[descriptor.id] = descriptor }
+            registryFailure = nil
+        } catch {
+            lock.lock(); defer { lock.unlock() }
+            registryFailure = SharedCredentialStore.safeDescription(error)
+        }
     }
 
     public func register(_ descriptor: ProviderDescriptor) {
@@ -18,18 +70,21 @@ public final class ProviderRegistry: @unchecked Sendable {
     }
 
     public func descriptor(for id: ProviderIdentifier) -> ProviderDescriptor? {
+        if id.rawValue.hasPrefix("ai.custom.") { refreshCustomProviders() }
         lock.lock()
         defer { lock.unlock() }
         return providers[id]
     }
 
     public func allProviders() -> [ProviderDescriptor] {
+        refreshCustomProviders()
         lock.lock()
         defer { lock.unlock() }
         return Array(providers.values)
     }
 
     public func providers(in category: ProviderCategory) -> [ProviderDescriptor] {
+        refreshCustomProviders()
         lock.lock()
         defer { lock.unlock() }
         return providers.values
@@ -43,7 +98,7 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .openAI,
             category: .ai,
             displayName: "OpenAI",
-            description: "Industry-standard models including GPT-4o and reasoning models.",
+            description: "Language, reasoning, and multimodal model APIs.",
             symbolName: "cpu",
             defaultBaseURL: URL(string: "https://api.openai.com/v1"),
             isCustomBaseURLAllowed: true,
@@ -67,7 +122,7 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .anthropic,
             category: .ai,
             displayName: "Anthropic Claude",
-            description: "Claude 3.5 Sonnet & Claude 3 Opus with advanced coding and nuanced analysis.",
+            description: "Claude language, reasoning, and coding model APIs.",
             symbolName: "brain.head.profile",
             defaultBaseURL: URL(string: "https://api.anthropic.com/v1"),
             isCustomBaseURLAllowed: true,
@@ -79,7 +134,7 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .deepSeek,
             category: .ai,
             displayName: "DeepSeek",
-            description: "Cost-effective open and reasoning models (DeepSeek-V3, DeepSeek-R1).",
+            description: "Language and reasoning model APIs.",
             symbolName: "waveform.path.ecg",
             defaultBaseURL: URL(string: "https://api.deepseek.com/v1"),
             isCustomBaseURLAllowed: true,
@@ -139,9 +194,9 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .ollama,
             category: .ai,
             displayName: "Ollama (Local)",
-            description: "Local model runtime running on your Mac or local network.",
+            description: "Connect to your own model server using an explicit HTTPS endpoint. Local service addresses are device-specific.",
             symbolName: "desktopcomputer",
-            defaultBaseURL: URL(string: "http://localhost:11434/v1"),
+            defaultBaseURL: nil,
             isCustomBaseURLAllowed: true,
             helpURL: URL(string: "https://ollama.com"),
             consumingAppIds: ["hanlin"]
@@ -201,9 +256,9 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .appleMaps,
             category: .tool,
             displayName: "Apple Maps",
-            description: "Native Apple Maps integration tokens.",
+            description: "Native MapKit uses the app's platform permissions; no personal API key is required.",
             symbolName: "map",
-            defaultBaseURL: URL(string: "https://applemap.com"),
+            defaultBaseURL: nil,
             isCustomBaseURLAllowed: false,
             helpURL: nil,
             consumingAppIds: ["hanlin"]
@@ -226,7 +281,7 @@ public final class ProviderRegistry: @unchecked Sendable {
             id: .appleAccount,
             category: .account,
             displayName: "Apple Account / iCloud",
-            description: "Shared iTorah CloudKit and ubiquity synchronizer identity.",
+            description: "Sign in through Apple's system authentication in each participating app. Apple Account passwords are not collected or shared.",
             symbolName: "applelogo",
             consumingAppIds: ["hanlin", "pinkha", "chavrusatext", "maktabah"]
         ))

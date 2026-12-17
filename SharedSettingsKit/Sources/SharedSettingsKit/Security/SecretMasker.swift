@@ -16,6 +16,9 @@ public enum SecretMasker {
     ) -> String {
         guard !secret.isEmpty else { return "" }
 
+        let visiblePrefix = max(0, min(visiblePrefix, 8))
+        let visibleSuffix = max(0, min(visibleSuffix, 8))
+
         let count = secret.count
         if count <= (visiblePrefix + visibleSuffix + 4) {
             // Secret is too short to show partial plaintext safely.
@@ -35,6 +38,6 @@ public enum SecretMasker {
     /// Fully masks the entire secret string with bullets.
     public static func fullMask(_ secret: String, count: Int = 12) -> String {
         guard !secret.isEmpty else { return "" }
-        return String(repeating: "•", count: count)
+        return String(repeating: "•", count: max(0, min(count, 100)))
     }
 }

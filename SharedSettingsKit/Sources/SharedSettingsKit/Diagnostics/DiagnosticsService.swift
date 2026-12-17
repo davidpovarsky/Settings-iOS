@@ -25,6 +25,7 @@ public final class DiagnosticsService: @unchecked Sendable {
         public let keychainAccessGroup: String
         public let schemaVersion: Int
         public let configuredProviders: [String: Bool]
+        public let providerErrors: [String: String]
         public let generatedAt: Date
 
         public func formattedText() -> String {
@@ -38,7 +39,7 @@ public final class DiagnosticsService: @unchecked Sendable {
             Schema Version: \(schemaVersion)
 
             Configured Providers:
-            \(configuredProviders.sorted { $0.key < $1.key }.map { "  - \($0.key): \($0.value ? "CONFIGURED" : "NOT SET")" }.joined(separator: "\n"))
+            \(configuredProviders.sorted { $0.key < $1.key }.map { "  - \($0.key): \(providerErrors[$0.key] != nil ? "UNAVAILABLE" : ($0.value ? "CONFIGURED" : "NOT SET"))" }.joined(separator: "\n"))
             -----------------------------------
             """
         }
@@ -50,21 +51,26 @@ public final class DiagnosticsService: @unchecked Sendable {
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
 
         var configuredMap: [String: Bool] = [:]
+        var errors: [String: String] = [:]
         for provider in registry.allProviders() {
-            let hasCred = credentialStore.hasCredential(for: provider.id)
-            let isFlagged = preferencesStore.isConfigured(for: provider.id)
-            configuredMap[provider.id.rawValue] = hasCred || isFlagged
+            do {
+                configuredMap[provider.id.rawValue] = try !credentialStore.references(for: provider.id).isEmpty
+            } catch {
+                configuredMap[provider.id.rawValue] = false
+                errors[provider.id.rawValue] = SharedCredentialStore.safeDescription(error)
+            }
         }
 
         return Report(
             bundleIdentifier: bundleId,
             appVersion: version,
             buildNumber: build,
-            appGroupIdentifier: SharedPreferencesStore.defaultAppGroupName,
+            appGroupIdentifier: preferencesStore.appGroupIdentifier,
             isAppGroupAccessible: preferencesStore.isAppGroupAccessible,
-            keychainAccessGroup: SharedCredentialStore.defaultAccessGroup,
+            keychainAccessGroup: credentialStore.configuredAccessGroup.flatMap { $0.isEmpty ? nil : $0 } ?? "Not configured",
             schemaVersion: preferencesStore.schemaVersion,
             configuredProviders: configuredMap,
+            providerErrors: errors,
             generatedAt: Date()
         )
     }
