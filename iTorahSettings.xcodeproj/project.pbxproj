@@ -889,7 +889,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2120;
+				CURRENT_PROJECT_VERSION = 2121;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1067,7 +1067,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2120;
+				CURRENT_PROJECT_VERSION = 2121;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1180,7 +1180,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = 8cb4f240b6c0a7fce28a0277facf3f66cfa09d47;
+				revision = c6cef58e6e5ca3e0c27cb8ffd3664d594e370afc;
 			};
 		};
 		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {

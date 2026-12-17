@@ -7,7 +7,6 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var model: SettingsModel
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.scenePhase) private var scenePhase
     @State private var selection: SettingsRoute?
     @State private var searchText = ""
 
@@ -29,7 +28,7 @@ struct ContentView: View {
                     }
                     SettingsGroup(routes: [.general], selection: $selection)
                     SettingsGroup(routes: [.ai, .search, .tools], selection: $selection)
-                    SettingsGroup(routes: [.mcp, .permissions, .security], selection: $selection)
+                    SettingsGroup(routes: [.mcp, .permissions], selection: $selection)
                     SettingsGroup(routes: [.apps], selection: $selection)
                 } else {
                     if matchingRoutes.isEmpty {
@@ -52,11 +51,7 @@ struct ContentView: View {
         }
         .accessibilityIdentifier("SettingsList")
         .onAppear {
-            model.refresh()
             if sizeClass != .compact && selection == nil { selection = .itorahAccount }
-        }
-        .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.refresh() }
         }
     }
 }
@@ -79,7 +74,7 @@ struct SettingsDestination: View {
                 await pushSMCP.enablePushAndRegister()
                 await pushSMCP.syncPushToSignedInAccount()
             }
-        case .security: SecuritySettingsView()
+        case .security: ITorahAccountSecurityView()
         case .general: GeneralSettingsView()
         case .diagnostics: DiagnosticsView()
         }

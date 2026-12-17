@@ -1,4 +1,3 @@
-import iTorahConduitKit
 import SharedSettingsKit
 import SwiftUI
 
@@ -98,7 +97,6 @@ struct AppDetailView: View {
 }
 
 struct GeneralSettingsView: View {
-    @EnvironmentObject private var model: SettingsModel
     @Environment(\.openURL) private var openURL
 
     private var version: String {
@@ -108,13 +106,6 @@ struct GeneralSettingsView: View {
 
     var body: some View {
         CustomList(title: "General", topPadding: true) {
-            Section {
-                SLink("AI Models & Providers", icon: "sparkles") { HanlinAIProvidersView() }
-                SLink("Apps", icon: "square.grid.2x2.fill") { AppsView() }
-            }
-            Section {
-                SLabel("Shared Storage", icon: "externaldrive.fill", status: model.storage.title)
-            }
             Section {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
@@ -130,36 +121,6 @@ struct GeneralSettingsView: View {
             }
         }
         .accessibilityIdentifier("screen.general")
-    }
-}
-
-struct DefaultAISettingsView: View {
-    var body: some View {
-        HanlinAIProvidersView()
-    }
-}
-
-struct SecuritySettingsView: View {
-    @EnvironmentObject private var model: SettingsModel
-    @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
-
-    var body: some View {
-        CustomList(title: "Privacy & Security", topPadding: true) {
-            Section {
-                SLabel("Authentication", icon: "lock.fill", status: model.biometricName)
-            }
-            Section {
-                SLink("Device Permissions", icon: "hand.raised.app.fill") {
-                    ITorahDevicePermissionsView {
-                        await pushSMCP.enablePushAndRegister()
-                        await pushSMCP.syncPushToSignedInAccount()
-                    }
-                }
-                SLink("Apps", icon: "square.grid.2x2.fill") { AppsView() }
-                SLink("Service Accounts & API Keys", icon: "key.fill") { AccountsView() }
-            }
-        }
-        .accessibilityIdentifier("screen.security")
     }
 }
 

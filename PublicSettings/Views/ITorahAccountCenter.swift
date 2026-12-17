@@ -56,8 +56,6 @@ struct ITorahAccountCenter: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                         }
-                    } else {
-                        Text("iTorah Account").font(.title2.bold())
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -106,10 +104,10 @@ struct ITorahAccountCenter: View {
                 }
                 .accessibilityIdentifier("itorah.account.devices")
 
-                SLink("Connected iTorah Apps", icon: "square.grid.2x2.fill") {
-                    AppsView()
+                SLink("Service Accounts & API Keys", icon: "key.fill") {
+                    AccountsView()
                 }
-                .accessibilityIdentifier("itorah.account.apps")
+                .accessibilityIdentifier("itorah.account.providerAccounts")
             }
 
             if accountStore.isSignedIn {
@@ -237,12 +235,13 @@ private struct ITorahPersonalInfoView: View {
     }
 }
 
-private struct ITorahAccountSecurityView: View {
+struct ITorahAccountSecurityView: View {
     @EnvironmentObject private var model: SettingsModel
     @ObservedObject private var accountStore = ITorahAccountStore.shared
     @State private var confirmRevoke = false
     @State private var revoking = false
     @State private var revokedDone = false
+    @State private var revokeFailed = false
 
     private var connectedIdentities: [ITorahExternalProvider] {
         accountStore.providers.filter { $0.connected && $0.supportsLogin }
@@ -283,6 +282,10 @@ private struct ITorahAccountSecurityView: View {
                         }
                     }
                     .disabled(revoking)
+                    if revokeFailed {
+                        Text("Could not sign out other devices. Try again.")
+                            .foregroundStyle(.red)
+                    }
                 }
             }
         }
@@ -294,8 +297,15 @@ private struct ITorahAccountSecurityView: View {
                 Task {
                     revoking = true
                     defer { revoking = false }
-                    try? await accountStore.revokeOtherSessions()
-                    revokedDone = true
+                    revokedDone = false
+                    revokeFailed = false
+                    do {
+                        try await accountStore.revokeOtherSessions()
+                        revokedDone = true
+                        await accountStore.refreshDevices()
+                    } catch {
+                        revokeFailed = true
+                    }
                 }
             }
             Button("Cancel", role: .cancel) {}
