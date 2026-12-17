@@ -15,16 +15,19 @@ final class PublicSettingsUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["settings.version"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["screen.diagnostics"].exists)
         report.tap()
-        let preview = app.buttons["host_diagnostics_preview"]
-        XCTAssertTrue(preview.waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["host_diagnostics_share"].exists)
-        preview.tap()
-        XCTAssertTrue(app.staticTexts["host_diagnostics_json"].waitForExistence(timeout: 4))
-        XCTAssertTrue(app.buttons["host_diagnostics_share"].exists)
-        attach(app, "account-support-preview")
+        let json = app.staticTexts["host_diagnostics_json"]
+        let share = app.buttons["host_diagnostics_share"]
+        XCTAssertTrue(json.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["host_diagnostics_preview"].exists)
+        XCTAssertFalse(app.staticTexts["host_diagnostics_unavailable"].exists)
+        XCTAssertTrue(share.waitForExistence(timeout: 3))
+        XCTAssertTrue(share.isEnabled)
+        attach(app, "account-direct-report")
         app.buttons["host_diagnostics_cancel"].tap()
-        XCTAssertTrue(preview.waitForExistence(timeout: 3))
-        XCTAssertFalse(app.buttons["host_diagnostics_share"].exists)
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        XCTAssertTrue(report.isHittable)
+        XCTAssertFalse(json.exists)
+        XCTAssertFalse(share.exists)
     }
 
     func testNativeNavigationAndProviderEditor() {
