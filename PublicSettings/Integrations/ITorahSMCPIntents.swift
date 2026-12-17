@@ -7,7 +7,9 @@ enum ITorahSMCPError: LocalizedError {
     case notSignedIn
     case invalidEndpoint
     case invalidJobID
-    case httpError(Int, String)
+    case invalidManifest
+    case rejected
+    case httpError(Int)
     case invalidResponse
 
     var errorDescription: String? {
@@ -18,8 +20,12 @@ enum ITorahSMCPError: LocalizedError {
             return NSLocalizedString("Invalid SMCP server endpoint.", comment: "")
         case .invalidJobID:
             return NSLocalizedString("A valid SMCP job ID is required.", comment: "")
-        case .httpError(let code, let detail):
-            return detail.isEmpty ? "SMCP server error (HTTP \(code))" : "SMCP server error (HTTP \(code)): \(detail)"
+        case .invalidManifest:
+            return NSLocalizedString("A nonempty SMCP server list is required.", comment: "")
+        case .rejected:
+            return NSLocalizedString("The SMCP server rejected the request.", comment: "")
+        case .httpError(let code):
+            return "SMCP server error (HTTP \(code))"
         case .invalidResponse:
             return NSLocalizedString("Unexpected response from the SMCP server.", comment: "")
         }
@@ -48,31 +54,42 @@ struct SMCPBridgeClient: Sendable {
     }
 
     @MainActor
-    static func resolveBearerToken() throws -> String {
+    static func resolveSession() throws -> ITorahAccountSession {
         ITorahAccountStore.shared.reloadFromSharedKeychain()
-        guard let token = ITorahAccountStore.shared.activeSession?.sessionToken,
-              !token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        guard let session = ITorahAccountStore.shared.activeSession,
+              !session.sessionToken.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             throw ITorahSMCPError.notSignedIn
         }
-        return token
+        return session
+    }
+
+    @MainActor
+    static func resolveBearerToken() throws -> String {
+        try resolveSession().sessionToken
     }
 
     static func parseServerNames(from raw: String) -> [String] {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
-        if let data = trimmed.data(using: .utf8),
-           let obj = try? JSONSerialization.jsonObject(with: data) {
-            if let list = obj as? [String] {
-                return list.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+
+        let names: [String]
+        if let object = try? JSONSerialization.jsonObject(with: Data(trimmed.utf8), options: [.fragmentsAllowed]) {
+            if let list = object as? [String] {
+                names = list
+            } else if let dictionary = object as? [String: Any] {
+                names = dictionary.keys.sorted()
+            } else {
+                return []
             }
-            if let dict = obj as? [String: Any] {
-                return dict.keys.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }.sorted()
-            }
+        } else {
+            // Malformed structured input must not be reinterpreted as a server name.
+            guard !trimmed.hasPrefix("{"), !trimmed.hasPrefix("[") else { return [] }
+            names = trimmed.components(separatedBy: .newlines)
         }
-        return trimmed
-            .components(separatedBy: .newlines)
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
+
+        let normalized = names.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        var seen = Set<String>()
+        return normalized.filter { seen.insert($0).inserted }
     }
 
     static func enrichNextJobPayload(_ data: Data) throws -> String {
@@ -126,8 +143,7 @@ struct SMCPBridgeClient: Sendable {
             return #"{"hasRequest":false}"#
         }
         guard (200..<300).contains(http.statusCode) else {
-            let detail = String(data: data, encoding: .utf8) ?? ""
-            throw ITorahSMCPError.httpError(http.statusCode, detail)
+            throw ITorahSMCPError.httpError(http.statusCode)
         }
         return try Self.enrichNextJobPayload(data)
     }
@@ -179,6 +195,7 @@ struct SMCPBridgeClient: Sendable {
 
     func syncManifest(serversRaw: String, bearerToken: String) async throws -> String {
         let servers = Self.parseServerNames(from: serversRaw)
+        guard !servers.isEmpty else { throw ITorahSMCPError.invalidManifest }
         let body: [String: Any] = ["servers": servers]
         return try await postJSON(path: "registry/manifest", body: body, bearerToken: bearerToken)
     }
@@ -195,7 +212,11 @@ struct SMCPBridgeClient: Sendable {
         return try await postJSON(path: "shortcut-installed", body: body, bearerToken: bearerToken)
     }
 
-    private func postJSON(path: String, body: [String: Any], bearerToken: String) async throws -> String {
+    private func postJSON(
+        path: String,
+        body: [String: Any],
+        bearerToken: String
+    ) async throws -> String {
         let url = baseURL.appendingPathComponent(path)
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
@@ -209,11 +230,34 @@ struct SMCPBridgeClient: Sendable {
         guard let http = response as? HTTPURLResponse else {
             throw ITorahSMCPError.invalidResponse
         }
-        let text = String(data: data, encoding: .utf8) ?? ""
         guard (200..<300).contains(http.statusCode) else {
-            throw ITorahSMCPError.httpError(http.statusCode, text)
+            throw ITorahSMCPError.httpError(http.statusCode)
         }
-        return text.isEmpty ? #"{"ok":true}"# : text
+        guard let text = String(data: data, encoding: .utf8) else {
+            throw ITorahSMCPError.invalidResponse
+        }
+        let reply = try? JSONDecoder().decode(Acknowledgment.self, from: data)
+        guard reply?.wasRejected != true else { throw ITorahSMCPError.rejected }
+        return text
+    }
+
+    static func acknowledgesRegistration(_ text: String) -> Bool {
+        guard let response = try? JSONDecoder().decode(Acknowledgment.self, from: Data(text.utf8)) else {
+            return false
+        }
+        return !response.wasRejected && response.installed != false
+            && (response.ok == true || response.installed == true)
+    }
+
+    private struct Acknowledgment: Decodable {
+        let ok: Bool?
+        let success: Bool?
+        let installed: Bool?
+        let error: String?
+
+        var wasRejected: Bool {
+            ok == false || success == false || error?.isEmpty == false
+        }
     }
 }
 
@@ -228,7 +272,6 @@ public struct GetPendingSMCPRequestIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        SMCPShortcutInstallTracker.recordRun()
         let token = try await SMCPBridgeClient.resolveBearerToken()
         let json = try await SMCPBridgeClient().fetchNextJob(jobID: jobID, bearerToken: token)
         return .result(value: json)
@@ -306,7 +349,6 @@ public struct SyncSMCPManifestIntent: AppIntent {
     public init() {}
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        SMCPShortcutInstallTracker.recordRun()
         let token = try await SMCPBridgeClient.resolveBearerToken()
         let reply = try await SMCPBridgeClient().syncManifest(serversRaw: servers, bearerToken: token)
         return .result(value: reply)
@@ -316,20 +358,6 @@ public struct SyncSMCPManifestIntent: AppIntent {
 
 enum SMCPShortcutInstallTracker {
     static let appGroupID = "group.com.itorah.shared"
-
-    static func recordRun(name: String = "iTorah SMCP", version: String = "2.1") {
-        let now = Date().timeIntervalSince1970
-        guard let defaults = UserDefaults(suiteName: appGroupID) else { return }
-        defaults.set(true, forKey: "itorah.smcp.shortcut.installed")
-        defaults.set(name, forKey: "itorah.smcp.shortcut.name")
-        defaults.set(version, forKey: "itorah.smcp.shortcut.version")
-        if defaults.double(forKey: "itorah.smcp.shortcut.installedAt") <= 0 {
-            defaults.set(now, forKey: "itorah.smcp.shortcut.installedAt")
-        }
-        defaults.set(now, forKey: "itorah.smcp.shortcut.lastRunAt")
-        let nextCount = defaults.integer(forKey: "itorah.smcp.shortcut.runCount") + 1
-        defaults.set(nextCount, forKey: "itorah.smcp.shortcut.runCount")
-    }
 
     static func consumePendingLocalTriggerNotification() async {
         guard let defaults = UserDefaults(suiteName: appGroupID),
@@ -361,17 +389,26 @@ public struct RegisterSMCPShortcutIntent: AppIntent {
         let cleanVer = shortcutVersion.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalVer = cleanVer.isEmpty ? "2.1" : cleanVer
 
-        SMCPShortcutInstallTracker.recordRun(name: finalName, version: finalVer)
         await SMCPShortcutInstallTracker.consumePendingLocalTriggerNotification()
-
-        if let token = try? await SMCPBridgeClient.resolveBearerToken(),
-           let reply = try? await SMCPBridgeClient().reportShortcutInstalled(
-               shortcutName: finalName,
-               shortcutVersion: finalVer,
-               bearerToken: token
-           ) {
-            return .result(value: reply)
+        let session = try await SMCPBridgeClient.resolveSession()
+        let reply = try await SMCPBridgeClient().reportShortcutInstalled(
+            shortcutName: finalName,
+            shortcutVersion: finalVer,
+            bearerToken: session.sessionToken
+        )
+        if SMCPBridgeClient.acknowledgesRegistration(reply) {
+            try await Self.recordRegistration(for: session, name: finalName, version: finalVer)
         }
-        return .result(value: #"{"ok":true,"installed":true}"#)
+        return .result(value: reply)
+    }
+
+    @MainActor
+    private static func recordRegistration(for session: ITorahAccountSession, name: String, version: String) throws {
+        let current = try SMCPBridgeClient.resolveSession()
+        guard current.sessionToken == session.sessionToken,
+              let defaults = UserDefaults(suiteName: SMCPShortcutInstallTracker.appGroupID) else {
+            return
+        }
+        try ITorahSMCPDeviceRegistration.record(subject: session.id, name: name, version: version, in: defaults)
     }
 }
