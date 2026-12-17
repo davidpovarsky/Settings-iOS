@@ -16,6 +16,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     @Published private(set) var pairingCode: String?
     @Published private(set) var lastError: String?
     @Published private(set) var isRegistering = false
+    private(set) var registrationTimedOut = false
     private var apnsTimeout: Task<Void, Never>?
     private var pairingInProgress = false
 
@@ -23,6 +24,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         guard !isRegistering else { return }
         isRegistering = true
         lastError = nil
+        registrationTimedOut = false
         apnsTimeout = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(30)) } catch { return }
             guard let self, !Task.isCancelled else { return }
@@ -153,6 +155,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func handleAPNsRegistrationFailure(_ error: Error) {
         apnsTimeout?.cancel()
         guard !pairingInProgress else { return }
+        registrationTimedOut = (error as? URLError)?.code == .timedOut
         isRegistering = false
         lastError = Self.friendlyError(error)
     }
@@ -160,6 +163,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func registerDeviceToken(_ hexToken: String) async {
         isRegistering = true
         lastError = nil
+        registrationTimedOut = false
         pairingInProgress = true
         defer { isRegistering = false; pairingInProgress = false }
         do {

@@ -7,12 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		014CB734AE81D6E35335419A /* iTorahConduitKit in Frameworks */ = {isa = PBXBuildFile; productRef = 603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */; };
+		014CB734AE81D6E35335419A /* iTorahAccountUI in Frameworks */ = {isa = PBXBuildFile; productRef = D9C5FC38EF75C060CA6BB89E /* iTorahAccountUI */; };
 		043F0EEAFC54192F51E92D38 /* iTorahAccountUI in Frameworks */ = {isa = PBXBuildFile; productRef = D4C0A0DC3279AD4E2FB1ED75 /* iTorahAccountUI */; };
-		05EA1BD595AA3BC89CD9752F /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = B1F846BD4FAA822F4DB48599 /* HanlinPresentationKit */; };
-		070FB46979C8F47F27427DF7 /* BarkPushEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 363430984309C3274A852AA3 /* BarkPushEngine */; };
+		05EA1BD595AA3BC89CD9752F /* HanlinLocalization in Frameworks */ = {isa = PBXBuildFile; productRef = A7938AE9413EF3F18917AA0C /* HanlinLocalization */; };
+		070FB46979C8F47F27427DF7 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA5B4563119121072C0DE09C /* iTorahShortcutsKit */; };
 		0E62F0BECAD51D29EB94D34C /* SharingPeerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 231F055AEECBC2E27D810A09 /* SharingPeerApp.swift */; };
-		1570EBE3E8243F4C429B76EB /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 890175E65556A949000C252F /* SharedSettingsKit */; };
+		1570EBE3E8243F4C429B76EB /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 61420D6B463CCCB53B46451B /* iTorahDiagnosticsKit */; };
 		1A203470CC838267AF2084DA /* BarkNotificationProcessors in Frameworks */ = {isa = PBXBuildFile; productRef = 8F5BB19759AF1FC80AAC7C83 /* BarkNotificationProcessors */; };
 		275ABEAD99A3F60FD2C74982 /* BarkPushEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 4CF4DB00EAA4720638287A83 /* BarkPushEngine */; };
 		296F1CEB2275B430D5522257 /* ITorahSMCPIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A89B90195A267771DD628341 /* ITorahSMCPIntents.swift */; };
@@ -20,12 +20,12 @@
 		33D5E5E97BC523317CEAF9CA /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = C305B689D998C736E7740152 /* SharedSettingsKit */; };
 		367D9CFE89C1952FDAFF36CB /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 440601623EC272179FA2C6E3 /* SharedSettingsKit */; };
 		3AE98AA42B9702272A8F82E3 /* ProviderValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0A1DA6EA5DA175936D2FF79 /* ProviderValidationTests.swift */; };
-		3B71CD4DB0FCDB43593DF4BF /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 23A770EAC318BAC5B45E6703 /* HanlinChatUI */; };
+		3B71CD4DB0FCDB43593DF4BF /* iTorahConduitKit in Frameworks */ = {isa = PBXBuildFile; productRef = 603EB1B78EAE562DFEF83A3F /* iTorahConduitKit */; };
 		3E4CE1B584473CB5A100CE82 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = F829E556434B8CF068255879 /* InfoPlist.strings */; };
 		3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 295330806318A8BFBAA65455 /* Localizable.strings */; };
 		494B128BA4E82F3C927D42E8 /* BiometricSecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EF4E121F2B9E8FE397DE1F5 /* BiometricSecurityService.swift */; };
 		49FC9A331EFE63805DBE59DF /* PublicSettingsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */; };
-		4F26D46587E657F05EA1E11C /* BarkNotificationProcessors in Frameworks */ = {isa = PBXBuildFile; productRef = 19E0DD9C5660D83A8B35B191 /* BarkNotificationProcessors */; };
+		4F26D46587E657F05EA1E11C /* BarkPushEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 363430984309C3274A852AA3 /* BarkPushEngine */; };
 		56765E788F752FC9492C0D63 /* PushSMCPEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C04544BEB1AC9987762DD1B /* PushSMCPEngineTests.swift */; };
 		569CC2B149601805BEF0E07C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAD0D1C7436981696E7E9C1A /* ContentView.swift */; };
 		6239C141D0C8F61787BC8861 /* ITorahAccountCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009D422EC6E5E623BBCA0215 /* ITorahAccountCenter.swift */; };
@@ -39,18 +39,19 @@
 		833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 846573D95F45BC53793578C2 /* BrandAssets.xcassets */; };
 		862D037FEFD5AB454D326E00 /* SettingsComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB369EC9CC2242267EB284E5 /* SettingsComponents.swift */; };
 		8A8D87BEC79F898E8D757AF0 /* HanlinAIProvidersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B19FB4D51808CA934DAF6F4B /* HanlinAIProvidersView.swift */; };
-		8B126C3C305E781F3F89F8E9 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; productRef = DA5B4563119121072C0DE09C /* iTorahShortcutsKit */; };
-		8DB2A54B682839D1F37ABF66 /* iTorahAccountUI in Frameworks */ = {isa = PBXBuildFile; productRef = D9C5FC38EF75C060CA6BB89E /* iTorahAccountUI */; };
+		8B126C3C305E781F3F89F8E9 /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 890175E65556A949000C252F /* SharedSettingsKit */; };
+		8DB2A54B682839D1F37ABF66 /* iTorahAccountKit in Frameworks */ = {isa = PBXBuildFile; productRef = B07DA3C6ABD8F41C05951381 /* iTorahAccountKit */; };
+		8F64390C5A912166C451298D /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = B1F846BD4FAA822F4DB48599 /* HanlinPresentationKit */; };
 		916AA05761FD059EB13BCE7A /* OriginalComponentReference.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C24CF58D480AAAA9C968BC3 /* OriginalComponentReference.swift */; };
 		9A3C505A9D499E9FBE9E0310 /* AppAndGeneralViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848C0C8F12BD4E18B94E8258 /* AppAndGeneralViews.swift */; };
 		AE185B50399985DB95A2795E /* iTorahSettingsWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 42167C47854E1B5574973400 /* iTorahSettingsWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		B072B7651D60EF4362EB1743 /* ITorahPushSMCPCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B58FC53DA5E69D4CB2140C2B /* ITorahPushSMCPCoordinator.swift */; };
 		B4B999FA59060CAE168A8A88 /* SettingsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D4DA5C45F320CAEDE70C42 /* SettingsModel.swift */; };
-		B504C397B50C897FF228D5A9 /* iTorahAccountKit in Frameworks */ = {isa = PBXBuildFile; productRef = B07DA3C6ABD8F41C05951381 /* iTorahAccountKit */; };
+		B504C397B50C897FF228D5A9 /* BarkNotificationProcessors in Frameworks */ = {isa = PBXBuildFile; productRef = 19E0DD9C5660D83A8B35B191 /* BarkNotificationProcessors */; };
 		BE12496EB82B5B3A01EB894B /* SharingProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = C22B68822E377C08EA43D22C /* SharingProbe.swift */; };
 		C7A677CF48CFB6C140777811 /* HostBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 277AE50478D3B37C4F500653 /* HostBindings.swift */; };
 		CDCB79EE35ECEDBD9159FEC3 /* BarkNotificationProcessors in Frameworks */ = {isa = PBXBuildFile; productRef = D6FCB6B1068EE17071677AD9 /* BarkNotificationProcessors */; };
-		E8BDDD765ADE7063182250E6 /* HanlinLocalization in Frameworks */ = {isa = PBXBuildFile; productRef = A7938AE9413EF3F18917AA0C /* HanlinLocalization */; };
+		E8BDDD765ADE7063182250E6 /* HanlinChatUI in Frameworks */ = {isa = PBXBuildFile; productRef = 23A770EAC318BAC5B45E6703 /* HanlinChatUI */; };
 		E99A0C59F57781945004350C /* iTorahSettingsNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1BE904031656DB87638433A3 /* iTorahSettingsNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		EB888EB39CA7EA20B7D14F66 /* ITorahLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C95693074F0CF7C49A8A4C /* ITorahLiveActivityWidget.swift */; };
 		EF3BD2FEA6AC1BD739EA705A /* iTorahAccountKit in Frameworks */ = {isa = PBXBuildFile; productRef = AF4D654ECF47075ACB6AB4C8 /* iTorahAccountKit */; };
@@ -179,16 +180,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1570EBE3E8243F4C429B76EB /* SharedSettingsKit in Frameworks */,
-				8B126C3C305E781F3F89F8E9 /* iTorahShortcutsKit in Frameworks */,
-				070FB46979C8F47F27427DF7 /* BarkPushEngine in Frameworks */,
-				4F26D46587E657F05EA1E11C /* BarkNotificationProcessors in Frameworks */,
-				B504C397B50C897FF228D5A9 /* iTorahAccountKit in Frameworks */,
-				8DB2A54B682839D1F37ABF66 /* iTorahAccountUI in Frameworks */,
-				014CB734AE81D6E35335419A /* iTorahConduitKit in Frameworks */,
-				3B71CD4DB0FCDB43593DF4BF /* HanlinChatUI in Frameworks */,
-				E8BDDD765ADE7063182250E6 /* HanlinLocalization in Frameworks */,
-				05EA1BD595AA3BC89CD9752F /* HanlinPresentationKit in Frameworks */,
+				1570EBE3E8243F4C429B76EB /* iTorahDiagnosticsKit in Frameworks */,
+				8B126C3C305E781F3F89F8E9 /* SharedSettingsKit in Frameworks */,
+				070FB46979C8F47F27427DF7 /* iTorahShortcutsKit in Frameworks */,
+				4F26D46587E657F05EA1E11C /* BarkPushEngine in Frameworks */,
+				B504C397B50C897FF228D5A9 /* BarkNotificationProcessors in Frameworks */,
+				8DB2A54B682839D1F37ABF66 /* iTorahAccountKit in Frameworks */,
+				014CB734AE81D6E35335419A /* iTorahAccountUI in Frameworks */,
+				3B71CD4DB0FCDB43593DF4BF /* iTorahConduitKit in Frameworks */,
+				E8BDDD765ADE7063182250E6 /* HanlinChatUI in Frameworks */,
+				05EA1BD595AA3BC89CD9752F /* HanlinLocalization in Frameworks */,
+				8F64390C5A912166C451298D /* HanlinPresentationKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -461,6 +463,7 @@
 			);
 			name = iTorahSettings;
 			packageProductDependencies = (
+				61420D6B463CCCB53B46451B /* iTorahDiagnosticsKit */,
 				890175E65556A949000C252F /* SharedSettingsKit */,
 				DA5B4563119121072C0DE09C /* iTorahShortcutsKit */,
 				363430984309C3274A852AA3 /* BarkPushEngine */,
@@ -564,6 +567,7 @@
 				B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */,
 				0CA9DB5E9AA041C859207B3E /* XCRemoteSwiftPackageReference "iTorahAccountKit" */,
 				1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */,
+				3324D09F85CECB37F3C5482A /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */,
 				D8288FE9E443DCFC38550BD0 /* XCRemoteSwiftPackageReference "iTorahShortcutsKit" */,
 				1EEF7DD84FBAF1F7C3CBDA68 /* XCLocalSwiftPackageReference "../../itorah08-hanlin-791ade46-20261216/Packages/HanlinPresentationSDK" */,
 				A57EFCCDC12F90BE90D51903 /* XCLocalSwiftPackageReference "SharedSettingsKit" */,
@@ -927,9 +931,11 @@
 		6B932E0CB9CF56424DBD9E71 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ACCOUNT_KIT_REVISION = d043a36e77840cb543b2cc29694571164198152c;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DIAGNOSTICS_REVISION = 93a4b18300671d408d369651d265816e1376db8d;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PublicSettings/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -963,9 +969,11 @@
 		A382052AA9340EEA1E43F424 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ACCOUNT_KIT_REVISION = d043a36e77840cb543b2cc29694571164198152c;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				DIAGNOSTICS_REVISION = 93a4b18300671d408d369651d265816e1376db8d;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = PublicSettings/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1180,7 +1188,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = 9ad82a29086c1e88a3aaacd0ec8b1e24495c168c;
+				revision = d043a36e77840cb543b2cc29694571164198152c;
 			};
 		};
 		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {
@@ -1189,6 +1197,14 @@
 			requirement = {
 				kind = revision;
 				revision = c0a2c361b87f9260a49f29bbb8fce4769a23571d;
+			};
+		};
+		3324D09F85CECB37F3C5482A /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git";
+			requirement = {
+				kind = revision;
+				revision = 93a4b18300671d408d369651d265816e1376db8d;
 			};
 		};
 		B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */ = {
@@ -1237,6 +1253,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */;
 			productName = iTorahConduitKit;
+		};
+		61420D6B463CCCB53B46451B /* iTorahDiagnosticsKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3324D09F85CECB37F3C5482A /* XCRemoteSwiftPackageReference "iTorahDiagnosticsKit" */;
+			productName = iTorahDiagnosticsKit;
 		};
 		890175E65556A949000C252F /* SharedSettingsKit */ = {
 			isa = XCSwiftPackageProductDependency;

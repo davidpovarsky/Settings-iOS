@@ -3,6 +3,30 @@ import XCTest
 final class PublicSettingsUITests: XCTestCase {
     override func setUpWithError() throws { continueAfterFailure = false }
 
+    func testSupportPreviewWithoutTechnicalRoute() {
+        let app = XCUIApplication()
+        app.launch()
+        let general = app.buttons["route.general"]
+        XCTAssertTrue(general.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["route.diagnostics"].exists)
+        general.tap()
+        let report = app.buttons["settings.supportReport"]
+        XCTAssertTrue(report.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["settings.version"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["screen.diagnostics"].exists)
+        report.tap()
+        let preview = app.buttons["host_diagnostics_preview"]
+        XCTAssertTrue(preview.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["host_diagnostics_share"].exists)
+        preview.tap()
+        XCTAssertTrue(app.staticTexts["host_diagnostics_json"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["host_diagnostics_share"].exists)
+        attach(app, "account-support-preview")
+        app.buttons["host_diagnostics_cancel"].tap()
+        XCTAssertTrue(preview.waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["host_diagnostics_share"].exists)
+    }
+
     func testNativeNavigationAndProviderEditor() {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]

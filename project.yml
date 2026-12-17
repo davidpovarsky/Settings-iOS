@@ -21,6 +21,9 @@ settings:
     Debug:
       ENABLE_TESTABILITY: YES
 packages:
+  iTorahDiagnosticsKit:
+    url: ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git
+    revision: 93a4b18300671d408d369651d265816e1376db8d
   SharedSettingsKit:
     path: SharedSettingsKit
   iTorahShortcutsKit:
@@ -31,7 +34,7 @@ packages:
     revision: 54a3ce5e574029f5a87e704fce7c6a0e540779a1
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: 9ad82a29086c1e88a3aaacd0ec8b1e24495c168c
+    revision: d043a36e77840cb543b2cc29694571164198152c
   iTorahConduitKit:
     url: https://github.com/davidpovarsky/iTorahConduitKit.git
     revision: c0a2c361b87f9260a49f29bbb8fce4769a23571d
@@ -48,11 +51,15 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings
         PRODUCT_NAME: iTorahSettings
+        ACCOUNT_KIT_REVISION: d043a36e77840cb543b2cc29694571164198152c
+        DIAGNOSTICS_REVISION: 93a4b18300671d408d369651d265816e1376db8d
         INFOPLIST_FILE: PublicSettings/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
     dependencies:
+      - package: iTorahDiagnosticsKit
+        product: iTorahDiagnosticsKit
       - package: SharedSettingsKit
       - package: iTorahShortcutsKit
       - package: BarkPushEngine

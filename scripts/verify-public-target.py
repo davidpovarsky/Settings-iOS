@@ -27,7 +27,7 @@ FORBIDDEN = (
     r"ps_synchronousIconWith|prefs:|App-Prefs:",
     r"com\.apple\.(?:posterboard|posterboardservices)|mach-lookup\.global-name",
 )
-ALLOWED_IMPORTS = {"Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
+ALLOWED_IMPORTS = {"Core", "FeedbackUI", "Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
                    "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog",
                    "AppIntents", "GeoToolbox", "UserNotifications", "AuthenticationServices",
                    "ActivityKit", "WidgetKit", "UniformTypeIdentifiers",
@@ -86,7 +86,7 @@ def project_check(root: Path) -> dict:
     if not dep_names.issubset(allowed_target_deps):
         raise ValueError(f"Production target must not depend on Lab or QA targets: {dep_names - allowed_target_deps}")
     products = {objects[p].get("productName") for p in target.get("packageProductDependencies", [])}
-    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}:
+    if products != {"iTorahDiagnosticsKit", "SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}:
         raise ValueError(f"Unreviewed production package dependency: {products}")
     return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 
@@ -116,6 +116,12 @@ def source_check(root: Path) -> dict:
         failures.append("Production target must only compile PublicSettings and SharedSettingsKit")
     if "SWIFT_OBJC_BRIDGING_HEADER" in production or "OTHER_LDFLAGS" in production:
         failures.append("Unreviewed bridging header/linker flags in public target")
+    spec = (root / "project.yml").read_text()
+    for package, setting in (("iTorahDiagnosticsKit", "DIAGNOSTICS_REVISION"),
+                             ("iTorahAccountKit", "ACCOUNT_KIT_REVISION")):
+        pin = re.search(rf"(?m)^  {package}:\n    url: [^\n]+\n    revision: ([a-f0-9]{{40}})$", spec)
+        if not pin or not re.search(rf"(?m)^        {setting}: {pin[1]}$", spec):
+            failures.append(f"{package} report revision must match the resolved package pin")
     plist = plistlib.loads(root.joinpath("PublicSettings/Info.plist").read_bytes())
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
