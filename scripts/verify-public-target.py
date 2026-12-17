@@ -86,7 +86,7 @@ def project_check(root: Path) -> dict:
     if not dep_names.issubset(allowed_target_deps):
         raise ValueError(f"Production target must not depend on Lab or QA targets: {dep_names - allowed_target_deps}")
     products = {objects[p].get("productName") for p in target.get("packageProductDependencies", [])}
-    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}:
+    if products != {"SharedSettingsKit", "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}:
         raise ValueError(f"Unreviewed production package dependency: {products}")
     return {"generated_project_gate": "passed", "public_compiled_sources": len(compiled)}
 
@@ -120,7 +120,7 @@ def source_check(root: Path) -> dict:
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
     ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
-    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.developer.healthkit", "com.apple.security.application-groups", "keychain-access-groups"}:
+    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.developer.healthkit", "com.apple.developer.usernotifications.communication", "com.apple.developer.usernotifications.time-sensitive", "com.apple.security.application-groups", "keychain-access-groups"}:
         failures.append("Unreviewed production entitlement")
     if ent.get("aps-environment") not in {"development", "production"}:
         failures.append("Invalid aps-environment entitlement")
