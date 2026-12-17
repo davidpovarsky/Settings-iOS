@@ -99,6 +99,7 @@ struct AppDetailView: View {
 }
 
 struct GeneralSettingsView: View {
+    @State private var showingSupportReport = false
     @EnvironmentObject private var model: SettingsModel
     @EnvironmentObject private var push: ITorahPushSMCPCoordinator
     @Environment(\.openURL) private var openURL
@@ -124,13 +125,18 @@ struct GeneralSettingsView: View {
                     .accessibilityIdentifier("settings.version")
             }
             Section {
-                SLink("Share a support report", icon: "square.and.arrow.up") {
-                    AccountSupportReport(model: model, push: push)
+                Button {
+                    showingSupportReport = true
+                } label: {
+                    Label("Share a support report", systemImage: "square.and.arrow.up")
                 }
                 .accessibilityIdentifier("settings.supportReport")
             }
         }
         .accessibilityIdentifier("screen.general")
+        .sheet(isPresented: $showingSupportReport) {
+            AccountSupportReport(model: model, push: push)
+        }
     }
 }
 
@@ -144,7 +150,7 @@ private struct AccountSupportReport: View {
     }
 
     var body: some View {
-        FeedbackComposeView(privacy: privacy, transport: nil, hostAdapter: adapter)
+        HostReportView(privacy: privacy, hostAdapter: adapter)
     }
 }
 

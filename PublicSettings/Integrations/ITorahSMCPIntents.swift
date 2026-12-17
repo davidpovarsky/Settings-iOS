@@ -8,6 +8,7 @@ enum ITorahSMCPError: LocalizedError {
     case invalidEndpoint
     case invalidJobID
     case invalidManifest
+    case skippedDefinition
     case rejected
     case httpError(Int)
     case invalidResponse
@@ -22,7 +23,7 @@ enum ITorahSMCPError: LocalizedError {
             return NSLocalizedString("A valid SMCP job ID is required.", comment: "")
         case .invalidManifest:
             return NSLocalizedString("A nonempty SMCP server list is required.", comment: "")
-        case .rejected:
+        case .skippedDefinition, .rejected:
             return NSLocalizedString("The SMCP server rejected the request.", comment: "")
         case .httpError(let code):
             return "SMCP server error (HTTP \(code))"
@@ -190,14 +191,79 @@ struct SMCPBridgeClient: Sendable {
             "modified": modified.trimmingCharacters(in: .whitespacesAndNewlines),
             "definitions": definitions,
         ]
-        return try await postJSON(path: "registry/server", body: body, bearerToken: bearerToken)
+        let text = try await postJSON(path: "registry/server", body: body, bearerToken: bearerToken)
+        guard let receipt = try? JSONDecoder().decode(ServerReceipt.self, from: Data(text.utf8)),
+              receipt.ok, receipt.server == serverName.trimmingCharacters(in: .whitespacesAndNewlines),
+              receipt.toolCount > 0 else { throw ITorahSMCPError.invalidResponse }
+        return text
+    }
+
+    private struct ServerReceipt: Decodable {
+        let ok: Bool
+        let server: String
+        let toolCount: Int
+    }
+
+    struct Catalog: Decodable {
+        struct Entry: Decodable {
+            let server: String
+            let toolCount: Int
+        }
+        let servers: [Entry]
+        let serverCount: Int
+        let toolCount: Int
+
+        func checkedNames() throws -> [String] {
+            let names = servers.map { $0.server }
+            guard names.count == serverCount, Set(names).count == serverCount,
+                  servers.allSatisfy({ !$0.server.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && $0.toolCount > 0 }),
+                  serverCount == 0 ? toolCount == 0 : toolCount > 0 else {
+                throw ITorahSMCPError.invalidResponse
+            }
+            return names
+        }
+    }
+
+    private struct ManifestReceipt: Decodable {
+        let servers: [String]
+        let serverCount: Int
+        let ok: Bool
+    }
+
+    private func catalog(bearerToken: String) async throws -> Catalog {
+        var request = URLRequest(url: baseURL.appendingPathComponent("registry"),
+                                 cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        request.setValue("Bearer \(bearerToken)", forHTTPHeaderField: "Authorization")
+        request.setValue("no-cache", forHTTPHeaderField: "Cache-Control")
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else { throw ITorahSMCPError.invalidResponse }
+        guard http.statusCode == 200 else { throw ITorahSMCPError.httpError(http.statusCode) }
+        return try JSONDecoder().decode(Catalog.self, from: data)
     }
 
     func syncManifest(serversRaw: String, bearerToken: String) async throws -> String {
         let servers = Self.parseServerNames(from: serversRaw)
         guard !servers.isEmpty else { throw ITorahSMCPError.invalidManifest }
-        let body: [String: Any] = ["servers": servers]
-        return try await postJSON(path: "registry/manifest", body: body, bearerToken: bearerToken)
+        // A folder scan cannot authorize removing other servers. Preserve order,
+        // since the gateway resolves duplicate tool names by the first server.
+        let previous = try await catalog(bearerToken: bearerToken).checkedNames()
+        let active = Set(previous)
+        let merged = previous + servers.filter { !active.contains($0) }
+        guard merged.count <= 64 else { throw ITorahSMCPError.invalidManifest }
+        try Task.checkCancellation()
+        if merged != previous {
+            let reply = try await postJSON(path: "registry/manifest", body: ["servers": merged], bearerToken: bearerToken)
+            let receipt = try JSONDecoder().decode(ManifestReceipt.self, from: Data(reply.utf8))
+            guard receipt.ok, receipt.serverCount == merged.count, receipt.servers == merged else {
+                throw ITorahSMCPError.invalidResponse
+            }
+        }
+        let readback = try await catalog(bearerToken: bearerToken)
+        guard try readback.checkedNames() == merged else { throw ITorahSMCPError.invalidResponse }
+        // The legacy protocol has no authoritative inventory or per-run ID.
+        let result: [String: Any] = ["ok": true, "servers": merged, "serverCount": merged.count,
+                                    "toolCount": readback.toolCount, "full_inventory_verified": false]
+        return String(decoding: try JSONSerialization.data(withJSONObject: result), as: UTF8.self)
     }
 
     func reportShortcutInstalled(
@@ -237,6 +303,10 @@ struct SMCPBridgeClient: Sendable {
             throw ITorahSMCPError.invalidResponse
         }
         let reply = try? JSONDecoder().decode(Acknowledgment.self, from: data)
+        if path == "registry/server", reply?.ok == false, reply?.skipped == true,
+           reply?.reason == "non_smcp_output" || reply?.reason == "no_valid_tools" {
+            throw ITorahSMCPError.skippedDefinition
+        }
         guard reply?.wasRejected != true else { throw ITorahSMCPError.rejected }
         return text
     }
@@ -252,6 +322,8 @@ struct SMCPBridgeClient: Sendable {
     private struct Acknowledgment: Decodable {
         let ok: Bool?
         let success: Bool?
+        let skipped: Bool?
+        let reason: String?
         let installed: Bool?
         let error: String?
 
@@ -328,13 +400,18 @@ public struct SyncSMCPServerIntent: AppIntent {
 
     public func perform() async throws -> some IntentResult & ReturnsValue<String> {
         let token = try await SMCPBridgeClient.resolveBearerToken()
-        let reply = try await SMCPBridgeClient().syncServer(
-            serverName: serverName,
-            definitions: definitions,
-            modified: modified ?? "",
-            bearerToken: token
-        )
-        return .result(value: reply)
+        do {
+            let reply = try await SMCPBridgeClient().syncServer(
+                serverName: serverName,
+                definitions: definitions,
+                modified: modified ?? "",
+                bearerToken: token
+            )
+            return .result(value: reply)
+        } catch ITorahSMCPError.skippedDefinition {
+            // One non-SMCP result must not abort the remaining Shortcuts loop.
+            return .result(value: #"{"ok":false,"skipped":true,"toolCount":0}"#)
+        }
     }
 }
 
