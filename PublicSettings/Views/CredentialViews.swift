@@ -11,7 +11,7 @@ struct ProviderDetailView: View {
     var body: some View {
         CustomList(title: provider.displayName) {
             Section {
-                SLabel("Status", icon: provider.symbolName, status: provider.id == .appleMaps ? "Uses App Permissions" : model.providerStatus(provider.id))
+                Label { LabeledContent("Status") { Text(LocalizedStringKey(provider.id == .appleMaps ? "Uses App Permissions" : model.providerStatus(provider.id))).foregroundStyle(.placeholder) } } icon: { ProviderBrandIconView(provider: provider) }
             }
             if provider.id != .appleMaps {
                 Section("Accounts") {
@@ -42,8 +42,19 @@ struct ProviderDetailView: View {
             if !provider.consumingAppIds.isEmpty {
                 Section("Compatible Apps") {
                     ForEach(model.apps.filter { provider.consumingAppIds.contains($0.id) }) { app in
-                        SLink(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
+                        NavigationLink {
                             AppDetailView(app: app)
+                        } label: {
+                            Label {
+                                LabeledContent {
+                                    Text(LocalizedStringKey(model.appStatus(app)))
+                                        .foregroundStyle(.placeholder)
+                                } label: {
+                                    Text(app.displayName)
+                                }
+                            } icon: {
+                                AppBrandIconView(app: app)
+                            }
                         }
                     }
                 }
@@ -80,7 +91,7 @@ struct CredentialAccountView: View {
     var body: some View {
         CustomList(title: account.displayName) {
             Section {
-                SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                Label { LabeledContent("Service", value: provider.displayName) } icon: { ProviderBrandIconView(provider: provider) }
                 if account.requiresEndpointConfirmation {
                     SLabel("Status", status: "Endpoint Approval Required")
                     Button("Approve Existing Key Endpoint") {
@@ -251,7 +262,7 @@ struct LegacyEndpointApprovalView: View {
     var body: some View {
         CustomList(title: "Approve Existing Key Endpoint", topPadding: true) {
             Section {
-                SLabel("Service", icon: provider.symbolName, status: provider.displayName)
+                Label { LabeledContent("Service", value: provider.displayName) } icon: { ProviderBrandIconView(provider: provider) }
                 TextField("Account Name", text: $accountName)
                     .accessibilityIdentifier("legacy.accountName")
             } footer: {

@@ -112,8 +112,19 @@ struct AccountsView: View {
     }
 
     private func providerLink(_ provider: ProviderDescriptor) -> some View {
-        SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+        NavigationLink {
             ProviderDetailView(provider: provider)
+        } label: {
+            Label {
+                LabeledContent {
+                    Text(LocalizedStringKey(model.providerStatus(provider.id)))
+                        .foregroundStyle(.placeholder)
+                } label: {
+                    Text(provider.displayName)
+                }
+            } icon: {
+                ProviderBrandIconView(provider: provider)
+            }
         }
         .accessibilityIdentifier(provider.accessibilityID)
     }
@@ -139,8 +150,19 @@ struct ProvidersView: View {
                         .listRowBackground(Color.clear)
                 } else {
                     ForEach(providers) { provider in
-                        SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+                        NavigationLink {
                             ProviderDetailView(provider: provider)
+                        } label: {
+                            Label {
+                                LabeledContent {
+                                    Text(LocalizedStringKey(model.providerStatus(provider.id)))
+                                        .foregroundStyle(.placeholder)
+                                } label: {
+                                    Text(provider.displayName)
+                                }
+                            } icon: {
+                                ProviderBrandIconView(provider: provider)
+                            }
                         }
                         .accessibilityIdentifier(provider.accessibilityID)
                     }

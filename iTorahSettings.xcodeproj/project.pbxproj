@@ -31,6 +31,7 @@
 		6FB7B74AD9C7634220BA9CBA /* ProviderValidationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F9C2568E7DEE1EB17B58B6C /* ProviderValidationService.swift */; };
 		6FF1A3B5FBD1CA2B676AD1BF /* SettingsPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD4674ABB7F2E753B95CF0BA /* SettingsPresentation.swift */; };
 		71301CE3E5F45E043E496CEA /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DEBACE62AFB600DAD174117 /* NotificationService.swift */; };
+		750315E585148AE93C1D9A08 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 547FD1D1F176277AF00EB94E /* Assets.xcassets */; };
 		79A684B6C55B1139EB87DD56 /* BarkPushEngine in Frameworks */ = {isa = PBXBuildFile; productRef = AA22B3139EC32AE7E0C1E2AE /* BarkPushEngine */; };
 		7AC77DC6A3DD7E618BE06306 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */; };
 		833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 846573D95F45BC53793578C2 /* BrandAssets.xcassets */; };
@@ -119,6 +120,7 @@
 		3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicSettingsApp.swift; sourceTree = "<group>"; };
 		42167C47854E1B5574973400 /* iTorahSettingsWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = iTorahSettingsWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		53AE59AC90BE0AC0DAD8097D /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		547FD1D1F176277AF00EB94E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5C04544BEB1AC9987762DD1B /* PushSMCPEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushSMCPEngineTests.swift; sourceTree = "<group>"; };
 		5F3BBE9C5D1CE8069363F3C1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		6D015211EA473BBB0659DD3F /* he */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = he; path = he.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -319,6 +321,7 @@
 		DF82C8591E06A1A070672273 /* PublicSettings */ = {
 			isa = PBXGroup;
 			children = (
+				547FD1D1F176277AF00EB94E /* Assets.xcassets */,
 				846573D95F45BC53793578C2 /* BrandAssets.xcassets */,
 				F03420474FE29488657FD0D4 /* PrivacyInfo.xcprivacy */,
 				3D4C678E22646732DD38B98D /* PublicSettingsApp.swift */,
@@ -579,6 +582,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				750315E585148AE93C1D9A08 /* Assets.xcassets in Resources */,
 				833A6D6C85522461E443AB03 /* BrandAssets.xcassets in Resources */,
 				3E4CE1B584473CB5A100CE82 /* InfoPlist.strings in Resources */,
 				3EAAFE9CC2F0DB3F44AC0B39 /* Localizable.strings in Resources */,
@@ -878,7 +882,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2110;
+				CURRENT_PROJECT_VERSION = 2111;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -1056,7 +1060,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2110;
+				CURRENT_PROJECT_VERSION = 2111;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1169,7 +1173,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = e4151f8c3073701c2dc30eb216fe570f24f5e8ac;
+				revision = be8934d2527130102add23571c1a6e70bf9f2230;
 			};
 		};
 		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {

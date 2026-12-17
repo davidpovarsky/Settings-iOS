@@ -25,8 +25,19 @@ struct AppsView: View {
             ForEach(groupedApps.keys.sorted(), id: \.self) { letter in
                 Section(letter) {
                     ForEach(groupedApps[letter] ?? []) { app in
-                        SLink(app.displayName, icon: app.iconSymbol, status: model.appStatus(app)) {
+                        NavigationLink {
                             AppDetailView(app: app)
+                        } label: {
+                            Label {
+                                LabeledContent {
+                                    Text(LocalizedStringKey(model.appStatus(app)))
+                                        .foregroundStyle(.placeholder)
+                                } label: {
+                                    Text(app.displayName)
+                                }
+                            } icon: {
+                                AppBrandIconView(app: app)
+                            }
                         }
                         .accessibilityIdentifier("app.\(app.id)")
                     }
@@ -61,8 +72,19 @@ struct AppDetailView: View {
             if !providers.isEmpty {
                 Section("Available Services") {
                     ForEach(providers) { provider in
-                        SLink(provider.displayName, icon: provider.symbolName, status: model.providerStatus(provider.id)) {
+                        NavigationLink {
                             ProviderDetailView(provider: provider)
+                        } label: {
+                            Label {
+                                LabeledContent {
+                                    Text(LocalizedStringKey(model.providerStatus(provider.id)))
+                                        .foregroundStyle(.placeholder)
+                                } label: {
+                                    Text(provider.displayName)
+                                }
+                            } icon: {
+                                ProviderBrandIconView(provider: provider)
+                            }
                         }
                     }
                 }

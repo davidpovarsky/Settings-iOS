@@ -1,4 +1,12 @@
 $(SRCROOT)/PublicSettings
+$(SRCROOT)/PublicSettings/Assets.xcassets
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconMaktabah.imageset
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconMaktabah.imageset/Contents.json
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconMaktabah.imageset/maktabah.png
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconPinkha.imageset
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconPinkha.imageset/Contents.json
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconPinkha.imageset/pinkha-dark.png
+$(SRCROOT)/PublicSettings/Assets.xcassets/AppIconPinkha.imageset/pinkha-light.png
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets/AppIcon.appiconset
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets/AppIcon.appiconset/AppIcon.png

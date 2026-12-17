@@ -10,6 +10,7 @@ import SwiftUI
 @MainActor
 struct HanlinAIProvidersView: View {
     @EnvironmentObject private var model: SettingsModel
+    @Environment(\.colorScheme) private var colorScheme
     @State private var editingProvider: ProviderDescriptor?
     @State private var showingAddCustom = false
     @State private var alert: SettingsAlert?
@@ -28,7 +29,7 @@ struct HanlinAIProvidersView: View {
             return HanlinProviderSettingsRow(
                 id: provider.id.rawValue,
                 displayName: provider.displayName,
-                iconAssetName: Self.iconAsset(for: provider.id),
+                iconAssetName: Self.iconAsset(for: provider.id, darkMode: colorScheme == .dark),
                 isEditable: true,
                 isEnabled: isConfigured,
                 isToggleEnabled: isConfigured || isDefault,
@@ -103,19 +104,20 @@ struct HanlinAIProvidersView: View {
         .accessibilityIdentifier("screen.providers.ai")
     }
 
-    static func iconAsset(for id: ProviderIdentifier) -> String? {
+    static func iconAsset(for id: ProviderIdentifier, darkMode: Bool = false) -> String? {
         switch id {
-        case .openAI: return "openai"
+        case .openAI: return darkMode ? "openai_dark" : "openai"
         case .anthropic: return "claude"
         case .gemini: return "google"
         case .deepSeek: return "deepseek"
+        case .zhipuAI, .zhipuSearch: return darkMode ? "zhipuai_dark" : "zhipuai"
         case .qwen: return "qwen"
         case .siliconCloud: return "siliconflow"
-        case .ollama: return "lm_studio"
+        case .ollama: return darkMode ? "lm_studio_dark" : "lm_studio"
         case .tavily: return "tavily"
         case .bochaAI: return "bochaai"
         case .braveSearch: return "brave"
-        case .gitHub: return "github"
+        case .gitHub: return darkMode ? "github_dark" : "github"
         case .appleMaps: return "applemap"
         case .amap: return "amap"
         default: return nil
@@ -136,6 +138,7 @@ struct HanlinAIProvidersView: View {
 @MainActor
 private struct HanlinProviderEditorHostView: View {
     @EnvironmentObject private var model: SettingsModel
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     let provider: ProviderDescriptor
 
@@ -181,7 +184,7 @@ private struct HanlinProviderEditorHostView: View {
     var body: some View {
         HanlinProviderKeyEditor<EmptyView>(
             providerName: provider.displayName,
-            iconAssetName: HanlinAIProvidersView.iconAsset(for: provider.id),
+            iconAssetName: HanlinAIProvidersView.iconAsset(for: provider.id, darkMode: colorScheme == .dark),
             helpURL: provider.helpURL,
             credential: $credential,
             requestURL: provider.isCustomBaseURLAllowed ? $requestURL : nil,
@@ -247,6 +250,7 @@ private struct HanlinProviderEditorHostView: View {
 @MainActor
 private struct HanlinProviderModelsHostView: View {
     @EnvironmentObject private var model: SettingsModel
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.dismiss) private var dismiss
     let provider: ProviderDescriptor
     let account: CredentialAccountSummary
@@ -261,7 +265,7 @@ private struct HanlinProviderModelsHostView: View {
             autoProbeCapabilities: $autoProbe,
             discoveredModels: discovered,
             addedModels: added,
-            providerIcon: HanlinAIProvidersView.iconAsset(for: provider.id) ?? "defaultIcon",
+            providerIcon: HanlinAIProvidersView.iconAsset(for: provider.id, darkMode: colorScheme == .dark) ?? "defaultIcon",
             isLoading: isLoading,
             willProbeOnAdd: false,
             refresh: { await fetchModels() },
