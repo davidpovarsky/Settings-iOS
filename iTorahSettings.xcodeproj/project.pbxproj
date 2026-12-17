@@ -897,7 +897,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2124;
+				CURRENT_PROJECT_VERSION = 2125;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -935,7 +935,7 @@
 		6B932E0CB9CF56424DBD9E71 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ACCOUNT_KIT_REVISION = d043a36e77840cb543b2cc29694571164198152c;
+				ACCOUNT_KIT_REVISION = 710f73abeed69abbfbe045b0618e4ff8642bd852;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -973,7 +973,7 @@
 		A382052AA9340EEA1E43F424 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ACCOUNT_KIT_REVISION = d043a36e77840cb543b2cc29694571164198152c;
+				ACCOUNT_KIT_REVISION = 710f73abeed69abbfbe045b0618e4ff8642bd852;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
@@ -1079,7 +1079,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 2124;
+				CURRENT_PROJECT_VERSION = 2125;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				ENABLE_NS_ASSERTIONS = NO;
@@ -1192,7 +1192,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahAccountKit.git";
 			requirement = {
 				kind = revision;
-				revision = d043a36e77840cb543b2cc29694571164198152c;
+				revision = 710f73abeed69abbfbe045b0618e4ff8642bd852;
 			};
 		};
 		1C8C5F4852E979BCB675F8DB /* XCRemoteSwiftPackageReference "iTorahConduitKit" */ = {
