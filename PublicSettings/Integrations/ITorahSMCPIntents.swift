@@ -1,6 +1,7 @@
 import AppIntents
 import Foundation
 import iTorahAccountKit
+import iTorahShortcutsKit
 
 enum ITorahSMCPError: LocalizedError {
     case notSignedIn
@@ -316,7 +317,7 @@ public struct SyncSMCPManifestIntent: AppIntent {
 enum SMCPShortcutInstallTracker {
     static let appGroupID = "group.com.itorah.shared"
 
-    static func recordRun(name: String = "iTorah SMCP", version: String = "2.0") {
+    static func recordRun(name: String = "iTorah SMCP", version: String = "2.1") {
         let now = Date().timeIntervalSince1970
         guard let defaults = UserDefaults(suiteName: appGroupID) else { return }
         defaults.set(true, forKey: "itorah.smcp.shortcut.installed")
@@ -329,6 +330,16 @@ enum SMCPShortcutInstallTracker {
         let nextCount = defaults.integer(forKey: "itorah.smcp.shortcut.runCount") + 1
         defaults.set(nextCount, forKey: "itorah.smcp.shortcut.runCount")
     }
+
+    static func consumePendingLocalTriggerNotification() async {
+        guard let defaults = UserDefaults(suiteName: appGroupID),
+              let pendingID = defaults.string(forKey: "itorah.smcp.pendingLocalTriggerID"),
+              !pendingID.isEmpty else {
+            return
+        }
+        defaults.removeObject(forKey: "itorah.smcp.pendingLocalTriggerID")
+        _ = try? await iTorahBridge.shared.receive(id: pendingID, remove: true)
+    }
 }
 
 public struct RegisterSMCPShortcutIntent: AppIntent {
@@ -339,7 +350,7 @@ public struct RegisterSMCPShortcutIntent: AppIntent {
     @Parameter(title: "Shortcut Name", default: "iTorah SMCP")
     public var shortcutName: String
 
-    @Parameter(title: "Shortcut Version", default: "2.0")
+    @Parameter(title: "Shortcut Version", default: "2.1")
     public var shortcutVersion: String
 
     public init() {}
@@ -348,9 +359,10 @@ public struct RegisterSMCPShortcutIntent: AppIntent {
         let cleanName = shortcutName.trimmingCharacters(in: .whitespacesAndNewlines)
         let finalName = cleanName.isEmpty ? "iTorah SMCP" : cleanName
         let cleanVer = shortcutVersion.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalVer = cleanVer.isEmpty ? "2.0" : cleanVer
+        let finalVer = cleanVer.isEmpty ? "2.1" : cleanVer
 
         SMCPShortcutInstallTracker.recordRun(name: finalName, version: finalVer)
+        await SMCPShortcutInstallTracker.consumePendingLocalTriggerNotification()
 
         if let token = try? await SMCPBridgeClient.resolveBearerToken(),
            let reply = try? await SMCPBridgeClient().reportShortcutInstalled(

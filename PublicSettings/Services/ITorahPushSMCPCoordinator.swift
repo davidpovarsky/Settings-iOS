@@ -72,6 +72,9 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         accountStore.setPushKeyProvider { [weak self] in
             self?.deviceKey ?? ITorahPairingClient.cachedDeviceKey()
         }
+        accountStore.setSMCPTriggerHandler {
+            try await ITorahPushSMCPCoordinator.shared.triggerSMCPViaSilentNotification()
+        }
         installDarwinBridgeObserver()
         Task {
             await ITorahBridgeRelay.shared.configureHostSubmitHandler { draft in
@@ -178,6 +181,49 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         await ITorahBridgeRelay.drainInbox()
         await refreshState()
         return .newData
+    }
+
+    /// Fires a silent local notification via `iTorahShortcutsKit` (`iTorahHostBridge.submit`)
+    /// with `.silent` delivery so the iOS `WFNotificationTrigger` automation on `iTorah SMCP`
+    /// runs silently in the background without ever opening Apple's Shortcuts app.
+    func triggerSMCPViaSilentNotification() async throws {
+        var status = await iTorahBridge.shared.authorizationStatus()
+        if status == .notDetermined {
+            let granted = try await iTorahBridge.shared.requestAuthorization()
+            status = await iTorahBridge.shared.authorizationStatus()
+            authorizationStatus = status
+            guard granted else {
+                throw NSError(
+                    domain: "ITorahSMCP",
+                    code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: NSLocalizedString("Notification permission was not granted.", comment: "")]
+                )
+            }
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+        guard [.authorized, .provisional, .ephemeral].contains(status) else {
+            throw NSError(
+                domain: "ITorahSMCP",
+                code: 1,
+                userInfo: [NSLocalizedDescriptionKey: NSLocalizedString("Enable notifications for iTorah Account in Settings to trigger iTorah SMCP automatically.", comment: "")]
+            )
+        }
+
+        let draft = BridgeSubmission(
+            action: "smcp.sync",
+            title: "SMCP: Sync",
+            subtitle: "",
+            body: "iTorah SMCP",
+            agent: "iTorah",
+            delivery: .silent,
+            sound: false,
+            delay: 0.25
+        )
+        let request = try await iTorahHostBridge.submit(draft)
+        if let defaults = UserDefaults(suiteName: "group.com.itorah.shared") {
+            defaults.set(request.id, forKey: "itorah.smcp.pendingLocalTriggerID")
+        }
+        await refreshState()
     }
 
     func syncPushToSignedInAccount() async {
