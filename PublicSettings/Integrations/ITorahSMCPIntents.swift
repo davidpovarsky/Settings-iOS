@@ -8,6 +8,7 @@ enum ITorahSMCPError: LocalizedError {
     case invalidEndpoint
     case invalidJobID
     case invalidManifest
+    case rejected
     case httpError(Int)
     case invalidResponse
 
@@ -21,6 +22,8 @@ enum ITorahSMCPError: LocalizedError {
             return NSLocalizedString("A valid SMCP job ID is required.", comment: "")
         case .invalidManifest:
             return NSLocalizedString("A nonempty SMCP server list is required.", comment: "")
+        case .rejected:
+            return NSLocalizedString("The SMCP server rejected the request.", comment: "")
         case .httpError(let code):
             return "SMCP server error (HTTP \(code))"
         case .invalidResponse:
@@ -187,14 +190,14 @@ struct SMCPBridgeClient: Sendable {
             "modified": modified.trimmingCharacters(in: .whitespacesAndNewlines),
             "definitions": definitions,
         ]
-        return try await postJSON(path: "registry/server", body: body, bearerToken: bearerToken, requiresAcknowledgment: true)
+        return try await postJSON(path: "registry/server", body: body, bearerToken: bearerToken)
     }
 
     func syncManifest(serversRaw: String, bearerToken: String) async throws -> String {
         let servers = Self.parseServerNames(from: serversRaw)
         guard !servers.isEmpty else { throw ITorahSMCPError.invalidManifest }
         let body: [String: Any] = ["servers": servers]
-        return try await postJSON(path: "registry/manifest", body: body, bearerToken: bearerToken, requiresAcknowledgment: true)
+        return try await postJSON(path: "registry/manifest", body: body, bearerToken: bearerToken)
     }
 
     func reportShortcutInstalled(
@@ -206,14 +209,13 @@ struct SMCPBridgeClient: Sendable {
             "shortcut_name": shortcutName,
             "shortcut_version": shortcutVersion,
         ]
-        return try await postJSON(path: "shortcut-installed", body: body, bearerToken: bearerToken, requiresAcknowledgment: true)
+        return try await postJSON(path: "shortcut-installed", body: body, bearerToken: bearerToken)
     }
 
     private func postJSON(
         path: String,
         body: [String: Any],
-        bearerToken: String,
-        requiresAcknowledgment: Bool = false
+        bearerToken: String
     ) async throws -> String {
         let url = baseURL.appendingPathComponent(path)
         var request = URLRequest(url: url)
@@ -234,15 +236,28 @@ struct SMCPBridgeClient: Sendable {
         guard let text = String(data: data, encoding: .utf8) else {
             throw ITorahSMCPError.invalidResponse
         }
-        if requiresAcknowledgment {
-            let reply = try? JSONDecoder().decode(Acknowledgment.self, from: data)
-            guard reply?.ok == true else { throw ITorahSMCPError.invalidResponse }
-        }
+        let reply = try? JSONDecoder().decode(Acknowledgment.self, from: data)
+        guard reply?.wasRejected != true else { throw ITorahSMCPError.rejected }
         return text
     }
 
+    static func acknowledgesRegistration(_ text: String) -> Bool {
+        guard let response = try? JSONDecoder().decode(Acknowledgment.self, from: Data(text.utf8)) else {
+            return false
+        }
+        return !response.wasRejected && response.installed != false
+            && (response.ok == true || response.installed == true)
+    }
+
     private struct Acknowledgment: Decodable {
-        let ok: Bool
+        let ok: Bool?
+        let success: Bool?
+        let installed: Bool?
+        let error: String?
+
+        var wasRejected: Bool {
+            ok == false || success == false || error?.isEmpty == false
+        }
     }
 }
 
@@ -381,7 +396,9 @@ public struct RegisterSMCPShortcutIntent: AppIntent {
             shortcutVersion: finalVer,
             bearerToken: session.sessionToken
         )
-        try await Self.recordRegistration(for: session, name: finalName, version: finalVer)
+        if SMCPBridgeClient.acknowledgesRegistration(reply) {
+            try await Self.recordRegistration(for: session, name: finalName, version: finalVer)
+        }
         return .result(value: reply)
     }
 

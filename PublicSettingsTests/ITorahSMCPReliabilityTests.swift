@@ -32,7 +32,7 @@ final class ITorahSMCPReliabilityTests: XCTestCase {
         }
     }
 
-    func testRegistrationReturnsOnlyServerAcknowledgedSuccess() async throws {
+    func testRegistrationRequiresExplicitAcknowledgmentWithoutBreakingLegacyHTTPResponses() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [SMCPSampleURLProtocol.self]
         let session = URLSession(configuration: configuration)
@@ -40,7 +40,7 @@ final class ITorahSMCPReliabilityTests: XCTestCase {
 
         for (host, expected) in [
             ("accepted", #"{"ok":true,"installed":true}"#),
-            ("missing", nil),
+            ("missing", ""),
             ("declined", nil),
             ("unavailable", nil)
         ] {
@@ -52,9 +52,10 @@ final class ITorahSMCPReliabilityTests: XCTestCase {
                     shortcutVersion: "2.3",
                     bearerToken: "test-token"
                 )
-                XCTAssertEqual(reply, expected, "Unexpected success for \(host)")
-            } catch ITorahSMCPError.invalidResponse {
-                XCTAssertTrue(host == "missing" || host == "declined")
+                XCTAssertEqual(reply, expected, "Unexpected response for \(host)")
+                XCTAssertEqual(SMCPBridgeClient.acknowledgesRegistration(reply), host == "accepted")
+            } catch ITorahSMCPError.rejected {
+                XCTAssertEqual(host, "declined")
             } catch ITorahSMCPError.httpError(let status) {
                 XCTAssertEqual(host, "unavailable")
                 XCTAssertEqual(status, 503)
