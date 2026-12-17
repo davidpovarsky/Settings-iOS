@@ -293,3 +293,26 @@
 "Sign Out Other Devices" = "ניתוק כל שאר המכשירים";
 "This Device" = "מכשיר זה";
 "Push Status" = "מצב פוש";
+
+/* Native SMCP Bridge AppIntents */
+"Get Pending SMCP Request" = "קבל בקשת SMCP ממתינה";
+"Fetches the next pending Shortcuts MCP request for your signed-in iTorah Account without tokens or URLs." = "מושך את בקשת ה-SMCP הממתינה הבאה עבור חשבון iTorah המחובר שלך בלי טוקנים ובלי כתובות.";
+"Job ID (optional)" = "מזהה בקשה (אופציונלי)";
+"Submit SMCP Result" = "שלח תוצאת SMCP";
+"Sends the executed Shortcut result back to your signed-in iTorah Account SMCP hub." = "שולח את תוצאת הקיצור שהורץ חזרה לשרת ה-SMCP של חשבון iTorah שלך.";
+"Job ID" = "מזהה בקשה";
+"Response" = "תשובה";
+"Success" = "הצליח";
+"Error Code" = "קוד שגיאה";
+"Sync SMCP Server" = "סנכרן שרת SMCP";
+"Uploads a Shortcuts MCP server definition to your personal iTorah SMCP catalog." = "מעלה הגדרות של קיצור שרת SMCP לקטלוג האישי בחשבון iTorah שלך.";
+"Server Name" = "שם שרת";
+"Definitions" = "הגדרות";
+"Modified Date" = "תאריך עדכון";
+"Sync SMCP Server List" = "סנכרן רשימת שרתי SMCP";
+"Updates the list of active Shortcuts MCP servers in your personal iTorah catalog." = "מעדכן את רשימת שרתי ה-SMCP הפעילים בקטלוג האישי בחשבון iTorah שלך.";
+"Servers" = "שרתים";
+"Sign in to your iTorah Account first." = "יש להתחבר תחילה לחשבון iTorah.";
+"Invalid SMCP server endpoint." = "כתובת שרת SMCP אינה תקינה.";
+"A valid SMCP job ID is required." = "נדרש מזהה בקשת SMCP תקין.";
+"Unexpected response from the SMCP server." = "התקבלה תשובה לא צפויה משרת ה-SMCP.";

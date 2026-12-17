@@ -293,3 +293,26 @@
 "Sign Out Other Devices" = "Sign Out Other Devices";
 "This Device" = "This Device";
 "Push Status" = "Push Status";
+
+/* Native SMCP Bridge AppIntents */
+"Get Pending SMCP Request" = "Get Pending SMCP Request";
+"Fetches the next pending Shortcuts MCP request for your signed-in iTorah Account without tokens or URLs." = "Fetches the next pending Shortcuts MCP request for your signed-in iTorah Account without tokens or URLs.";
+"Job ID (optional)" = "Job ID (optional)";
+"Submit SMCP Result" = "Submit SMCP Result";
+"Sends the executed Shortcut result back to your signed-in iTorah Account SMCP hub." = "Sends the executed Shortcut result back to your signed-in iTorah Account SMCP hub.";
+"Job ID" = "Job ID";
+"Response" = "Response";
+"Success" = "Success";
+"Error Code" = "Error Code";
+"Sync SMCP Server" = "Sync SMCP Server";
+"Uploads a Shortcuts MCP server definition to your personal iTorah SMCP catalog." = "Uploads a Shortcuts MCP server definition to your personal iTorah SMCP catalog.";
+"Server Name" = "Server Name";
+"Definitions" = "Definitions";
+"Modified Date" = "Modified Date";
+"Sync SMCP Server List" = "Sync SMCP Server List";
+"Updates the list of active Shortcuts MCP servers in your personal iTorah catalog." = "Updates the list of active Shortcuts MCP servers in your personal iTorah catalog.";
+"Servers" = "Servers";
+"Sign in to your iTorah Account first." = "Sign in to your iTorah Account first.";
+"Invalid SMCP server endpoint." = "Invalid SMCP server endpoint.";
+"A valid SMCP job ID is required." = "A valid SMCP job ID is required.";
+"Unexpected response from the SMCP server." = "Unexpected response from the SMCP server.";

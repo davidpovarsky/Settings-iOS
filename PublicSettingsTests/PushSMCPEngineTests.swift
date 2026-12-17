@@ -60,4 +60,28 @@ final class PushSMCPEngineTests: XCTestCase {
         let decoded = try JSONDecoder().decode(HubActivityAttributes.ContentState.self, from: data)
         XCTAssertEqual(decoded, state)
     }
+
+
+    func testSMCPBridgeClientEnrichNextJobPayloadAndServerNames() throws {
+        let raw = #"{"id":"11111111-2222-3333-4444-555555555555","action":"smcp","server":"Calendar Server","name":"find_events","args":{"days":3}}"#.data(using: .utf8)!
+        let enrichedStr = try SMCPBridgeClient.enrichNextJobPayload(raw)
+        let parsed = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(enrichedStr.utf8)) as? [String: Any])
+        XCTAssertEqual(parsed["hasRequest"] as? Bool, true)
+        XCTAssertEqual(parsed["id"] as? String, "11111111-2222-3333-4444-555555555555")
+        XCTAssertEqual(parsed["status"] as? String, "pending")
+        XCTAssertEqual(parsed["server"] as? String, "Calendar Server")
+        let fnCall = try XCTUnwrap(parsed["functionCall"] as? [String: Any])
+        XCTAssertEqual(fnCall["name"] as? String, "find_events")
+        let args = try XCTUnwrap(fnCall["args"] as? [String: Any])
+        XCTAssertEqual(args["days"] as? Int, 3)
+
+        XCTAssertEqual(
+            SMCPBridgeClient.parseServerNames(from: #"{"Contacts Server":"true","Calendar Server":"true"}"#),
+            ["Calendar Server", "Contacts Server"]
+        )
+        XCTAssertEqual(
+            SMCPBridgeClient.parseServerNames(from: "Calendar Server\nNotes Server\n"),
+            ["Calendar Server", "Notes Server"]
+        )
+    }
 }

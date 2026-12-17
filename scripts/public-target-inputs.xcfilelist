@@ -17,6 +17,7 @@ $(SRCROOT)/PublicSettings/Components/SettingsComponents.swift
 $(SRCROOT)/PublicSettings/Info.plist
 $(SRCROOT)/PublicSettings/Integrations
 $(SRCROOT)/PublicSettings/Integrations/HostBindings.swift
+$(SRCROOT)/PublicSettings/Integrations/ITorahSMCPIntents.swift
 $(SRCROOT)/PublicSettings/Models
 $(SRCROOT)/PublicSettings/Models/SettingsPresentation.swift
 $(SRCROOT)/PublicSettings/PrivacyInfo.xcprivacy
