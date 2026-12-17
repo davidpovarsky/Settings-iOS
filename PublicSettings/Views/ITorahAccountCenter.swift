@@ -161,6 +161,7 @@ struct ITorahAccountCenter: View {
                     ITorahConduitSyncEngine.shared.reconcileBackgroundLocation()
                 }
             }
+            .presentationSizing(.page)
         }
     }
 }
