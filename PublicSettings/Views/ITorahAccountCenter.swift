@@ -93,7 +93,9 @@ struct ITorahAccountCenter: View {
                 .accessibilityIdentifier("itorah.account.security")
 
                 SLink("Connected Accounts & Services", icon: "person.badge.key.fill") {
-                    ITorahConnectedServicesView(store: accountStore)
+                    ITorahConnectedServicesView(store: accountStore) {
+                        SettingsDestination(route: .permissions)
+                    }
                 }
                 .accessibilityIdentifier("itorah.account.connectedServices")
             }
@@ -177,10 +179,17 @@ private struct ITorahPersonalInfoView: View {
         CustomList(title: "Personal Information", topPadding: true) {
             if let account = accountStore.activeAccount {
                 Section("Display Name") {
-                    TextField("Display Name", text: $draftName)
-                        .textContentType(.name)
+                    HStack {
+                        Image(systemName: "person.fill")
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                        TextField("Display Name", text: $draftName)
+                            .textContentType(.name)
+                            .accessibilityLabel(Text("Display Name"))
+                            .disabled(isSaving)
+                    }
                     Button {
-                        Task { await save() }
+                        Task { await save(subject: account.subject) }
                     } label: {
                         HStack {
                             Text("Save")
@@ -204,7 +213,32 @@ private struct ITorahPersonalInfoView: View {
                 }
 
                 Section {
-                    LabeledContent("Email", value: account.username)
+                    if !account.username.isEmpty {
+                        LabeledContent {
+                            Text(verbatim: account.username).privacySensitive()
+                        } label: {
+                            Label("Username", systemImage: account.username.contains("@") ? "envelope" : "person.crop.circle")
+                        }
+                    }
+                    ForEach(accountStore.providers.filter { $0.connected && $0.supportsLogin }) { provider in
+                        if let email = provider.connectedEmail?.trimmingCharacters(in: .whitespacesAndNewlines),
+                           !email.isEmpty {
+                            LabeledContent {
+                                Text(verbatim: email).privacySensitive()
+                            } label: {
+                                Label {
+                                    VStack(alignment: .leading) {
+                                        Text("Email")
+                                        Text(provider.localizedTitle)
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                } icon: {
+                                    Image(systemName: "envelope")
+                                }
+                            }
+                        }
+                    }
                 }
             } else {
                 Section {
@@ -212,13 +246,19 @@ private struct ITorahPersonalInfoView: View {
                 }
             }
         }
-        .onAppear {
+        .onChange(of: accountStore.activeAccount?.subject, initial: true) { _, _ in
             draftName = accountStore.activeAccount?.displayName ?? ""
+            errorMessage = nil
+            saved = false
+        }
+        .task(id: accountStore.activeAccount?.subject) {
+            if accountStore.isSignedIn { await accountStore.refreshProviders() }
         }
         .onChange(of: draftName) { _, _ in saved = false }
     }
 
-    private func save() async {
+    private func save(subject: String) async {
+        guard accountStore.activeAccount?.subject == subject, !isSaving else { return }
         let trimmed = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         isSaving = true
@@ -226,8 +266,10 @@ private struct ITorahPersonalInfoView: View {
         defer { isSaving = false }
         do {
             try await accountStore.updateDisplayName(trimmed)
+            guard accountStore.activeAccount?.subject == subject else { return }
             saved = true
         } catch {
+            guard accountStore.activeAccount?.subject == subject else { return }
             errorMessage = error.localizedDescription
         }
     }
@@ -254,11 +296,20 @@ struct ITorahAccountSecurityView: View {
             if !connectedIdentities.isEmpty {
                 Section("Sign-In Methods") {
                     ForEach(connectedIdentities) { provider in
-                        LabeledContent(provider.localizedTitle) {
-                            Text(provider.connectedEmail ?? "")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                        Label {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(provider.localizedTitle)
+                                if let email = provider.connectedEmail, !email.isEmpty {
+                                    Text(verbatim: email)
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                        .privacySensitive()
+                                }
+                            }
+                        } icon: {
+                            ITorahExternalBrandIcon(provider.id, size: 28)
                         }
+                        .accessibilityElement(children: .combine)
                     }
                 }
             }
