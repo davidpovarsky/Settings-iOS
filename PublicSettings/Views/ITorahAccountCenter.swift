@@ -111,7 +111,7 @@ struct ITorahAccountCenter: View {
             }
 
             if accountStore.isSignedIn {
-                let otherSessions = accountStore.savedSessions.filter { $0.account.subject != accountStore.activeAccount?.subject }
+                let otherSessions = accountStore.otherSessions
                 if !otherSessions.isEmpty {
                     Section("Other Accounts") {
                         ForEach(otherSessions) { session in
