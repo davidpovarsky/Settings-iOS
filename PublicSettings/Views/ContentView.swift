@@ -1,3 +1,5 @@
+import iTorahAccountKit
+import iTorahAccountUI
 import iTorahConduitKit
 import SharedSettingsKit
 import SwiftUI
@@ -27,7 +29,7 @@ struct ContentView: View {
                     }
                     SettingsGroup(routes: [.general], selection: $selection)
                     SettingsGroup(routes: [.ai, .search, .tools], selection: $selection)
-                    SettingsGroup(routes: [.permissions, .security], selection: $selection)
+                    SettingsGroup(routes: [.mcp, .permissions, .security], selection: $selection)
                     SettingsGroup(routes: [.apps], selection: $selection)
                 } else {
                     if matchingRoutes.isEmpty {
@@ -71,6 +73,7 @@ struct SettingsDestination: View {
         case .ai: HanlinAIProvidersView()
         case .search: ProvidersView(category: .search)
         case .tools: ProvidersView(category: .tool)
+        case .mcp: ITorahMCPHubView(store: ITorahAccountStore.shared)
         case .permissions:
             ITorahDevicePermissionsView {
                 await pushSMCP.enablePushAndRegister()

@@ -316,3 +316,4 @@
 "Invalid SMCP server endpoint." = "כתובת שרת SMCP אינה תקינה.";
 "A valid SMCP job ID is required." = "נדרש מזהה בקשת SMCP תקין.";
 "Unexpected response from the SMCP server." = "התקבלה תשובה לא צפויה משרת ה-SMCP.";
+"MCP Connections" = "חיבורי MCP";

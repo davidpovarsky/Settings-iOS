@@ -24,7 +24,7 @@ struct DiagnosticPresentation: Identifiable {
 }
 
 enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
-    case itorahAccount, general, ai, search, tools, permissions, security, apps, accounts, diagnostics
+    case itorahAccount, general, ai, search, tools, mcp, permissions, security, apps, accounts, diagnostics
 
     var id: String { rawValue }
     var title: String {
@@ -34,6 +34,7 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
         case .ai: "AI Models & Providers"
         case .search: "Search Providers"
         case .tools: "Developer & Tools"
+        case .mcp: "MCP Connections"
         case .permissions: "Device Permissions"
         case .security: "Privacy & Security"
         case .apps: "Apps"
@@ -49,6 +50,7 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
         case .ai: "sparkles"
         case .search: "magnifyingglass"
         case .tools: "wrench.and.screwdriver.fill"
+        case .mcp: "point.3.connected.trianglepath.dotted"
         case .permissions: "hand.raised.app.fill"
         case .security: "hand.raised.fill"
         case .apps: "square.grid.2x2.fill"

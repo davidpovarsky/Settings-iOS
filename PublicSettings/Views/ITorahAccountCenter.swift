@@ -101,11 +101,6 @@ struct ITorahAccountCenter: View {
             }
 
             Section {
-                SLink("AI Agents & MCP", icon: "sparkles") {
-                    ITorahMCPHubView(store: accountStore)
-                }
-                .accessibilityIdentifier("itorah.account.mcpHub")
-
                 SLink("Your Devices", icon: "laptopcomputer.and.iphone") {
                     ITorahDevicesView()
                 }

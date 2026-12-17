@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     DEVELOPMENT_TEAM: NA6HPWARQ2
-    CURRENT_PROJECT_VERSION: "2115"
+    CURRENT_PROJECT_VERSION: "2116"
     MARKETING_VERSION: "1.1.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
@@ -31,7 +31,7 @@ packages:
     revision: 41f093dcb866ab4c88cce1eadfa58e0c176281e7
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: 032c4a252f98d7aa69c7ef7fd23f0ea9037ebd30
+    revision: 0dea152aab6b7cc924c265b50d000e5eb4606788
   iTorahConduitKit:
     url: https://github.com/davidpovarsky/iTorahConduitKit.git
     revision: 7677576cf5a793c8f42797835d09bd0f1b51d849

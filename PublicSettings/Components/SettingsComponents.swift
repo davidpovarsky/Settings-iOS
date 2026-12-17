@@ -122,7 +122,7 @@ struct IconView: View {
         if icon.contains("gearshape") || icon.contains("wrench") || icon.contains("hammer") {
             return [Color(red: 0.62, green: 0.64, blue: 0.68), Color(red: 0.48, green: 0.50, blue: 0.54)]
         }
-        if icon.contains("sparkles") {
+        if icon.contains("sparkles") || icon.contains("point.3.connected") {
             return [Color(red: 0.52, green: 0.36, blue: 0.98), Color(red: 0.30, green: 0.24, blue: 0.86)]
         }
         if icon.contains("magnifyingglass") || icon.contains("network") {

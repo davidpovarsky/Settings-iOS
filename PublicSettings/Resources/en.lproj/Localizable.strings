@@ -316,3 +316,4 @@
 "Invalid SMCP server endpoint." = "Invalid SMCP server endpoint.";
 "A valid SMCP job ID is required." = "A valid SMCP job ID is required.";
 "Unexpected response from the SMCP server." = "Unexpected response from the SMCP server.";
+"MCP Connections" = "MCP Connections";
