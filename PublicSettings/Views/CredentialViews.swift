@@ -30,10 +30,8 @@ struct ProviderDetailView: View {
                 }
             }
 
-            Section("About This Service") {
-                Text(LocalizedStringKey(provider.description))
-                    .foregroundStyle(.secondary)
-                if let helpURL = provider.helpURL, helpURL.scheme?.lowercased() == "https" {
+            if let helpURL = provider.helpURL, helpURL.scheme?.lowercased() == "https" {
+                Section {
                     Link(destination: helpURL) {
                         Label("Provider Documentation", systemImage: "arrow.up.right.square")
                     }
@@ -132,10 +130,6 @@ struct CredentialAccountView: View {
                     .accessibilityIdentifier("credential.endpoint")
             } header: {
                 Text(LocalizedStringKey(account.requiresEndpointConfirmation ? "Endpoint to Review" : "Approved Endpoint"))
-            } footer: {
-                Text(LocalizedStringKey(account.requiresEndpointConfirmation
-                     ? "This key was saved before endpoint binding was available. Review and approve its server before any app uses it."
-                     : "This credential is bound to this HTTPS origin. Changing the endpoint requires your explicit approval and authentication."))
             }
 
             Section {
@@ -265,8 +259,6 @@ struct LegacyEndpointApprovalView: View {
                 Label { LabeledContent("Service", value: provider.displayName) } icon: { ProviderBrandIconView(provider: provider) }
                 TextField("Account Name", text: $accountName)
                     .accessibilityIdentifier("legacy.accountName")
-            } footer: {
-                Text("Your existing key stays in the Keychain. It will be preserved while the approved server is recorded and verified.")
             }
             Section {
                 TextField("HTTPS Base URL", text: $endpoint)
@@ -281,8 +273,6 @@ struct LegacyEndpointApprovalView: View {
                 }
             } header: {
                 Text("Service Endpoint")
-            } footer: {
-                Text("Check the server where this existing key was issued. A suggested provider address is not approved until you confirm it.")
             }
         }
         .disabled(isSaving)
@@ -385,8 +375,6 @@ struct CredentialEditorView: View {
                     .accessibilityIdentifier("credential.secret")
             } header: {
                 Text("Account")
-            } footer: {
-                Text(LocalizedStringKey(account == nil ? "Choose a name that distinguishes this account, such as Personal or Work." : "Enter the new key to save this account. Existing keys are never filled into this form."))
             }
             Section {
                 TextField("HTTPS Base URL", text: $endpoint)
@@ -401,11 +389,6 @@ struct CredentialEditorView: View {
                 }
             } header: {
                 Text("Service Endpoint")
-            } footer: {
-                Text("Only approve an endpoint you trust. Apps may send this credential to the HTTPS origin shown here. Usernames, passwords, query parameters and fragments are not allowed in the URL.")
-            }
-            Section {} footer: {
-                Text("The key is stored in the shared Keychain. Account labels and endpoint choices are stored separately as preferences.")
             }
         }
         .disabled(isSaving)

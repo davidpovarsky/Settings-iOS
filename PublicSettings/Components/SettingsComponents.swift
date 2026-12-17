@@ -270,11 +270,6 @@ struct Placard: View {
             Text(LocalizedStringKey(title))
                 .font(.title2.bold())
                 .padding(.top, 19)
-                .padding(.bottom, -5)
-            Text(LocalizedStringKey(description))
-                .font(.headline)
-                .fontWeight(.regular)
-                .foregroundStyle(.secondary)
                 .padding(.bottom, 2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
