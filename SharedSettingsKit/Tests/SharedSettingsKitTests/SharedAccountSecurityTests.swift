@@ -239,6 +239,20 @@ final class SharedAccountSecurityTests: XCTestCase {
         XCTAssertThrowsError(try accounts.setDefaultAccount(CredentialReference(providerID: .openAI, accountID: "missing")))
     }
 
+    func testPinkhaRequiresCurrentSignedHostAndKeepsLegacyReceiptSeparate() throws {
+        let client = SharedAppClient(app: .pinkha, credentials: credentials, preferences: preferences)
+        let current = "io.anytype.app.NA6HPWARQ2"
+        for other in ["com.itorah.chavrusanotes", current + ".AnytypeShareExtension"] {
+            XCTAssertThrowsError(try client.connect(version: "fixture", actualBundleIdentifier: other))
+        }
+        XCTAssertTrue(try preferences.observedRegisteredApps().isEmpty)
+        let receipt = try client.connect(version: "fixture", actualBundleIdentifier: current)
+        XCTAssertEqual(receipt.bundleIdentifier, current)
+        XCTAssertNotNil(receipt.keychainVerifiedAt)
+        XCTAssertEqual(try preferences.observedRegisteredApps().map { $0.bundleIdentifier }, [current])
+        XCTAssertTrue(try backend.keys(accessGroup: "TEST.shared").isEmpty)
+    }
+
     func testAppCatalogUsesUniqueSigningIdentities() {
         let ids = AppDescriptor.allKnownApps.map(\.bundleIdentifier)
         XCTAssertEqual(Set(ids).count, ids.count)

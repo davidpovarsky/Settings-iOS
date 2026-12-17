@@ -40,7 +40,7 @@ public struct AppDescriptor: Identifiable, Hashable, Codable, Sendable {
     public static let pinkha = AppDescriptor(
         id: "pinkha",
         displayName: "Pinkha",
-        bundleIdentifier: "com.itorah.chavrusanotes",
+        bundleIdentifier: "io.anytype.app.NA6HPWARQ2",
         iconSymbol: "note.text",
         summary: "Torah notebook, inspector & study companion.",
         expectedProviders: [.openAI, .gemini, .anthropic]
