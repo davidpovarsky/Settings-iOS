@@ -34,7 +34,7 @@ packages:
     revision: 8cb4f240b6c0a7fce28a0277facf3f66cfa09d47
   iTorahConduitKit:
     url: https://github.com/davidpovarsky/iTorahConduitKit.git
-    revision: 7677576cf5a793c8f42797835d09bd0f1b51d849
+    revision: c0a2c361b87f9260a49f29bbb8fce4769a23571d
   HanlinPresentationSDK:
     path: ../../itorah08-hanlin-791ade46-20261216/Packages/HanlinPresentationSDK
 targets:

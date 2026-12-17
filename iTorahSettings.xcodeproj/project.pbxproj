@@ -1188,7 +1188,7 @@
 			repositoryURL = "https://github.com/davidpovarsky/iTorahConduitKit.git";
 			requirement = {
 				kind = revision;
-				revision = 7677576cf5a793c8f42797835d09bd0f1b51d849;
+				revision = c0a2c361b87f9260a49f29bbb8fce4769a23571d;
 			};
 		};
 		B64A1A75FBED14BFA92BA5A1 /* XCRemoteSwiftPackageReference "Bark" */ = {
