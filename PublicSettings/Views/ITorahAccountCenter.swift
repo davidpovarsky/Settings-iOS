@@ -154,9 +154,6 @@ struct ITorahAccountCenter: View {
             }
         }
         .accessibilityIdentifier("screen.itorahAccount")
-        .task {
-            await accountStore.refreshActiveProfile()
-        }
         .sheet(item: $nativeAuthMode) { mode in
             ITorahAuthView(store: accountStore, initialMode: mode) { _ in
                 Task {
@@ -289,7 +286,8 @@ struct ITorahAccountSecurityView: View {
                 }
             }
         }
-        .task {
+        .accessibilityIdentifier("screen.security")
+        .task(id: accountStore.activeAccount?.subject) {
             await accountStore.refreshProviders()
         }
         .confirmationDialog("Sign Out Other Devices", isPresented: $confirmRevoke, titleVisibility: .visible) {
@@ -363,7 +361,7 @@ private struct ITorahDevicesView: View {
         .refreshable {
             await accountStore.refreshDevices()
         }
-        .task {
+        .task(id: accountStore.activeAccount?.subject) {
             await accountStore.refreshDevices()
         }
     }

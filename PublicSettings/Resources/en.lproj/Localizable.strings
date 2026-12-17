@@ -107,7 +107,6 @@
 "Reveal, replace, delete and connection tests require device-owner authentication." = "Reveal, replace, delete and connection tests require device-owner authentication.";
 "Revealed API key" = "Revealed API key";
 "Revealed credentials and unsaved key fields are cleared when the app becomes inactive. Revealed keys also hide automatically after 30 seconds." = "Revealed credentials and unsaved key fields are cleared when the app becomes inactive. Revealed keys also hide automatically after 30 seconds.";
-"Save" = "Save";
 "Save Shared Defaults" = "Save Shared Defaults";
 "Saved" = "Saved";
 "Saving" = "Saving";

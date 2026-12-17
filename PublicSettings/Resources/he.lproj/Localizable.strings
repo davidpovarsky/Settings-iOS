@@ -107,7 +107,6 @@
 "Reveal, replace, delete and connection tests require device-owner authentication." = "הצגה, החלפה, מחיקה ובדיקות חיבור מחייבות אימות של בעל המכשיר.";
 "Revealed API key" = "מפתח API מוצג";
 "Revealed credentials and unsaved key fields are cleared when the app becomes inactive. Revealed keys also hide automatically after 30 seconds." = "פרטי גישה מוצגים ושדות מפתח שלא נשמרו מתנקים כשהאפליקציה אינה פעילה. מפתחות מוצגים מוסתרים אוטומטית גם לאחר 30 שניות.";
-"Save" = "שמירה";
 "Save Shared Defaults" = "שמירת ברירות המחדל המשותפות";
 "Saved" = "נשמר";
 "Saving" = "שומר";
