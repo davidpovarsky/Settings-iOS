@@ -59,6 +59,11 @@
 	<string>Allow iTorah Account to access your Reminders when you enable Reminders permission.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+		<string>INStartCallIntent</string>
+	</array>
 	<key>SharedAppGroup</key>
 	<string>group.com.itorah.shared</string>
 	<key>SharedKeychainAccessGroup</key>

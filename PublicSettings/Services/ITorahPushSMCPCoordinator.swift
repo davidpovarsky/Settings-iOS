@@ -1,3 +1,4 @@
+import BarkNotificationProcessors
 import BarkPushEngine
 import Foundation
 import iTorahAccountKit
@@ -175,6 +176,11 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     }
 
     func handleRemoteNotification(_ userInfo: [AnyHashable: Any]) async -> UIBackgroundFetchResult {
+        if let del = userInfo["delete"] as? String, del == "1",
+           let targetID = userInfo["id"] as? String, !targetID.isEmpty {
+            UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [targetID])
+            return .newData
+        }
         guard ITorahBridgeRelay.persistIncoming(from: userInfo) != nil else {
             return .noData
         }
@@ -275,10 +281,52 @@ final class ITorahAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificati
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        registerBarkNotificationCategories()
+        installBarkNotificationSounds()
         Task { @MainActor in
             ITorahPushSMCPCoordinator.shared.bootstrap()
         }
         return true
+    }
+
+    private func registerBarkNotificationCategories() {
+        let copyAction = UNNotificationAction(
+            identifier: "copy",
+            title: NSLocalizedString("Copy", comment: ""),
+            options: []
+        )
+        let muteAction = UNNotificationAction(
+            identifier: "mute",
+            title: NSLocalizedString("Mute Group for 1 Hour", comment: ""),
+            options: []
+        )
+        let category = UNNotificationCategory(
+            identifier: "myNotificationCategory",
+            actions: [copyAction, muteAction],
+            intentIdentifiers: [],
+            options: .customDismissAction
+        )
+        UNUserNotificationCenter.current().setNotificationCategories([category])
+    }
+
+    private func installBarkNotificationSounds() {
+        Task.detached(priority: .utility) {
+            BarkNotificationEngine.installBundledSoundsToSharedGroup(appGroupFallback: "group.com.itorah.shared")
+            guard let sharedSounds = BarkSharedGroup.containerURL(fallback: "group.com.itorah.shared")?
+                    .appendingPathComponent("Library/Sounds", isDirectory: true),
+                  let appLibrary = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first,
+                  let files = try? FileManager.default.contentsOfDirectory(at: sharedSounds, includingPropertiesForKeys: nil) else {
+                return
+            }
+            let appSounds = appLibrary.appendingPathComponent("Sounds", isDirectory: true)
+            try? FileManager.default.createDirectory(at: appSounds, withIntermediateDirectories: true)
+            for file in files where file.pathExtension.lowercased() == "caf" {
+                let dest = appSounds.appendingPathComponent(file.lastPathComponent)
+                if !FileManager.default.fileExists(atPath: dest.path) {
+                    try? FileManager.default.copyItem(at: file, to: dest)
+                }
+            }
+        }
     }
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -311,6 +359,51 @@ final class ITorahAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificati
         if let options = await iTorahBridge.shared.presentationOptions(for: notification) {
             return options
         }
-        return [.banner, .sound, .badge]
+        return [.banner, .list, .sound, .badge]
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        guard response.actionIdentifier != UNNotificationDismissActionIdentifier else { return }
+        let content = response.notification.request.content
+        let userInfo = content.userInfo
+
+        switch response.actionIdentifier {
+        case "copy":
+            if let copyText = userInfo["copy"] as? String, !copyText.isEmpty {
+                await MainActor.run { UIPasteboard.general.string = copyText }
+            } else {
+                var parts: [String] = []
+                if !content.title.isEmpty { parts.append(content.title) }
+                if !content.subtitle.isEmpty { parts.append(content.subtitle) }
+                if !content.body.isEmpty { parts.append(content.body) }
+                if let urlStr = userInfo["url"] as? String, !urlStr.isEmpty { parts.append(urlStr) }
+                let joined = parts.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+                if !joined.isEmpty {
+                    await MainActor.run { UIPasteboard.general.string = joined }
+                }
+            }
+            return
+        case "mute":
+            let group = content.threadIdentifier
+            BarkGroupMuteStore.mute(group: group, duration: 3600, appGroupFallback: "group.com.itorah.shared")
+            return
+        default:
+            break
+        }
+
+        if let action = userInfo["action"] as? String, action == "none" {
+            return
+        }
+        if let rawURL = userInfo["url"] as? String,
+           let targetURL = URL(string: rawURL.trimmingCharacters(in: .whitespacesAndNewlines)),
+           let scheme = targetURL.scheme?.lowercased(),
+           ["https", "http", "shortcuts", "itorahsettings"].contains(scheme) {
+            await MainActor.run {
+                UIApplication.shared.open(targetURL)
+            }
+        }
     }
 }
