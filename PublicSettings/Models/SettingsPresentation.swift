@@ -17,14 +17,8 @@ struct CredentialAccountSummary: Identifiable, Hashable {
     var requiresEndpointConfirmation = false
 }
 
-struct DiagnosticPresentation: Identifiable {
-    var id: String
-    var title: String
-    var value: String
-}
-
 enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
-    case itorahAccount, general, ai, search, tools, mcp, permissions, security, apps, accounts, diagnostics
+    case itorahAccount, general, ai, search, tools, mcp, permissions, security, apps, accounts
 
     var id: String { rawValue }
     var title: String {
@@ -39,7 +33,6 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
         case .security: "Privacy & Security"
         case .apps: "Apps"
         case .accounts: "Service Accounts & API Keys"
-        case .diagnostics: "Diagnostics"
         }
     }
 
@@ -55,7 +48,6 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
         case .security: "hand.raised.fill"
         case .apps: "square.grid.2x2.fill"
         case .accounts: "key.fill"
-        case .diagnostics: "stethoscope"
         }
     }
 }

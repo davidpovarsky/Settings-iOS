@@ -117,48 +117,8 @@ struct GeneralSettingsView: View {
             Section("About") {
                 LabeledContent("App") { Text("iTorah Account") }
                 LabeledContent("Version", value: version)
-                SLink("Diagnostics", icon: "stethoscope") { DiagnosticsView() }
             }
         }
         .accessibilityIdentifier("screen.general")
-    }
-}
-
-struct DiagnosticsView: View {
-    @EnvironmentObject private var model: SettingsModel
-    @EnvironmentObject private var pushSMCP: ITorahPushSMCPCoordinator
-
-    var body: some View {
-        CustomList(title: "Diagnostics", topPadding: true) {
-            Section {
-                ForEach(model.diagnostics) { diagnostic in
-                    LabeledContent {
-                        Text(LocalizedStringKey(diagnostic.value))
-                            .multilineTextAlignment(.trailing)
-                            .textSelection(.enabled)
-                    } label: {
-                        Text(LocalizedStringKey(diagnostic.title))
-                    }
-                }
-                LabeledContent("Push Status") {
-                    Text(LocalizedStringKey(pushSMCP.statusBadge))
-                }
-                Button("Refresh") { model.refresh() }
-                    .disabled(model.isRefreshing)
-            }
-            Section("App Identifiers") {
-                ForEach(model.apps) { app in
-                    LabeledContent {
-                        Text(app.bundleIdentifier)
-                            .font(.caption.monospaced())
-                            .textSelection(.enabled)
-                            .multilineTextAlignment(.trailing)
-                    } label: {
-                        Text(app.displayName)
-                    }
-                }
-            }
-        }
-        .accessibilityIdentifier("screen.diagnostics")
     }
 }

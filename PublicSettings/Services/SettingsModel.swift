@@ -11,7 +11,8 @@ final class SettingsModel: ObservableObject {
     @Published private(set) var isRefreshing = false
     @Published private(set) var defaultAIProviderID = ""
     @Published private(set) var defaultModelID = ""
-    @Published private(set) var diagnostics: [DiagnosticPresentation] = []
+    private(set) var sharedKeychainAvailable: Bool?
+    var appGroupAvailable: Bool { preferences.isAppGroupAccessible }
     @Published private var accountCache: [ProviderIdentifier: [CredentialAccountSummary]] = [:]
     @Published private var providerErrors: [ProviderIdentifier: String] = [:]
     private var registrations: [AppRegistration] = []
@@ -50,7 +51,6 @@ final class SettingsModel: ObservableObject {
         accountCache = [:]
         providerErrors = [:]
         var keychainAvailable = false
-        var keychainFailure: String?
         do {
             _ = try credentials.containsCredential(for: ProviderIdentifier(rawValue: "diagnostics.permission-probe"))
             if !verifiedThisLaunch, preferences.isAppGroupAccessible {
@@ -63,8 +63,7 @@ final class SettingsModel: ObservableObject {
             }
             keychainAvailable = true
         } catch {
-            // Details are safe SDK messages, never Keychain item values.
-            keychainFailure = error.localizedDescription
+            keychainAvailable = false
         }
         let available = preferences.isAppGroupAccessible && keychainAvailable
         storage = .init(isAvailable: available,
@@ -96,16 +95,7 @@ final class SettingsModel: ObservableObject {
         }
         defaultAIProviderID = preferences.defaultAIProvider.rawValue
         defaultModelID = preferences.defaultAIModel
-        diagnostics = [
-            .init(id: "container", title: "App Group", value: preferences.isAppGroupAccessible ? "Available" : "Unavailable"),
-            .init(id: "keychain", title: "Shared Keychain", value: keychainAvailable ? "Available" : "Unavailable"),
-            .init(id: "group", title: "App Group Identifier", value: SharedPreferencesStore.defaultAppGroupName),
-            .init(id: "version", title: "Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""),
-            .init(id: "build", title: "Build", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""),
-        ]
-        if let keychainFailure {
-            diagnostics.append(.init(id: "keychain-error", title: "Keychain", value: keychainFailure))
-        }
+        sharedKeychainAvailable = keychainAvailable
     }
 
     func accounts(for provider: ProviderIdentifier) -> [CredentialAccountSummary] { accountCache[provider] ?? [] }

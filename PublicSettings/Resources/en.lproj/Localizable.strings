@@ -58,8 +58,6 @@
 "Deleting removes this saved account for every app that uses the shared group. It does not revoke the key or sign you out of the provider's website." = "Deleting removes this saved account for every app that uses the shared group. It does not revoke the key or sign you out of the provider's website.";
 "Developer & Tools" = "Developer & Tools";
 "Device Passcode" = "Device Passcode";
-"Diagnostics" = "Diagnostics";
-"Diagnostics show configuration and access results only. API keys, tokens and account passwords are never included." = "Diagnostics show configuration and access results only. API keys, tokens and account passwords are never included.";
 "Edit Account" = "Edit Account";
 "Endpoint Approval Message" = "Your credential may be sent to:\n%@";
 "Endpoint Approval Required" = "Endpoint Approval Required";
