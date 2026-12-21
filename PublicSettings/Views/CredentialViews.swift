@@ -16,7 +16,7 @@ struct ProviderDetailView: View {
             if provider.id != .appleMaps {
                 Section("Accounts") {
                     ForEach(accounts) { account in
-                        SLink(account.displayName, icon: "key.fill", status: account.requiresEndpointConfirmation ? "Endpoint Approval Required" : account.isDefault ? "Default" : "") {
+                        SLink(account.displayName, iconSpec: SettingsUICatalog.Icons.apiKey, status: account.requiresEndpointConfirmation ? "Endpoint Approval Required" : account.isDefault ? "Default" : "") {
                             CredentialAccountView(provider: provider, initialAccount: account)
                         }
                         .accessibilityIdentifier("account.\(account.id)")
@@ -48,7 +48,7 @@ struct ProviderDetailView: View {
                                     Text(LocalizedStringKey(model.appStatus(app)))
                                         .foregroundStyle(.placeholder)
                                 } label: {
-                                    Text(app.displayName)
+                                    Text(app.localizedDisplayName)
                                 }
                             } icon: {
                                 AppBrandIconView(app: app)
@@ -144,7 +144,7 @@ struct CredentialAccountView: View {
                 .disabled(account.requiresEndpointConfirmation)
                 .accessibilityIdentifier("credential.test")
                 if account.isDefault && !account.requiresEndpointConfirmation {
-                    SLabel("Default Account", icon: "checkmark.circle.fill", status: "Selected")
+                    SLabel("Default Account", iconSpec: SettingsUICatalog.Icons.defaultAccount, status: "Selected")
                 } else {
                     Button("Use as Default Account") {
                         perform {

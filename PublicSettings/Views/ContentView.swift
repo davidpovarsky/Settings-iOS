@@ -12,7 +12,7 @@ struct ContentView: View {
 
     private var matchingRoutes: [SettingsRoute] {
         SettingsRoute.allCases.filter {
-            NSLocalizedString($0.title, comment: "Settings route").localizedStandardContains(searchText)
+            $0.matchesSearch(searchText)
         }
     }
 
@@ -39,9 +39,9 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle(sizeClass == .compact ? String(localized: "Settings") : "")
+            .navigationTitle(sizeClass == .compact ? SettingsUICatalog.Brand.settingsTitle : "")
             .toolbar(removing: .sidebarToggle)
-            .searchable(text: $searchText, prompt: Text("Search Settings"))
+            .searchable(text: $searchText, prompt: Text(SettingsUICatalog.Copy.searchSettingsPrompt.localized))
             .refreshable { model.refresh() }
         } detail: {
             NavigationStack {
@@ -88,9 +88,9 @@ struct AccountsView: View {
     }
 
     var body: some View {
-        CustomList(title: "Service Accounts & API Keys", topPadding: true) {
+        CustomList(title: SettingsUICatalog.routeMeta(for: .accounts).title.localized, topPadding: true) {
             Section {
-                SLabel("Shared Storage", icon: "key.fill", status: model.storage.title)
+                SLabel("Shared Storage", iconSpec: SettingsUICatalog.Icons.sharedStorage, status: model.storage.title)
             }
             if !configuredProviders.isEmpty {
                 Section("Your Accounts") {
@@ -100,9 +100,9 @@ struct AccountsView: View {
                 }
             }
             Section("Add an Account") {
-                SLink("AI Models & Providers", icon: "sparkles") { HanlinAIProvidersView() }
-                SLink("Search Providers", icon: "magnifyingglass") { ProvidersView(category: .search) }
-                SLink("Developer & Tools", icon: "wrench.and.screwdriver.fill") { ProvidersView(category: .tool) }
+                SLink(SettingsUICatalog.routeMeta(for: .ai).title.localized, iconSpec: SettingsUICatalog.Icons.aiModels) { HanlinAIProvidersView() }
+                SLink(SettingsUICatalog.routeMeta(for: .search).title.localized, iconSpec: SettingsUICatalog.Icons.searchProviders) { ProvidersView(category: .search) }
+                SLink(SettingsUICatalog.routeMeta(for: .tools).title.localized, iconSpec: SettingsUICatalog.Icons.developerTools) { ProvidersView(category: .tool) }
             }
         }
         .accessibilityIdentifier("screen.accounts")

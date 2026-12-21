@@ -25,50 +25,57 @@ public struct AppDescriptor: Identifiable, Hashable, Codable, Sendable {
         self.expectedProviders = expectedProviders
     }
 
-    public static let hanlin = AppDescriptor(
-        id: "hanlin",
-        displayName: "Hanlin / ChavrusaChat",
-        bundleIdentifier: "com.itorah.chavrusachat",
-        iconSymbol: "bubble.left.and.bubble.right.fill",
-        summary: "Universal AI Torah study partner & agent assistant.",
-        expectedProviders: [
-            .openAI, .gemini, .anthropic, .deepSeek, .zhipuAI, .qwen, .siliconCloud,
-            .tavily, .bochaAI, .gitHub, .appleMaps, .amap
-        ]
-    )
+    /// Localized display name resolved from `ITorahBrandCatalog` (falls back to `displayName`).
+    public var localizedDisplayName: String {
+        ITorahBrandCatalog.app(id: id)?.name.localized ?? displayName
+    }
 
-    public static let pinkha = AppDescriptor(
-        id: "pinkha",
-        displayName: "Pinkha",
-        bundleIdentifier: "io.anytype.app.NA6HPWARQ2",
-        iconSymbol: "note.text",
-        summary: "Torah notebook, inspector & study companion.",
-        expectedProviders: [.openAI, .gemini, .anthropic]
-    )
+    /// Localized summary resolved from `ITorahBrandCatalog` (falls back to `summary`).
+    public var localizedSummary: String {
+        ITorahBrandCatalog.app(id: id)?.summary.localized ?? summary
+    }
+
+    /// Matches user search across English name, Hebrew name, legacy IDs, and summary.
+    public func matchesSearch(_ query: String) -> Bool {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return true }
+        if displayName.localizedStandardContains(trimmed) || summary.localizedStandardContains(trimmed) {
+            return true
+        }
+        if let entry = ITorahBrandCatalog.app(id: id) {
+            if entry.name.matchesSearch(trimmed) || entry.summary.matchesSearch(trimmed) {
+                return true
+            }
+            if entry.legacyIDs.contains(where: { $0.localizedStandardContains(trimmed) }) {
+                return true
+            }
+        }
+        return false
+    }
+
+    public static let hanlin = ITorahBrandCatalog.hanlinApp.makeDescriptor()
+
+    public static let pinkha = ITorahBrandCatalog.pinkhaApp.makeDescriptor()
 
     public static let chavrusaText = AppDescriptor(
         id: "chavrusatext",
-        displayName: "ChavrusaText",
-        bundleIdentifier: "com.davidpovarsky.chavrusatext",
-        iconSymbol: "character.book.closed.fill",
-        summary: "Smart text study & library viewer.",
-        expectedProviders: [.openAI, .gemini]
+        displayName: ITorahBrandCatalog.maayanotApp.name.en,
+        bundleIdentifier: ITorahBrandCatalog.maayanotApp.bundleIdentifier,
+        iconSymbol: ITorahBrandCatalog.maayanotApp.fallbackSymbol,
+        summary: ITorahBrandCatalog.maayanotApp.summary.en,
+        expectedProviders: ITorahBrandCatalog.maayanotApp.expectedProviders
     )
 
-    public static let maktabah = AppDescriptor(
-        id: "maktabah",
-        displayName: "Maktabah",
-        bundleIdentifier: "com.davidpovarsky.chavrusatext",
-        iconSymbol: "books.vertical.fill",
-        summary: "Offline Otzaria & Sefaria Jewish library database.",
-        expectedProviders: [.openAI, .tavily]
-    )
+    public static let maktabah = ITorahBrandCatalog.maayanotApp.makeDescriptor()
 
-    /// ChavrusaText is the historical name of this bundle, not a second signed app.
-    /// A future separate app needs its own verified identifier before registration.
-    public static let allKnownApps: [AppDescriptor] = [
-        .hanlin,
-        .pinkha,
-        .maktabah
-    ]
+    public static let zmanim = ITorahBrandCatalog.zmanimApp.makeDescriptor()
+
+    public static let nivKeyboard = ITorahBrandCatalog.nivKeyboardApp.makeDescriptor()
+
+    public static let hanlinMiniApps = ITorahBrandCatalog.hanlinMiniAppsApp.makeDescriptor()
+
+    /// All apps enabled in `ITorahBrandCatalog` (each entry has a unique signing bundle identifier).
+    public static var allKnownApps: [AppDescriptor] {
+        ITorahBrandCatalog.visibleApps.map { $0.makeDescriptor() }
+    }
 }

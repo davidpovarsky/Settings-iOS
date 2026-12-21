@@ -20,6 +20,7 @@ struct CustomList<Content: View>: View {
 struct SLink<Destination: View>: View {
     var title: String
     var icon: String
+    var iconSpec: SettingsIconSpec?
     var subtitle: String
     var status: String
     var badgeCount: Int
@@ -35,6 +36,24 @@ struct SLink<Destination: View>: View {
     ) {
         self.title = title
         self.icon = icon
+        self.iconSpec = nil
+        self.subtitle = subtitle
+        self.status = status
+        self.badgeCount = badgeCount
+        self.destinationBuilder = destination
+    }
+
+    init(
+        _ title: String,
+        iconSpec: SettingsIconSpec,
+        subtitle: String = "",
+        status: String = "",
+        badgeCount: Int = 0,
+        @ViewBuilder destination: @escaping () -> Destination
+    ) {
+        self.title = title
+        self.icon = iconSpec.symbol
+        self.iconSpec = iconSpec
         self.subtitle = subtitle
         self.status = status
         self.badgeCount = badgeCount
@@ -54,7 +73,11 @@ struct SLink<Destination: View>: View {
                     if !subtitle.isEmpty { Text(LocalizedStringKey(subtitle)) }
                 }
             } icon: {
-                if !icon.isEmpty { IconView(icon) }
+                if let iconSpec {
+                    IconView(spec: iconSpec)
+                } else if !icon.isEmpty {
+                    IconView(icon)
+                }
             }
             .badge(badgeCount)
             .badgeProminence(.increased)
@@ -65,6 +88,7 @@ struct SLink<Destination: View>: View {
 struct SLabel: View {
     var title: String
     var icon: String
+    var iconSpec: SettingsIconSpec?
     var status: String
     var badgeCount: Int
     var selected: Bool
@@ -72,6 +96,16 @@ struct SLabel: View {
     init(_ title: String, icon: String = "", status: String = "", badgeCount: Int = 0, selected: Bool = false) {
         self.title = title
         self.icon = icon
+        self.iconSpec = nil
+        self.status = status
+        self.badgeCount = badgeCount
+        self.selected = selected
+    }
+
+    init(_ title: String, iconSpec: SettingsIconSpec, status: String = "", badgeCount: Int = 0, selected: Bool = false) {
+        self.title = title
+        self.icon = iconSpec.symbol
+        self.iconSpec = iconSpec
         self.status = status
         self.badgeCount = badgeCount
         self.selected = selected
@@ -89,7 +123,11 @@ struct SLabel: View {
                 Text(LocalizedStringKey(title))
             }
         } icon: {
-            if !icon.isEmpty { IconView(icon) }
+            if let iconSpec {
+                IconView(spec: iconSpec)
+            } else if !icon.isEmpty {
+                IconView(icon)
+            }
         }
         .badge(badgeCount)
         .badgeProminence(.increased)
@@ -97,69 +135,40 @@ struct SLabel: View {
 }
 
 /// Clean, flat Apple iOS Settings / Scripting-style squircle icon badge for generic
-/// Settings navigation rows (delegates to `ITorahSystemIconBadge` for a single unified
-/// badge style across Settings-iOS and iTorahAccountUI).
+/// Settings navigation rows (delegates to `ITorahSystemIconBadge` and `SettingsUICatalog`).
 struct IconView: View {
     let icon: String
+    let explicitColor: ITorahSystemBadgeColor?
     var size: CGFloat = 28
 
     init(_ icon: String = "", size: CGFloat = 28) {
         self.icon = icon
+        self.explicitColor = nil
+        self.size = size
+    }
+
+    init(spec: SettingsIconSpec, size: CGFloat = 28) {
+        self.icon = spec.symbol
+        self.explicitColor = spec.color
         self.size = size
     }
 
     var body: some View {
         if !icon.isEmpty {
-            ITorahSystemIconBadge(icon, color: badgeColor, size: size)
+            let resolved = explicitColor ?? SettingsUICatalog.badgeColor(forSymbol: icon)
+            ITorahSystemIconBadge(icon, color: resolved.swiftUIColor, size: size)
         }
-    }
-
-    private var badgeColor: Color {
-        if icon.contains("gearshape") || icon.contains("wrench") || icon.contains("hammer") {
-            return Color(uiColor: .systemGray)
-        }
-        if icon.contains("sparkles") || icon.contains("point.3.connected") {
-            return Color(uiColor: .systemIndigo)
-        }
-        if icon.contains("magnifyingglass") || icon.contains("network") {
-            return Color(uiColor: .systemCyan)
-        }
-        if icon.contains("hand.raised") {
-            return Color(uiColor: .systemBlue)
-        }
-        if icon.contains("square.grid") {
-            return Color(uiColor: .systemPurple)
-        }
-        if icon.contains("lock") || icon.contains("shield") || icon.contains("checkmark.circle") {
-            return Color(uiColor: .systemGreen)
-        }
-        if icon.contains("key") || icon.contains("person.badge.key") {
-            return Color(uiColor: .systemIndigo)
-        }
-        if icon.contains("note") || icon.contains("slider") || icon.contains("sun") {
-            return Color(uiColor: .systemOrange)
-        }
-        if icon.contains("bell") {
-            return Color(uiColor: .systemRed)
-        }
-        if icon.contains("person") || icon.contains("stethoscope") {
-            return Color(uiColor: .systemBlue)
-        }
-        if icon.contains("ipad") || icon.contains("iphone") || icon.contains("laptop") || icon.contains("externaldrive") {
-            return Color(uiColor: .systemTeal)
-        }
-        return Color(uiColor: .systemBlue)
     }
 }
 
-/// Real official brand icon for any AI, Search, or Developer/Tool provider using bundled HanlinAssets (Light + Dark).
+/// Real official brand icon for any AI, Search, or Developer/Tool provider resolved via `SettingsUICatalog`.
 struct ProviderBrandIconView: View {
     let provider: ProviderDescriptor
     var size: CGFloat = 29
     @Environment(\.colorScheme) private var colorScheme
 
     private var assetName: String? {
-        HanlinAIProvidersView.iconAsset(for: provider.id, darkMode: colorScheme == .dark)
+        SettingsUICatalog.Assets.providerAssetName(for: provider.id, darkMode: colorScheme == .dark)
     }
 
     var body: some View {
@@ -180,44 +189,50 @@ struct ProviderBrandIconView: View {
             )
             .environment(\.layoutDirection, .leftToRight)
             .accessibilityHidden(true)
+        } else if let entry = ITorahBrandCatalog.provider(id: provider.id) {
+            IconView(spec: SettingsIconSpec(entry.fallbackSymbol, color: entry.fallbackColor), size: size)
         } else {
             IconView(provider.symbolName, size: size)
         }
     }
 }
 
-/// Real AppIcon artwork for iTorah family apps (Hanlin, Pinkha, Maktabah).
+/// Real AppIcon artwork or flat system badge for any iTorah family app resolved via `ITorahBrandCatalog`.
 struct AppBrandIconView: View {
     let app: AppDescriptor
     var size: CGFloat = 30
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        Group {
-            switch app.id {
-            case "hanlin":
-                Image(hanlinAsset: "hanlin")
-                    .resizable()
-                    .scaledToFill()
-            case "pinkha":
-                Image("AppIconPinkha")
-                    .resizable()
-                    .scaledToFill()
-            case "maktabah", "chavrusatext":
-                Image("AppIconMaktabah")
-                    .resizable()
-                    .scaledToFill()
-            default:
-                IconView(app.iconSymbol, size: size)
-            }
+        switch SettingsUICatalog.Assets.appIcon(for: app) {
+        case .hanlinAsset(let light, let dark):
+            let name = colorScheme == .dark ? (dark ?? light) : light
+            Image(hanlinAsset: name)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.23, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
+                        .stroke(Color.primary.opacity(0.10), lineWidth: 0.5)
+                )
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityHidden(true)
+        case .appAsset(let assetName):
+            Image(assetName)
+                .resizable()
+                .scaledToFill()
+                .frame(width: size, height: size)
+                .clipShape(RoundedRectangle(cornerRadius: size * 0.23, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
+                        .stroke(Color.primary.opacity(0.10), lineWidth: 0.5)
+                )
+                .environment(\.layoutDirection, .leftToRight)
+                .accessibilityHidden(true)
+        case .systemBadge(let symbol, let color):
+            IconView(spec: SettingsIconSpec(symbol, color: color), size: size)
         }
-        .frame(width: size, height: size)
-        .clipShape(RoundedRectangle(cornerRadius: size * 0.23, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: size * 0.23, style: .continuous)
-                .stroke(Color.primary.opacity(0.10), lineWidth: 0.5)
-        )
-        .environment(\.layoutDirection, .leftToRight)
-        .accessibilityHidden(true)
     }
 }
 
@@ -297,7 +312,7 @@ struct SettingsGroup: View {
         Section {
             ForEach(routes) { route in
                 NavigationLink(value: route) {
-                    SLabel(route.title, icon: route.symbol, selected: selection == route)
+                    SLabel(route.title, iconSpec: route.iconSpec, selected: selection == route)
                 }
                 .foregroundStyle(.primary)
                 .padding(.vertical, sizeClass == .compact && !dynamicTypeSize.isAccessibilitySize ? -5 : 0)

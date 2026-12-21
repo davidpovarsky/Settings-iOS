@@ -9,16 +9,16 @@ struct AppsView: View {
 
     private var filteredApps: [AppDescriptor] {
         model.apps.filter {
-            searchText.isEmpty || $0.displayName.localizedStandardContains(searchText)
-        }.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
+            $0.matchesSearch(searchText)
+        }.sorted { $0.localizedDisplayName.localizedStandardCompare($1.localizedDisplayName) == .orderedAscending }
     }
 
     private var groupedApps: [String: [AppDescriptor]] {
-        Dictionary(grouping: filteredApps) { String($0.displayName.prefix(1)).uppercased() }
+        Dictionary(grouping: filteredApps) { String($0.localizedDisplayName.prefix(1)).uppercased() }
     }
 
     var body: some View {
-        CustomList(title: "Apps", topPadding: true) {
+        CustomList(title: SettingsUICatalog.routeMeta(for: .apps).title.localized, topPadding: true) {
             if filteredApps.isEmpty {
                 ContentUnavailableView.search(text: searchText)
                     .listRowBackground(Color.clear)
@@ -34,7 +34,15 @@ struct AppsView: View {
                                     Text(LocalizedStringKey(model.appStatus(app)))
                                         .foregroundStyle(.placeholder)
                                 } label: {
-                                    Text(app.displayName)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(app.localizedDisplayName)
+                                        if !app.localizedSummary.isEmpty {
+                                            Text(app.localizedSummary)
+                                                .font(.caption)
+                                                .foregroundStyle(.secondary)
+                                                .lineLimit(1)
+                                        }
+                                    }
                                 }
                             } icon: {
                                 AppBrandIconView(app: app)
@@ -46,7 +54,7 @@ struct AppsView: View {
                 .sectionIndexLabel(letter)
             }
         }
-        .searchable(text: $searchText, placement: UIDevice.current.userInterfaceIdiom == .phone ? .automatic : .toolbar, prompt: Text("Search Apps"))
+        .searchable(text: $searchText, placement: UIDevice.current.userInterfaceIdiom == .phone ? .automatic : .toolbar, prompt: Text(SettingsUICatalog.Copy.searchAppsPrompt.localized))
         .scrollIndicators(.hidden)
         .accessibilityIdentifier("screen.apps")
     }
@@ -61,9 +69,22 @@ struct AppDetailView: View {
     }
 
     var body: some View {
-        CustomList(title: app.displayName, topPadding: true) {
+        CustomList(title: app.localizedDisplayName, topPadding: true) {
             Section {
-                SLabel("Connection", icon: "network", status: model.appStatus(app))
+                HStack(spacing: 14) {
+                    AppBrandIconView(app: app, size: 42)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(app.localizedDisplayName)
+                            .font(.headline)
+                        if !app.localizedSummary.isEmpty {
+                            Text(app.localizedSummary)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .padding(.vertical, 2)
+                SLabel("Connection", iconSpec: SettingsUICatalog.Icons.connection, status: model.appStatus(app))
                 if let lastSeen = model.appLastSeen(app) {
                     LabeledContent("Last Seen") {
                         Text(lastSeen, format: .dateTime.day().month().year().hour().minute())
@@ -91,7 +112,7 @@ struct AppDetailView: View {
                 }
             }
             Section {
-                SLink("AI Models & Providers", icon: "sparkles") { HanlinAIProvidersView() }
+                SLink(SettingsUICatalog.routeMeta(for: .ai).title.localized, iconSpec: SettingsUICatalog.Icons.aiModels) { HanlinAIProvidersView() }
             }
         }
         .accessibilityIdentifier("screen.app.\(app.id)")
@@ -110,17 +131,17 @@ struct GeneralSettingsView: View {
     }
 
     var body: some View {
-        CustomList(title: "General", topPadding: true) {
+        CustomList(title: SettingsUICatalog.routeMeta(for: .general).title.localized, topPadding: true) {
             Section {
                 Button {
                     if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                 } label: {
-                    Label("Open App Settings", systemImage: "gearshape")
+                    Label(SettingsUICatalog.Copy.openSystemSettings.localized, systemImage: "gearshape")
                 }
                 .accessibilityIdentifier("settings.openSystem")
             }
-            Section("About") {
-                LabeledContent("App") { Text("iTorah Account") }
+            Section(SettingsUICatalog.Copy.aboutApp.localized) {
+                LabeledContent("App") { Text(SettingsUICatalog.Brand.appName) }
                 LabeledContent("Version", value: version)
                     .accessibilityIdentifier("settings.version")
             }
@@ -128,7 +149,7 @@ struct GeneralSettingsView: View {
                 Button {
                     showingSupportReport = true
                 } label: {
-                    Label("Share a support report", systemImage: "square.and.arrow.up")
+                    Label(SettingsUICatalog.Copy.shareSupportReport.localized, systemImage: "square.and.arrow.up")
                 }
                 .accessibilityIdentifier("settings.supportReport")
             }

@@ -105,23 +105,7 @@ struct HanlinAIProvidersView: View {
     }
 
     static func iconAsset(for id: ProviderIdentifier, darkMode: Bool = false) -> String? {
-        switch id {
-        case .openAI: return darkMode ? "openai_dark" : "openai"
-        case .anthropic: return "claude"
-        case .gemini: return "google"
-        case .deepSeek: return "deepseek"
-        case .zhipuAI, .zhipuSearch: return darkMode ? "zhipuai_dark" : "zhipuai"
-        case .qwen: return "qwen"
-        case .siliconCloud: return "siliconflow"
-        case .ollama: return darkMode ? "lm_studio_dark" : "lm_studio"
-        case .tavily: return "tavily"
-        case .bochaAI: return "bochaai"
-        case .braveSearch: return "brave"
-        case .gitHub: return darkMode ? "github_dark" : "github"
-        case .appleMaps: return "applemap"
-        case .amap: return "amap"
-        default: return nil
-        }
+        SettingsUICatalog.Assets.providerAssetName(for: id, darkMode: darkMode)
     }
 
     static func normalizeBaseURL(_ raw: String) -> String {
@@ -265,7 +249,7 @@ private struct HanlinProviderModelsHostView: View {
             autoProbeCapabilities: $autoProbe,
             discoveredModels: discovered,
             addedModels: added,
-            providerIcon: HanlinAIProvidersView.iconAsset(for: provider.id, darkMode: colorScheme == .dark) ?? "defaultIcon",
+            providerIcon: HanlinAIProvidersView.iconAsset(for: provider.id, darkMode: colorScheme == .dark) ?? SettingsUICatalog.Brand.fallbackProviderIconAsset,
             isLoading: isLoading,
             willProbeOnAdd: false,
             refresh: { await fetchModels() },

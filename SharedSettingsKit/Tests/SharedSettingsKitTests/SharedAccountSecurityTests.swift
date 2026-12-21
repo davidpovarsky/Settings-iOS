@@ -256,6 +256,16 @@ final class SharedAccountSecurityTests: XCTestCase {
     func testAppCatalogUsesUniqueSigningIdentities() {
         let ids = AppDescriptor.allKnownApps.map(\.bundleIdentifier)
         XCTAssertEqual(Set(ids).count, ids.count)
+        let allIDs = ITorahBrandCatalog.allApps.map(\.bundleIdentifier)
+        XCTAssertEqual(Set(allIDs).count, allIDs.count)
+        XCTAssertEqual(ITorahBrandCatalog.maayanotApp.name.localized(for: "he"), "מעיינות")
+        XCTAssertEqual(ITorahBrandCatalog.maayanotApp.name.localized(for: "en"), "Maayanot")
+        XCTAssertEqual(ITorahBrandCatalog.hanlinApp.name.localized(for: "en"), "Hanlin AI")
+        XCTAssertEqual(ITorahBrandCatalog.pinkhaApp.name.localized(for: "en"), "Pinkha Notes")
+        XCTAssertEqual(ITorahBrandCatalog.pinkhaApp.name.localized(for: "he"), "פנקחא")
+        XCTAssertTrue(AppDescriptor.maktabah.matchesSearch("מעיינות"))
+        XCTAssertTrue(AppDescriptor.maktabah.matchesSearch("Maayanot"))
+        XCTAssertTrue(AppDescriptor.maktabah.matchesSearch("maktabah"))
     }
 
     func testSecretMaskerHandlesUntrustedLengthArguments() {

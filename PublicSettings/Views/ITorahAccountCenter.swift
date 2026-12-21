@@ -16,13 +16,13 @@ struct ITorahAccountSectionLabel: View {
             VStack(alignment: .leading, spacing: 3) {
                 if let account = accountStore.activeAccount {
                     Text(account.displayName).font(.title3.bold())
-                    Text("iTorah Account")
+                    Text(SettingsUICatalog.Brand.appName)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 } else {
-                    Text("iTorah Account").font(.title3.bold())
-                    Text("Sign In to iTorah")
+                    Text(SettingsUICatalog.Brand.appName).font(.title3.bold())
+                    Text(SettingsUICatalog.Copy.signInToAccount.localized)
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -39,7 +39,7 @@ struct ITorahAccountCenter: View {
     @State private var nativeAuthMode: ITorahAuthMode?
 
     var body: some View {
-        CustomList(title: "iTorah Account", topPadding: true) {
+        CustomList(title: SettingsUICatalog.Brand.appName, topPadding: true) {
             Section {
                 VStack(spacing: 10) {
                     ITorahAccountAvatar(
@@ -69,30 +69,30 @@ struct ITorahAccountCenter: View {
                     Button {
                         nativeAuthMode = .signUp
                     } label: {
-                        SLabel("Create iTorah Account", icon: "person.badge.plus")
+                        SLabel(SettingsUICatalog.Copy.createAccount.localized, iconSpec: SettingsUICatalog.Icons.createAccount)
                     }
                     .accessibilityIdentifier("itorah.account.create")
                     Button {
                         nativeAuthMode = .signIn
                     } label: {
-                        SLabel("Sign In to iTorah", icon: "person.crop.circle")
+                        SLabel(SettingsUICatalog.Copy.signInToAccount.localized, iconSpec: SettingsUICatalog.Icons.signIn)
                     }
                     .accessibilityIdentifier("itorah.account.signin")
                 }
             }
 
             Section("Account") {
-                SLink("Personal Information", icon: "person.text.rectangle") {
+                SLink(SettingsUICatalog.Copy.personalInformation.localized, iconSpec: SettingsUICatalog.Icons.personalInfo) {
                     ITorahPersonalInfoView()
                 }
                 .accessibilityIdentifier("itorah.account.personal")
 
-                SLink("Sign-In & Security", icon: "lock.shield") {
+                SLink(SettingsUICatalog.Copy.signInAndSecurity.localized, iconSpec: SettingsUICatalog.Icons.signInSecurity) {
                     ITorahAccountSecurityView()
                 }
                 .accessibilityIdentifier("itorah.account.security")
 
-                SLink("Connected Accounts & Services", icon: "person.badge.key.fill") {
+                SLink(SettingsUICatalog.Copy.connectedServices.localized, iconSpec: SettingsUICatalog.Icons.connectedServices) {
                     ITorahConnectedServicesView(store: accountStore) {
                         SettingsDestination(route: .permissions)
                     }
@@ -101,12 +101,12 @@ struct ITorahAccountCenter: View {
             }
 
             Section {
-                SLink("Your Devices", icon: "laptopcomputer.and.iphone") {
+                SLink(SettingsUICatalog.Copy.yourDevices.localized, iconSpec: SettingsUICatalog.Icons.yourDevices) {
                     ITorahDevicesView()
                 }
                 .accessibilityIdentifier("itorah.account.devices")
 
-                SLink("Service Accounts & API Keys", icon: "key.fill") {
+                SLink(SettingsUICatalog.Copy.serviceAccounts.localized, iconSpec: SettingsUICatalog.Icons.serviceAccounts) {
                     AccountsView()
                 }
                 .accessibilityIdentifier("itorah.account.providerAccounts")
@@ -143,7 +143,7 @@ struct ITorahAccountCenter: View {
                     Button {
                         nativeAuthMode = .signIn
                     } label: {
-                        SLabel("Add Another Account", icon: "person.badge.plus")
+                        SLabel(SettingsUICatalog.Copy.addAnotherAccount.localized, iconSpec: SettingsUICatalog.Icons.addAnotherAccount)
                     }
                     .accessibilityIdentifier("itorah.account.addAnother")
                     Button(role: .destructive) {
@@ -290,7 +290,7 @@ struct ITorahAccountSecurityView: View {
     var body: some View {
         CustomList(title: "Sign-In & Security", topPadding: true) {
             Section {
-                SLabel("Authentication", icon: "lock.fill", status: model.biometricName)
+                SLabel("Authentication", iconSpec: SettingsUICatalog.Icons.authentication, status: model.biometricName)
             }
 
             if !connectedIdentities.isEmpty {
@@ -367,7 +367,7 @@ private struct ITorahDevicesView: View {
     @ObservedObject private var accountStore = ITorahAccountStore.shared
 
     var body: some View {
-        CustomList(title: "Your Devices", topPadding: true) {
+        CustomList(title: SettingsUICatalog.Copy.yourDevices.localized, topPadding: true) {
             if !accountStore.isSignedIn {
                 Section {
                     Text("Not Connected").foregroundStyle(.secondary)
@@ -375,7 +375,7 @@ private struct ITorahDevicesView: View {
             } else if accountStore.devices.isEmpty {
                 Section {
                     HStack(spacing: 12) {
-                        IconView(UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone")
+                        IconView(spec: SettingsUICatalog.Icons.currentDeviceIcon)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(UIDevice.current.name)
                                 .font(.body)
@@ -389,7 +389,7 @@ private struct ITorahDevicesView: View {
                 Section {
                     ForEach(accountStore.devices) { device in
                         HStack(spacing: 12) {
-                            IconView(iconName(for: device.name))
+                            IconView(spec: SettingsUICatalog.Icons.deviceIcon(for: device.name))
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(device.name)
                                     .font(.body)
@@ -416,12 +416,5 @@ private struct ITorahDevicesView: View {
         .task(id: accountStore.activeAccount?.subject) {
             await accountStore.refreshDevices()
         }
-    }
-
-    private func iconName(for name: String) -> String {
-        let lower = name.lowercased()
-        if lower.contains("ipad") { return "ipad" }
-        if lower.contains("mac") { return "laptopcomputer" }
-        return "iphone"
     }
 }

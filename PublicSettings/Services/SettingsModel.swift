@@ -46,7 +46,7 @@ final class SettingsModel: ObservableObject {
         providers = registry.allProviders().filter { $0.id != .appleAccount }
             .sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
         apps = AppDescriptor.allKnownApps.sorted {
-            $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending
+            $0.localizedDisplayName.localizedStandardCompare($1.localizedDisplayName) == .orderedAscending
         }
         accountCache = [:]
         providerErrors = [:]
@@ -54,9 +54,10 @@ final class SettingsModel: ObservableObject {
         do {
             _ = try credentials.containsCredential(for: ProviderIdentifier(rawValue: "diagnostics.permission-probe"))
             if !verifiedThisLaunch, preferences.isAppGroupAccessible {
-                let descriptor = AppDescriptor(id: "settings", displayName: "iTorah Account",
-                    bundleIdentifier: "com.itorah.settings", iconSymbol: "gearshape.fill",
-                    summary: "Shared account settings", expectedProviders: providers.map(\.id))
+                let host = ITorahBrandCatalog.hostApp
+                let descriptor = AppDescriptor(id: host.id, displayName: host.displayName.en,
+                    bundleIdentifier: host.bundleIdentifier, iconSymbol: host.systemSymbol,
+                    summary: host.tagline.en, expectedProviders: providers.map(\.id))
                 _ = try SharedAppClient(app: descriptor, credentials: credentials, preferences: preferences)
                     .connect(version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 verifiedThisLaunch = true

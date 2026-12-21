@@ -21,33 +21,24 @@ enum SettingsRoute: String, CaseIterable, Identifiable, Hashable {
     case itorahAccount, general, ai, search, tools, mcp, permissions, security, apps, accounts
 
     var id: String { rawValue }
+
+    var meta: SettingsUICatalog.RouteMeta {
+        SettingsUICatalog.routeMeta(for: self)
+    }
+
     var title: String {
-        switch self {
-        case .itorahAccount: "iTorah Account"
-        case .general: "General"
-        case .ai: "AI Models & Providers"
-        case .search: "Search Providers"
-        case .tools: "Developer & Tools"
-        case .mcp: "MCP Connections"
-        case .permissions: "Device Permissions"
-        case .security: "Privacy & Security"
-        case .apps: "Apps"
-        case .accounts: "Service Accounts & API Keys"
-        }
+        meta.title.localized
+    }
+
+    var iconSpec: SettingsIconSpec {
+        meta.icon
     }
 
     var symbol: String {
-        switch self {
-        case .itorahAccount: "person.crop.circle.fill"
-        case .general: "gearshape.fill"
-        case .ai: "sparkles"
-        case .search: "magnifyingglass"
-        case .tools: "wrench.and.screwdriver.fill"
-        case .mcp: "point.3.connected.trianglepath.dotted"
-        case .permissions: "hand.raised.app.fill"
-        case .security: "hand.raised.fill"
-        case .apps: "square.grid.2x2.fill"
-        case .accounts: "key.fill"
-        }
+        meta.icon.symbol
+    }
+
+    func matchesSearch(_ query: String) -> Bool {
+        meta.title.matchesSearch(query)
     }
 }
