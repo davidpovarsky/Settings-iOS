@@ -1,4 +1,5 @@
 import HanlinLocalization
+import iTorahAccountUI
 import SharedSettingsKit
 import SwiftUI
 
@@ -95,67 +96,59 @@ struct SLabel: View {
     }
 }
 
-/// Authentic iOS 18/26 vertical-gradient squircle icon tile for Settings navigation rows.
+/// Clean, flat Apple iOS Settings / Scripting-style squircle icon badge for generic
+/// Settings navigation rows (delegates to `ITorahSystemIconBadge` for a single unified
+/// badge style across Settings-iOS and iTorahAccountUI).
 struct IconView: View {
     let icon: String
-    init(_ icon: String = "") { self.icon = icon }
+    var size: CGFloat = 28
+
+    init(_ icon: String = "", size: CGFloat = 28) {
+        self.icon = icon
+        self.size = size
+    }
 
     var body: some View {
         if !icon.isEmpty {
-            Image(systemName: icon)
-                .font(.system(size: 15.5, weight: .semibold))
-                .foregroundStyle(.white)
-                .frame(width: 29, height: 29)
-                .background(
-                    LinearGradient(
-                        colors: gradientColors,
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 6.8, style: .continuous))
-                .accessibilityHidden(true)
+            ITorahSystemIconBadge(icon, color: badgeColor, size: size)
         }
     }
 
-    private var gradientColors: [Color] {
+    private var badgeColor: Color {
         if icon.contains("gearshape") || icon.contains("wrench") || icon.contains("hammer") {
-            return [Color(red: 0.62, green: 0.64, blue: 0.68), Color(red: 0.48, green: 0.50, blue: 0.54)]
+            return Color(uiColor: .systemGray)
         }
         if icon.contains("sparkles") || icon.contains("point.3.connected") {
-            return [Color(red: 0.52, green: 0.36, blue: 0.98), Color(red: 0.30, green: 0.24, blue: 0.86)]
+            return Color(uiColor: .systemIndigo)
         }
         if icon.contains("magnifyingglass") || icon.contains("network") {
-            return [Color(red: 0.16, green: 0.78, blue: 0.84), Color(red: 0.05, green: 0.56, blue: 0.76)]
-        }
-        if icon.contains("hand.raised.app") {
-            return [Color(red: 0.10, green: 0.60, blue: 1.00), Color(red: 0.00, green: 0.44, blue: 0.94)]
+            return Color(uiColor: .systemCyan)
         }
         if icon.contains("hand.raised") {
-            return [Color(red: 0.08, green: 0.48, blue: 0.98), Color(red: 0.02, green: 0.32, blue: 0.82)]
+            return Color(uiColor: .systemBlue)
         }
         if icon.contains("square.grid") {
-            return [Color(red: 0.28, green: 0.54, blue: 1.00), Color(red: 0.38, green: 0.30, blue: 0.94)]
+            return Color(uiColor: .systemPurple)
         }
-        if icon.contains("lock") || icon.contains("shield") {
-            return [Color(red: 0.22, green: 0.82, blue: 0.44), Color(red: 0.12, green: 0.66, blue: 0.32)]
+        if icon.contains("lock") || icon.contains("shield") || icon.contains("checkmark.circle") {
+            return Color(uiColor: .systemGreen)
         }
         if icon.contains("key") || icon.contains("person.badge.key") {
-            return [Color(red: 0.42, green: 0.46, blue: 0.96), Color(red: 0.28, green: 0.32, blue: 0.84)]
+            return Color(uiColor: .systemIndigo)
         }
         if icon.contains("note") || icon.contains("slider") || icon.contains("sun") {
-            return [Color(red: 1.00, green: 0.64, blue: 0.14), Color(red: 0.96, green: 0.44, blue: 0.08)]
+            return Color(uiColor: .systemOrange)
         }
         if icon.contains("bell") {
-            return [Color(red: 1.00, green: 0.31, blue: 0.26), Color(red: 0.92, green: 0.16, blue: 0.14)]
+            return Color(uiColor: .systemRed)
         }
         if icon.contains("person") || icon.contains("stethoscope") {
-            return [Color(red: 0.38, green: 0.42, blue: 0.96), Color(red: 0.26, green: 0.28, blue: 0.84)]
+            return Color(uiColor: .systemBlue)
         }
         if icon.contains("ipad") || icon.contains("iphone") || icon.contains("laptop") || icon.contains("externaldrive") {
-            return [Color(red: 0.26, green: 0.62, blue: 1.00), Color(red: 0.10, green: 0.44, blue: 0.92)]
+            return Color(uiColor: .systemTeal)
         }
-        return [Color(red: 0.12, green: 0.58, blue: 1.00), Color(red: 0.00, green: 0.44, blue: 0.92)]
+        return Color(uiColor: .systemBlue)
     }
 }
 
@@ -188,7 +181,7 @@ struct ProviderBrandIconView: View {
             .environment(\.layoutDirection, .leftToRight)
             .accessibilityHidden(true)
         } else {
-            IconView(provider.symbolName)
+            IconView(provider.symbolName, size: size)
         }
     }
 }
@@ -214,7 +207,7 @@ struct AppBrandIconView: View {
                     .resizable()
                     .scaledToFill()
             default:
-                IconView(app.iconSymbol)
+                IconView(app.iconSymbol, size: size)
             }
         }
         .frame(width: size, height: size)
@@ -263,13 +256,12 @@ struct Placard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            IconView(icon)
-                .scaleEffect(2)
-                .padding([.top, .leading], 15)
+            IconView(icon, size: 56)
+                .padding(.top, 4)
                 .accessibilityHidden(true)
             Text(LocalizedStringKey(title))
                 .font(.title2.bold())
-                .padding(.top, 19)
+                .padding(.top, 4)
                 .padding(.bottom, 2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

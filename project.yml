@@ -34,7 +34,7 @@ packages:
     revision: 54a3ce5e574029f5a87e704fce7c6a0e540779a1
   iTorahAccountKit:
     url: https://github.com/davidpovarsky/iTorahAccountKit.git
-    revision: e8a7e8e937a627b96bf0e70bb903e897dc2a540e
+    revision: eb34a00a20d4844283599cd01697fec7ea120fdd
   iTorahConduitKit:
     url: https://github.com/davidpovarsky/iTorahConduitKit.git
     revision: c0a2c361b87f9260a49f29bbb8fce4769a23571d
@@ -51,7 +51,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings
         PRODUCT_NAME: iTorahSettings
-        ACCOUNT_KIT_REVISION: e8a7e8e937a627b96bf0e70bb903e897dc2a540e
+        ACCOUNT_KIT_REVISION: eb34a00a20d4844283599cd01697fec7ea120fdd
         DIAGNOSTICS_REVISION: a35cf269a8c29601d70a7d738ddd2ad73db29ae7
         INFOPLIST_FILE: PublicSettings/Info.plist
         GENERATE_INFOPLIST_FILE: NO
