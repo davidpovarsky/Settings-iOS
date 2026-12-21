@@ -1,11 +1,11 @@
-# Settings-iOS · מפת תיקיות מימוש חיה (main)
+# Settings-iOS · מפת תיקיות מימוש חיה (upstream-sync/Settings-iOS-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `main` · גרסה `1f5be85ccd` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/Settings-iOS-20261222` · גרסה `177af3d123` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
 | `Preferences/Views/Apps` | 17 | מסכים וממשק | `Preferences/Views/Apps/AppStoreView.swift` |
-| `Preferences/Views/Main` | 13 | מסכים וממשק | `Preferences/Views/Main/AccessibilityView.swift` |
+| `Preferences/Views/Main` | 14 | מסכים וממשק | `Preferences/Views/Main/AccessibilityView.swift` |
 | `Preferences/Views/Main/General` | 13 | מסכים וממשק | `Preferences/Views/Main/General/AboutView.swift` |
 | `Preferences/Templates` | 12 | מימוש · מסכים וממשק | `Preferences/Templates/AppPermissionsView.swift` |
 | `Preferences/Services/WallpaperPrivate` | 8 | מודלים וחוזים · שירותים וליבה | `Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift` |
@@ -16,6 +16,7 @@
 | `Preferences/Views/Attention/Screen Time` | 6 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/AlwaysAllowedView.swift` |
 | `Preferences/Components/UIKit` | 5 | מסכים וממשק | `Preferences/Components/UIKit/AKProximityAuthViewController.swift` |
 | `Preferences/Components/UIKit/OnBoardingKit` | 5 | מסכים וממשק | `Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift` |
+| `Preferences/Views` | 5 | מסכים וממשק | `Preferences/Views/AppsView.swift` |
 | `Preferences/Views/Attention/Notifications` | 5 | מסכים וממשק | `Preferences/Views/Attention/Notifications/AnnounceNotificationsView.swift` |
 | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions` | 5 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AllowedAppsView.swift` |
 | `Preferences/Views/Radios` | 5 | מסכים וממשק | `Preferences/Views/Radios/BatteryView.swift` |
@@ -23,18 +24,17 @@
 | `SharedSettingsKit/Sources/SharedSettingsKit/Models` | 5 | מודלים וחוזים | `SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift` |
 | `SharedSettingsKit/Sources/SharedSettingsKit/Storage` | 5 | מימוש · שירותים וליבה | `SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift` |
 | `Preferences/Components` | 4 | מסכים וממשק | `Preferences/Components/MGHelper.swift` |
-| `Preferences/Views` | 4 | מסכים וממשק | `Preferences/Views/AppsView.swift` |
 | `Preferences/Views/Apple Account/Sheets` | 4 | מסכים וממשק | `Preferences/Views/Apple Account/Sheets/AppleAccountLoginView.swift` |
 | `Preferences/Views/Attention` | 4 | מסכים וממשק | `Preferences/Views/Attention/FocusView.swift` |
 | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions` | 4 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/AppRestrictionsView.swift` |
 | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services` | 4 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/AppClipsView.swift` |
 | `Preferences/Views/Attention/Screen Time/Sheets` | 3 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Sheets/AppWebsiteActivitySheetView.swift` |
+| `Preferences/Views/Developer/Debug` | 3 | מסכים וממשק | `Preferences/Views/Developer/Debug/DebugOverridesView.swift` |
 | `Preferences/Views/Layout` | 3 | מסכים וממשק | `Preferences/Views/Layout/AppleAccountSection.swift` |
 | `Preferences/Views/Radios/Network/Network Detail` | 3 | מסכים וממשק | `Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift` |
 | `Preferences/Views/Security` | 3 | מסכים וממשק | `Preferences/Views/Security/BiometricPasscodeView.swift` |
 | `Preferences` | 2 | מימוש · מסכים וממשק | `Preferences/ContentView.swift` |
 | `Preferences/Services` | 2 | שירותים וליבה | `Preferences/Services/BiometricSecurityService.swift` |
-| `Preferences/Views/Developer/Debug` | 2 | מסכים וממשק | `Preferences/Views/Developer/Debug/DebugSearchView.swift` |
 | `Preferences/Views/Main/General/About` | 2 | מסכים וממשק | `Preferences/Views/Main/General/About/NameView.swift` |
 | `Preferences/Views/Main/Siri` | 2 | מסכים וממשק | `Preferences/Views/Main/Siri/SiriLanguageView.swift` |
 | `Preferences/Views/Radios/Network` | 2 | מסכים וממשק | `Preferences/Views/Radios/Network/NetworkDetailView.swift` |
