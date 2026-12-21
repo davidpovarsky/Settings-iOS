@@ -12,6 +12,8 @@ $(SRCROOT)/PublicSettings/BrandAssets.xcassets/AppIcon.appiconset
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets/AppIcon.appiconset/AppIcon.png
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets/AppIcon.appiconset/Contents.json
 $(SRCROOT)/PublicSettings/BrandAssets.xcassets/Contents.json
+$(SRCROOT)/PublicSettings/Catalog
+$(SRCROOT)/PublicSettings/Catalog/SettingsUICatalog.swift
 $(SRCROOT)/PublicSettings/Components
 $(SRCROOT)/PublicSettings/Components/SettingsComponents.swift
 $(SRCROOT)/PublicSettings/Info.plist
@@ -46,6 +48,8 @@ $(SRCROOT)/PublicSettings/Views/ITorahAccountCenter.swift
 $(SRCROOT)/PublicSettings/iTorahSettings.entitlements
 $(SRCROOT)/SharedSettingsKit/Sources
 $(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit
+$(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit/Catalog
+$(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit/Catalog/ITorahBrandCatalog.swift
 $(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics
 $(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift
 $(SRCROOT)/SharedSettingsKit/Sources/SharedSettingsKit/Migration
