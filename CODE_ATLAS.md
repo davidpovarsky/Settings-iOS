@@ -1,5 +1,49 @@
 # Settings · הגדרות Apple
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/Settings-iOS` · **ענף:** `main` · **בסיס מסונכרן:** `1f5be85ccd8c` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `257` · **תיקיות קוד:** `53`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .github/  (3)
+  .gitignore
+  AGENTS.md
+  Assets/  (4)
+  CLAUDE.md
+  CODE_ATLAS.md
+  EVIDENCE_ARCHIVE.md
+  PROJECT_BOARD.md
+  Preferences/  (214)
+  Preferences.xcodeproj/  (4)
+  README.md
+  SettingsTests/  (2)
+  SettingsTests.xctestplan
+  SettingsTopLevelPanesRenderTests/  (2)
+  SharedSettingsKit/  (17)
+  scripts/  (1)
+  utilities/  (2)
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 163 | `Preferences/Components/MGHelper.swift` · `Preferences/Components/Preferences-Bridging-Header.h` |
+| משאבים ונכסים | 33 | `.gitignore` · `Assets/iOS26Dark.png` |
+| מימוש | 20 | `Preferences/Extensions/StringExtensions.swift` · `Preferences/Extensions/UIDeviceExtensions.swift` |
+| שירותים וליבה | 13 | `Preferences/Services/BiometricSecurityService.swift` · `Preferences/Services/ProviderValidationService.swift` |
+| בנייה וכלים | 10 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/live-activity-bridge.yml` |
+| מודלים וחוזים | 7 | `Preferences/Models/PrimarySettingsListModel.swift` · `Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift` |
+| תיעוד | 6 | `AGENTS.md` · `CLAUDE.md` |
+| בדיקות | 5 | `SettingsTests/SettingsTests.swift` · `SettingsTests/WallpaperPrivateTests.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.

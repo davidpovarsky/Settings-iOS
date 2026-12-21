@@ -1,0 +1,59 @@
+# Settings-iOS · מפת תיקיות מימוש חיה (main)
+
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `main` · גרסה `1f5be85ccd` · סונכרן `2026-12-21`
+
+| תיקייה | קובצי קוד | תחומים | דוגמה |
+|---|---:|---|---|
+| `Preferences/Views/Apps` | 17 | מסכים וממשק | `Preferences/Views/Apps/AppStoreView.swift` |
+| `Preferences/Views/Main` | 13 | מסכים וממשק | `Preferences/Views/Main/AccessibilityView.swift` |
+| `Preferences/Views/Main/General` | 13 | מסכים וממשק | `Preferences/Views/Main/General/AboutView.swift` |
+| `Preferences/Templates` | 12 | מימוש · מסכים וממשק | `Preferences/Templates/AppPermissionsView.swift` |
+| `Preferences/Services/WallpaperPrivate` | 8 | מודלים וחוזים · שירותים וליבה | `Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift` |
+| `Preferences/Views/Developer` | 8 | מסכים וממשק | `Preferences/Views/Developer/AccessoryDeveloperView.swift` |
+| `Preferences/Views/Hub` | 7 | מסכים וממשק | `Preferences/Views/Hub/AIProvidersView.swift` |
+| `Preferences/Views/Main/Camera` | 7 | מסכים וממשק | `Preferences/Views/Main/Camera/CameraControlView.swift` |
+| `Preferences/Extensions` | 6 | מימוש · מסכים וממשק | `Preferences/Extensions/StringExtensions.swift` |
+| `Preferences/Views/Attention/Screen Time` | 6 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/AlwaysAllowedView.swift` |
+| `Preferences/Components/UIKit` | 5 | מסכים וממשק | `Preferences/Components/UIKit/AKProximityAuthViewController.swift` |
+| `Preferences/Components/UIKit/OnBoardingKit` | 5 | מסכים וממשק | `Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift` |
+| `Preferences/Views/Attention/Notifications` | 5 | מסכים וממשק | `Preferences/Views/Attention/Notifications/AnnounceNotificationsView.swift` |
+| `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions` | 5 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AllowedAppsView.swift` |
+| `Preferences/Views/Radios` | 5 | מסכים וממשק | `Preferences/Views/Radios/BatteryView.swift` |
+| `Preferences/Views/Security/Privacy & Security` | 5 | מסכים וממשק | `Preferences/Views/Security/Privacy & Security/AppleAdvertisingView.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Models` | 5 | מודלים וחוזים | `SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Storage` | 5 | מימוש · שירותים וליבה | `SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift` |
+| `Preferences/Components` | 4 | מסכים וממשק | `Preferences/Components/MGHelper.swift` |
+| `Preferences/Views` | 4 | מסכים וממשק | `Preferences/Views/AppsView.swift` |
+| `Preferences/Views/Apple Account/Sheets` | 4 | מסכים וממשק | `Preferences/Views/Apple Account/Sheets/AppleAccountLoginView.swift` |
+| `Preferences/Views/Attention` | 4 | מסכים וממשק | `Preferences/Views/Attention/FocusView.swift` |
+| `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions` | 4 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/AppRestrictionsView.swift` |
+| `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services` | 4 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/AppClipsView.swift` |
+| `Preferences/Views/Attention/Screen Time/Sheets` | 3 | מסכים וממשק | `Preferences/Views/Attention/Screen Time/Sheets/AppWebsiteActivitySheetView.swift` |
+| `Preferences/Views/Layout` | 3 | מסכים וממשק | `Preferences/Views/Layout/AppleAccountSection.swift` |
+| `Preferences/Views/Radios/Network/Network Detail` | 3 | מסכים וממשק | `Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift` |
+| `Preferences/Views/Security` | 3 | מסכים וממשק | `Preferences/Views/Security/BiometricPasscodeView.swift` |
+| `Preferences` | 2 | מימוש · מסכים וממשק | `Preferences/ContentView.swift` |
+| `Preferences/Services` | 2 | שירותים וליבה | `Preferences/Services/BiometricSecurityService.swift` |
+| `Preferences/Views/Developer/Debug` | 2 | מסכים וממשק | `Preferences/Views/Developer/Debug/DebugSearchView.swift` |
+| `Preferences/Views/Main/General/About` | 2 | מסכים וממשק | `Preferences/Views/Main/General/About/NameView.swift` |
+| `Preferences/Views/Main/Siri` | 2 | מסכים וממשק | `Preferences/Views/Main/Siri/SiriLanguageView.swift` |
+| `Preferences/Views/Radios/Network` | 2 | מסכים וממשק | `Preferences/Views/Radios/Network/NetworkDetailView.swift` |
+| `Preferences/Views/Services` | 2 | מסכים וממשק | `Preferences/Views/Services/GameCenterView.swift` |
+| `SettingsTests` | 2 | בדיקות | `SettingsTests/SettingsTests.swift` |
+| `SettingsTopLevelPanesRenderTests` | 2 | בדיקות | `SettingsTopLevelPanesRenderTests/SettingsTestsLaunchTests.swift` |
+| `utilities/scripts` | 2 | מימוש | `utilities/scripts/mint-settings-profile.py` |
+| `Preferences/Models` | 1 | מודלים וחוזים | `Preferences/Models/PrimarySettingsListModel.swift` |
+| `Preferences/Views/Apple Account` | 1 | מסכים וממשק | `Preferences/Views/Apple Account/AppleAccountView.swift` |
+| `Preferences/Views/Main/General/Software Update` | 1 | מסכים וממשק | `Preferences/Views/Main/General/Software Update/AutomaticUpdateView.swift` |
+| `Preferences/Views/Main/Siri/Language` | 1 | מסכים וממשק | `Preferences/Views/Main/Siri/Language/EnglishIndiaView.swift` |
+| `Preferences/Views/Main/Wallpaper` | 1 | מסכים וממשק | `Preferences/Views/Main/Wallpaper/CustomWallpapersView.swift` |
+| `Preferences/Views/Radios/Network/Other Network` | 1 | מסכים וממשק | `Preferences/Views/Radios/Network/Other Network/SecurityView.swift` |
+| `Preferences/Views/Security/Privacy & Security/Health` | 1 | מסכים וממשק | `Preferences/Views/Security/Privacy & Security/Health/HeadphoneAudioLevelsView.swift` |
+| `SharedSettingsKit` | 1 | בנייה וכלים | `SharedSettingsKit/Package.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit` | 1 | מימוש | `SharedSettingsKit/Sources/SharedSettingsKit/SharedSettingsKit.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics` | 1 | שירותים וליבה | `SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Migration` | 1 | מימוש | `SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Registry` | 1 | שירותים וליבה | `SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift` |
+| `SharedSettingsKit/Sources/SharedSettingsKit/Security` | 1 | מימוש | `SharedSettingsKit/Sources/SharedSettingsKit/Security/SecretMasker.swift` |
+| `SharedSettingsKit/Tests/SharedSettingsKitTests` | 1 | בדיקות | `SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift` |
+| `scripts` | 1 | מימוש | `scripts/validate-project-board.sh` |
