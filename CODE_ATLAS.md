@@ -1,5 +1,60 @@
 # Settings · הגדרות Apple
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`feat/clean-apple-icons-20261221`)
+
+- **מאגר:** `davidpovarsky/Settings-iOS` · **ענף:** `feat/clean-apple-icons-20261221` · **בסיס מסונכרן:** `e069c7e2dd48` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `332` · **תיקיות קוד:** `69`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (feat/clean-apple-icons-20261221)
+
+```text
+  .github/  (3)
+  .gitignore
+  AGENTS.md
+  Assets/  (4)
+  CLAUDE.md
+  CODE_ATLAS.md
+  EVIDENCE_ARCHIVE.md
+  Examples/  (2)
+  Integrations/  (5)
+  PROJECT_BOARD.md
+  Package.swift
+  Preferences/  (218)
+  Preferences.xcodeproj/  (4)
+  PublicSettings/  (31)
+  PublicSettingsTests/  (3)
+  PublicSettingsUITests/  (1)
+  README.md
+  SettingsTests/  (2)
+  SettingsTests.xctestplan
+  SettingsTopLevelPanesRenderTests/  (2)
+  SharedSettingsKit/  (26)
+  docs/  (5)
+  iTorahSettings.xcodeproj/  (4)
+  iTorahSettingsNotificationService/  (3)
+  iTorahSettingsWidgets/  (3)
+  project.yml
+  scripts/  (4)
+  utilities/  (2)
+```
+
+### התפלגות נתיבים (feat/clean-apple-icons-20261221)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 173 | `Preferences/Components/MGHelper.swift` · `Preferences/Components/Preferences-Bridging-Header.h` |
+| משאבים ונכסים | 48 | `.gitignore` · `Assets/iOS26Dark.png` |
+| מימוש | 31 | `Examples/SharingPeer/SharingPeerApp.swift` · `Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift` |
+| בנייה וכלים | 24 | `.github/workflows/evidence-hygiene-guard.yml` · `.github/workflows/live-activity-bridge.yml` |
+| שירותים וליבה | 19 | `Preferences/Services/BiometricSecurityService.swift` · `Preferences/Services/ProviderValidationService.swift` |
+| בדיקות | 14 | `Integrations/ITorahSharedAccountAdapter/Tests/ITorahSharedAccountAdapterTests/SharedAccountAdapterTests.swift` · `PublicSettingsTests/ITorahSMCPReliabilityTests.swift` |
+| תיעוד | 12 | `AGENTS.md` · `CLAUDE.md` |
+| מודלים וחוזים | 11 | `Preferences/Models/PrimarySettingsListModel.swift` · `Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
