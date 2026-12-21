@@ -1,0 +1,332 @@
+path	size	category
+.github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
+.github/workflows/live-activity-bridge.yml	1261	בנייה וכלים
+.github/workflows/testflight.yml	17961	בנייה וכלים
+.gitignore	802	משאבים ונכסים
+AGENTS.md	3565	תיעוד
+Assets/iOS26Dark.png	2235884	משאבים ונכסים
+Assets/iOS26Light.png	2265514	משאבים ונכסים
+Assets/iPadOS26Dark.png	2302199	משאבים ונכסים
+Assets/iPadOS26Light.png	2327409	משאבים ונכסים
+CLAUDE.md	2247	תיעוד
+CODE_ATLAS.md	13113	תיעוד
+EVIDENCE_ARCHIVE.md	1869	תיעוד
+Examples/SharingPeer/Info.plist	1177	בנייה וכלים
+Examples/SharingPeer/SharingPeerApp.swift	2403	מימוש
+Integrations/ITorahSharedAccountAdapter/Package.swift	602	בנייה וכלים
+Integrations/ITorahSharedAccountAdapter/README.md	2607	תיעוד
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	6571	מימוש
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/SharedAccountSelection.swift	2282	מימוש
+Integrations/ITorahSharedAccountAdapter/Tests/ITorahSharedAccountAdapterTests/SharedAccountAdapterTests.swift	17003	בדיקות
+PROJECT_BOARD.md	3128	תיעוד
+Package.swift	1332	בנייה וכלים
+Preferences.xcodeproj/project.pbxproj	127030	בנייה וכלים
+Preferences.xcodeproj/project.xcworkspace/contents.xcworkspacedata	205	משאבים ונכסים
+Preferences.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist	238	בנייה וכלים
+Preferences.xcodeproj/xcshareddata/xcschemes/SettingsLab.xcscheme	5046	בנייה וכלים
+Preferences/Assets.xcassets/AccentColor.colorset/Contents.json	123	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png	17961	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@1x-ipad.png	839	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x-ipad.png	2218	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x.png	2218	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-20@3x.png	3844	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@1x-ipad.png	1556	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x-ipad.png	3690	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x.png	3690	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-29@3x.png	6177	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@1x-ipad.png	2218	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x-ipad.png	5554	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x.png	5554	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-40@3x.png	8992	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-60@2x.png	8992	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-60@3x.png	14623	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-76@1x.png	5171	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-76@2x.png	11786	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/AppIcon-83.5@2x.png	13070	משאבים ונכסים
+Preferences/Assets.xcassets/AppIcon.appiconset/Contents.json	2395	משאבים ונכסים
+Preferences/Assets.xcassets/Contents.json	63	משאבים ונכסים
+Preferences/Components/MGHelper.swift	2995	מסכים וממשק
+Preferences/Components/Preferences-Bridging-Header.h	44	מסכים וממשק
+Preferences/Components/SettingsLogger.swift	1393	מסכים וממשק
+Preferences/Components/UIApplicationShortcutIconHelper.m	1636	מסכים וממשק
+Preferences/Components/UIKit/AKProximityAuthViewController.swift	2806	מסכים וממשק
+Preferences/Components/UIKit/HLPHelpViewController.swift	1131	מסכים וממשק
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	1867	מסכים וממשק
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	2619	מסכים וממשק
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacyLinkView.swift	1316	מסכים וממשק
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacySplashController.swift	2527	מסכים וממשק
+Preferences/Components/UIKit/OnBoardingKit/OBWelcomeController.swift	1766	מסכים וממשק
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	4013	מסכים וממשק
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	1540	מסכים וממשק
+Preferences/Components/UIKit/UIKitRepresentables.swift	4443	מסכים וממשק
+Preferences/ContentView.swift	8893	מסכים וממשק
+Preferences/Extensions/StringExtensions.swift	1009	מימוש
+Preferences/Extensions/UIDeviceExtensions.swift	12255	מימוש
+Preferences/Extensions/UIImageExtensions.swift	1635	מימוש
+Preferences/Extensions/UIViewControllerExtensions.swift	198	מסכים וממשק
+Preferences/Extensions/UIWindowExtensions.swift	288	מימוש
+Preferences/Extensions/ViewExtensions.swift	588	מסכים וממשק
+Preferences/Info.plist	938	בנייה וכלים
+Preferences/Lab.entitlements	179	בנייה וכלים
+Preferences/Models/PrimarySettingsListModel.swift	17278	מודלים וחוזים
+Preferences/Preferences.entitlements	425	בנייה וכלים
+Preferences/PreferencesApp.swift	4640	מימוש
+Preferences/Preview Content/Preview Assets.xcassets/Contents.json	63	מסכים וממשק
+Preferences/PrivacyInfo.xcprivacy	598	משאבים ונכסים
+Preferences/Resources/Localizable.xcstrings	1058528	משאבים ונכסים
+Preferences/Resources/Wallpapers/.gitkeep	89	משאבים ונכסים
+Preferences/Services/BiometricSecurityService.swift	2722	שירותים וליבה
+Preferences/Services/ProviderValidationService.swift	7286	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift	4569	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	10727	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	28137	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	10387	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperPrivateCapabilities.swift	7146	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	13224	שירותים וליבה
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	15318	מודלים וחוזים
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	9601	שירותים וליבה
+Preferences/SettingsApp.icon/Assets/2.low.cog.svg	20081	משאבים ונכסים
+Preferences/SettingsApp.icon/Assets/3.top.cog.svg	20217	משאבים ונכסים
+Preferences/SettingsApp.icon/icon.json	2323	משאבים ונכסים
+Preferences/Templates/AppPermissionsView.swift	4300	מסכים וממשק
+Preferences/Templates/ControllerBridgeView.swift	1612	מסכים וממשק
+Preferences/Templates/CustomList.swift	1011	מימוש
+Preferences/Templates/IconToggle.swift	1444	מימוש
+Preferences/Templates/IconView.swift	2534	מסכים וממשק
+Preferences/Templates/PermissionsView.swift	8577	מסכים וממשק
+Preferences/Templates/Placard.swift	3368	מימוש
+Preferences/Templates/SLabel.swift	2163	מימוש
+Preferences/Templates/SLink.swift	3211	מימוש
+Preferences/Templates/SearchDetailView.swift	1612	מסכים וממשק
+Preferences/Templates/SelectOptionList.swift	3464	מימוש
+Preferences/Templates/SiriDetailView.swift	3035	מסכים וממשק
+Preferences/Views/Apple Account/AppleAccountView.swift	1399	מסכים וממשק
+Preferences/Views/Apple Account/Sheets/AppleAccountLoginView.swift	4568	מסכים וממשק
+Preferences/Views/Apple Account/Sheets/ForgotPasswordView.swift	3717	מסכים וממשק
+Preferences/Views/Apple Account/Sheets/ParentGuardianSignInView.swift	3212	מסכים וממשק
+Preferences/Views/Apple Account/Sheets/SelectSignInOptionView.swift	5752	מסכים וממשק
+Preferences/Views/Apps/AppStoreView.swift	4727	מסכים וממשק
+Preferences/Views/Apps/BooksView.swift	11691	מסכים וממשק
+Preferences/Views/Apps/CalendarView.swift	552	מסכים וממשק
+Preferences/Views/Apps/ContactsView.swift	786	מסכים וממשק
+Preferences/Views/Apps/DefaultAppsView.swift	2603	מסכים וממשק
+Preferences/Views/Apps/FilesView.swift	554	מסכים וממשק
+Preferences/Views/Apps/FitnessView.swift	372	מסכים וממשק
+Preferences/Views/Apps/HealthView.swift	516	מסכים וממשק
+Preferences/Views/Apps/MapsView.swift	435	מסכים וממשק
+Preferences/Views/Apps/MessagesView.swift	612	מסכים וממשק
+Preferences/Views/Apps/NewsView.swift	441	מסכים וממשק
+Preferences/Views/Apps/PasswordsView.swift	468	מסכים וממשק
+Preferences/Views/Apps/PhotosView.swift	706	מסכים וממשק
+Preferences/Views/Apps/RemindersView.swift	458	מסכים וממשק
+Preferences/Views/Apps/SafariView.swift	371	מסכים וממשק
+Preferences/Views/Apps/ShortcutsView.swift	466	מסכים וממשק
+Preferences/Views/Apps/TranslateView.swift	504	מסכים וממשק
+Preferences/Views/AppsView.swift	3499	מסכים וממשק
+Preferences/Views/Attention/FocusView.swift	3672	מסכים וממשק
+Preferences/Views/Attention/Notifications/AnnounceNotificationsView.swift	852	מסכים וממשק
+Preferences/Views/Attention/Notifications/EnhancedSafetyAlertsView.swift	2728	מסכים וממשק
+Preferences/Views/Attention/Notifications/ScheduledSummaryView.swift	676	מסכים וממשק
+Preferences/Views/Attention/Notifications/ScreenSharingView.swift	819	מסכים וממשק
+Preferences/Views/Attention/Notifications/SiriSuggestionsView.swift	3145	מסכים וממשק
+Preferences/Views/Attention/NotificationsView.swift	15294	מסכים וממשק
+Preferences/Views/Attention/Screen Time/AlwaysAllowedView.swift	4052	מסכים וממשק
+Preferences/Views/Attention/Screen Time/AppLimitsView.swift	659	מסכים וממשק
+Preferences/Views/Attention/Screen Time/AppWebsiteActivityView.swift	1160	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AllowedAppsView.swift	2146	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AppInstallationsPurchasesView.swift	4355	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/AppRestrictionsView.swift	925	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/MoviesView.swift	1122	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/TVView.swift	1096	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/WebContentView.swift	3459	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentPrivacyRestrictionsDetailView.swift	5142	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentRestrictionsView.swift	10011	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/AppClipsView.swift	2509	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationAlertsView.swift	715	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationPermissionsDetailView.swift	1827	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/SystemServicesView.swift	6119	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/RestrictionsLocationServicesView.swift	9967	מסכים וממשק
+Preferences/Views/Attention/Screen Time/ContentPrivacyRestrictionsView.swift	9385	מסכים וממשק
+Preferences/Views/Attention/Screen Time/DowntimeView.swift	3697	מסכים וממשק
+Preferences/Views/Attention/Screen Time/ScreenDistanceView.swift	754	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Sheets/AppWebsiteActivitySheetView.swift	4853	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Sheets/ScreenDistanceSheetView.swift	2020	מסכים וממשק
+Preferences/Views/Attention/Screen Time/Sheets/SensitivePhotosVideosProtectionSheetView.swift	2078	מסכים וממשק
+Preferences/Views/Attention/ScreenTimeView.swift	8018	מסכים וממשק
+Preferences/Views/Attention/SoundsAndHapticsView.swift	533	מסכים וממשק
+Preferences/Views/Developer/AccessoryDeveloperView.swift	444	מסכים וממשק
+Preferences/Views/Developer/CarrierSettingsView.swift	408	מסכים וממשק
+Preferences/Views/Developer/ContinuityDebuggingView.swift	431	מסכים וממשק
+Preferences/Views/Developer/Debug/DebugOverridesView.swift	830	מסכים וממשק
+Preferences/Views/Developer/Debug/DebugSearchView.swift	552	מסכים וממשק
+Preferences/Views/Developer/Debug/DebugSettingsView.swift	905	מסכים וממשק
+Preferences/Views/Developer/DebugView.swift	5639	מסכים וממשק
+Preferences/Views/Developer/DeveloperView.swift	1938	מסכים וממשק
+Preferences/Views/Developer/FaceTimeDebuggingView.swift	428	מסכים וממשק
+Preferences/Views/Developer/InternalSettingsView.swift	445	מסכים וממשק
+Preferences/Views/Developer/iMessageDebuggingView.swift	427	מסכים וממשק
+Preferences/Views/FollowUpItems.swift	1949	מסכים וממשק
+Preferences/Views/FollowUpView.swift	2540	מסכים וממשק
+Preferences/Views/Hub/AIProvidersView.swift	5127	מסכים וממשק
+Preferences/Views/Hub/DiagnosticsView.swift	5310	מסכים וממשק
+Preferences/Views/Hub/MyAppsViews.swift	4397	מסכים וממשק
+Preferences/Views/Hub/ProviderDetailView.swift	13283	מסכים וממשק
+Preferences/Views/Hub/SearchAndToolProvidersView.swift	4240	מסכים וממשק
+Preferences/Views/Hub/SecuritySettingsView.swift	2548	מסכים וממשק
+Preferences/Views/Hub/SharedSettingsViews.swift	3853	מסכים וממשק
+Preferences/Views/IndexingView.swift	1935	מסכים וממשק
+Preferences/Views/Layout/AppleAccountSection.swift	968	מסכים וממשק
+Preferences/Views/Layout/DeviceSupervisionView.swift	2231	מסכים וממשק
+Preferences/Views/Layout/SettingsGroup.swift	9411	מסכים וממשק
+Preferences/Views/Main/AccessibilityView.swift	407	מסכים וממשק
+Preferences/Views/Main/ActionButtonView.swift	324	מסכים וממשק
+Preferences/Views/Main/AppearanceView.swift	6497	מסכים וממשק
+Preferences/Views/Main/ApplePencilView.swift	385	מסכים וממשק
+Preferences/Views/Main/Camera/CameraControlView.swift	574	מסכים וממשק
+Preferences/Views/Main/Camera/FocalLengthView.swift	3131	מסכים וממשק
+Preferences/Views/Main/Camera/FormatsView.swift	5205	מסכים וממשק
+Preferences/Views/Main/Camera/RecordCinematicView.swift	1540	מסכים וממשק
+Preferences/Views/Main/Camera/RecordSlomoView.swift	3825	מסכים וממשק
+Preferences/Views/Main/Camera/RecordSoundView.swift	2410	מסכים וממשק
+Preferences/Views/Main/Camera/RecordVideoView.swift	7731	מסכים וממשק
+Preferences/Views/Main/CameraView.swift	18031	מסכים וממשק
+Preferences/Views/Main/ControlCenterView.swift	381	מסכים וממשק
+Preferences/Views/Main/DisplayBrightnessView.swift	5907	מסכים וממשק
+Preferences/Views/Main/General/About/NameView.swift	1568	מסכים וממשק
+Preferences/Views/Main/General/About/SEIDView.swift	742	מסכים וממשק
+Preferences/Views/Main/General/AboutView.swift	10572	מסכים וממשק
+Preferences/Views/Main/General/AirDropView.swift	2990	מסכים וממשק
+Preferences/Views/Main/General/AppleCareWarrantyView.swift	800	מסכים וממשק
+Preferences/Views/Main/General/AutoFillPasswordsView.swift	2755	מסכים וממשק
+Preferences/Views/Main/General/BackgroundAppRefreshView.swift	4066	מסכים וממשק
+Preferences/Views/Main/General/DateTimeView.swift	470	מסכים וממשק
+Preferences/Views/Main/General/DictionaryView.swift	505	מסכים וממשק
+Preferences/Views/Main/General/FontsView.swift	433	מסכים וממשק
+Preferences/Views/Main/General/KeyboardView.swift	523	מסכים וממשק
+Preferences/Views/Main/General/ScreenCaptureView.swift	1872	מסכים וממשק
+Preferences/Views/Main/General/Software Update/AutomaticUpdateView.swift	2800	מסכים וממשק
+Preferences/Views/Main/General/SoftwareUpdateView.swift	6362	מסכים וממשק
+Preferences/Views/Main/General/TVProviderView.swift	6228	מסכים וממשק
+Preferences/Views/Main/General/VPNDeviceManagementView.swift	635	מסכים וממשק
+Preferences/Views/Main/GeneralView.swift	10258	מסכים וממשק
+Preferences/Views/Main/HomeScreenAppLibraryView.swift	1627	מסכים וממשק
+Preferences/Views/Main/MultitaskingAndGesturesView.swift	483	מסכים וממשק
+Preferences/Views/Main/SearchView.swift	1415	מסכים וממשק
+Preferences/Views/Main/Siri/Language/EnglishIndiaView.swift	1722	מסכים וממשק
+Preferences/Views/Main/Siri/SiriLanguageView.swift	2041	מסכים וממשק
+Preferences/Views/Main/Siri/SiriVoiceView.swift	3245	מסכים וממשק
+Preferences/Views/Main/SiriView.swift	16385	מסכים וממשק
+Preferences/Views/Main/StandByView.swift	373	מסכים וממשק
+Preferences/Views/Main/Wallpaper/CustomWallpapersView.swift	24968	מסכים וממשק
+Preferences/Views/Main/WallpaperView.swift	1002	מסכים וממשק
+Preferences/Views/Radios/BatteryView.swift	584	מסכים וממשק
+Preferences/Views/Radios/BluetoothView.swift	4094	מסכים וממשק
+Preferences/Views/Radios/CellularView.swift	1270	מסכים וממשק
+Preferences/Views/Radios/HotspotView.swift	1114	מסכים וממשק
+Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift	6135	מסכים וממשק
+Preferences/Views/Radios/Network/Network Detail/ConfigureIPView.swift	4234	מסכים וממשק
+Preferences/Views/Radios/Network/Network Detail/ConfigureProxyView.swift	4915	מסכים וממשק
+Preferences/Views/Radios/Network/NetworkDetailView.swift	4518	מסכים וממשק
+Preferences/Views/Radios/Network/Other Network/SecurityView.swift	2072	מסכים וממשק
+Preferences/Views/Radios/Network/OtherNetworkView.swift	4996	מסכים וממשק
+Preferences/Views/Radios/NetworkView.swift	10630	מסכים וממשק
+Preferences/Views/Security/BiometricPasscodeView.swift	12235	מסכים וממשק
+Preferences/Views/Security/EmergencySOSView.swift	384	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/AppleAdvertisingView.swift	1923	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/Health/HeadphoneAudioLevelsView.swift	618	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/JournalingSuggestionsView.swift	557	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/LocationServicesView.swift	4330	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/SafetyCheckView.swift	1266	מסכים וממשק
+Preferences/Views/Security/Privacy & Security/TrackingView.swift	1513	מסכים וממשק
+Preferences/Views/Security/PrivacySecurityView.swift	17862	מסכים וממשק
+Preferences/Views/Services/GameCenterView.swift	455	מסכים וממשק
+Preferences/Views/Services/WalletView.swift	3946	מסכים וממשק
+Preferences/Views/SettingsSearchView.swift	1390	מסכים וממשק
+PublicSettings/Assets.xcassets/AppIconMaktabah.imageset/Contents.json	173	משאבים ונכסים
+PublicSettings/Assets.xcassets/AppIconMaktabah.imageset/maktabah.png	6415	משאבים ונכסים
+PublicSettings/Assets.xcassets/AppIconPinkha.imageset/Contents.json	391	משאבים ונכסים
+PublicSettings/Assets.xcassets/AppIconPinkha.imageset/pinkha-dark.png	13446	משאבים ונכסים
+PublicSettings/Assets.xcassets/AppIconPinkha.imageset/pinkha-light.png	8367	משאבים ונכסים
+PublicSettings/BrandAssets.xcassets/AppIcon.appiconset/AppIcon.png	20599	משאבים ונכסים
+PublicSettings/BrandAssets.xcassets/AppIcon.appiconset/Contents.json	203	משאבים ונכסים
+PublicSettings/BrandAssets.xcassets/Contents.json	60	משאבים ונכסים
+PublicSettings/Components/SettingsComponents.swift	11287	מסכים וממשק
+PublicSettings/Info.plist	4017	בנייה וכלים
+PublicSettings/Integrations/HostBindings.swift	28561	מימוש
+PublicSettings/Integrations/ITorahSMCPIntents.swift	15118	מימוש
+PublicSettings/Models/SettingsPresentation.swift	1849	מודלים וחוזים
+PublicSettings/PrivacyInfo.xcprivacy	565	משאבים ונכסים
+PublicSettings/PublicSettingsApp.swift	2026	מימוש
+PublicSettings/Resources/en.lproj/InfoPlist.strings	134	משאבים ונכסים
+PublicSettings/Resources/en.lproj/Localizable.strings	27520	משאבים ונכסים
+PublicSettings/Resources/he.lproj/InfoPlist.strings	1301	משאבים ונכסים
+PublicSettings/Resources/he.lproj/Localizable.strings	33709	משאבים ונכסים
+PublicSettings/Services/BiometricSecurityService.swift	2447	שירותים וליבה
+PublicSettings/Services/ITorahPushSMCPCoordinator.swift	16575	שירותים וליבה
+PublicSettings/Services/ProviderValidationService.swift	5166	שירותים וליבה
+PublicSettings/Services/SettingsModel.swift	12466	מודלים וחוזים
+PublicSettings/Testing/OriginalComponentReference.swift	13812	מסכים וממשק
+PublicSettings/Testing/SharingProbe.swift	3013	מימוש
+PublicSettings/Views/AppAndGeneralViews.swift	6400	מסכים וממשק
+PublicSettings/Views/ContentView.swift	7498	מסכים וממשק
+PublicSettings/Views/CredentialViews.swift	24662	מסכים וממשק
+PublicSettings/Views/HanlinAIProvidersView.swift	14377	מסכים וממשק
+PublicSettings/Views/ITorahAccountCenter.swift	15041	מסכים וממשק
+PublicSettings/iTorahSettings.entitlements	770	בנייה וכלים
+PublicSettingsTests/ProviderValidationTests.swift	3253	בדיקות
+PublicSettingsTests/PushSMCPEngineTests.swift	4585	בדיקות
+PublicSettingsUITests/PublicSettingsUITests.swift	11906	בדיקות
+README.md	6080	תיעוד
+SettingsTests.xctestplan	727	בנייה וכלים
+SettingsTests/SettingsTests.swift	4354	בדיקות
+SettingsTests/WallpaperPrivateTests.swift	6986	בדיקות
+SettingsTopLevelPanesRenderTests/SettingsTestsLaunchTests.swift	814	בדיקות
+SettingsTopLevelPanesRenderTests/SettingsTopLevelPanesRenderTests.swift	35025	בדיקות
+SharedSettingsKit/Package.swift	670	בנייה וכלים
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	3254	שירותים וליבה
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	8537	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift	2564	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialMetadata.swift	1060	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	4665	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderCategory.swift	684	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderDescriptor.swift	1187	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderIdentifier.swift	3418	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Models/SharedSettingsError.swift	2556	מודלים וחוזים
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	12036	שירותים וליבה
+SharedSettingsKit/Sources/SharedSettingsKit/Security/EndpointSecurity.swift	1551	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Security/SecretMasker.swift	1771	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/SharedAppClient.swift	3441	שירותים וליבה
+SharedSettingsKit/Sources/SharedSettingsKit/SharedSettingsKit.swift	164	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	704	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	2027	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	7098	מימוש
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	7400	שירותים וליבה
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	11018	שירותים וליבה
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	12899	שירותים וליבה
+SharedSettingsKit/Tests/SharedSettingsKitTests/LegacyConfirmationTests.swift	6364	בדיקות
+SharedSettingsKit/Tests/SharedSettingsKitTests/MigrationRecoveryTests.swift	9786	בדיקות
+SharedSettingsKit/Tests/SharedSettingsKitTests/SharedAccountSecurityTests.swift	16617	בדיקות
+SharedSettingsKit/Tests/SharedSettingsKitTests/SharedContainerPersistenceTests.swift	5212	בדיקות
+SharedSettingsKit/Tests/SharedSettingsKitTests/SharedSettingsKitTests.swift	9659	בדיקות
+docs/consumer-adoption.md	19152	תיעוד
+docs/itorah-account-center.md	1353	תיעוד
+docs/public-distribution.md	5009	תיעוד
+docs/shared-accounts.md	9959	תיעוד
+docs/ui-parity.md	6692	תיעוד
+iTorahSettings.xcodeproj/project.pbxproj	58871	בנייה וכלים
+iTorahSettings.xcodeproj/project.xcworkspace/contents.xcworkspacedata	135	משאבים ונכסים
+iTorahSettings.xcodeproj/xcshareddata/xcschemes/SharingPeer.xcscheme	3442	בנייה וכלים
+iTorahSettings.xcodeproj/xcshareddata/xcschemes/iTorahSettings.xcscheme	4502	בנייה וכלים
+iTorahSettingsNotificationService/Info.plist	1008	בנייה וכלים
+iTorahSettingsNotificationService/NotificationService.swift	1215	שירותים וליבה
+iTorahSettingsNotificationService/iTorahSettingsNotificationService.entitlements	294	בנייה וכלים
+iTorahSettingsWidgets/ITorahLiveActivityWidget.swift	2280	מימוש
+iTorahSettingsWidgets/Info.plist	814	בנייה וכלים
+iTorahSettingsWidgets/iTorahSettingsWidgets.entitlements	294	בנייה וכלים
+project.yml	6191	בנייה וכלים
+scripts/public-target-inputs.xcfilelist	5316	משאבים ונכסים
+scripts/validate-project-board.sh	500	מימוש
+scripts/verify-public-target.py	11685	מימוש
+scripts/verify-public-target.sh	105	מימוש
+utilities/scripts/mint-settings-profile.py	4810	מימוש
+utilities/scripts/verify-testflight-build.py	2400	מימוש
