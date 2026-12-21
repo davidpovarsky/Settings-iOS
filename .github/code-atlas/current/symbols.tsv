@@ -1,0 +1,426 @@
+path	line	symbol
+Examples/SharingPeer/SharingPeerApp.swift	7	SharingPeerApp
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	12	ITorahSharedAccountAdapter
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	21	availableAccounts
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	31	resolveAPIKey
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	44	resolveOAuth
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	73	SharedAPIKeyConnection
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/ITorahSharedAccountAdapter.swift	88	withAPIKey
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/SharedAccountSelection.swift	10	SharedAccountSelection
+Integrations/ITorahSharedAccountAdapter/Sources/ITorahSharedAccountAdapter/SharedAccountSelection.swift	38	SharedAccountAdapterError
+Preferences/Components/MGHelper.swift	9	MGHelper
+Preferences/Components/SettingsLogger.swift	9	SettingsLogger
+Preferences/Components/UIKit/AKProximityAuthViewController.swift	12	AKProximityAuthViewController
+Preferences/Components/UIKit/AKProximityAuthViewController.swift	13	makeUIViewController
+Preferences/Components/UIKit/AKProximityAuthViewController.swift	57	updateUIViewController
+Preferences/Components/UIKit/HLPHelpViewController.swift	13	HLPHelpViewController
+Preferences/Components/UIKit/HLPHelpViewController.swift	16	makeUIViewController
+Preferences/Components/UIKit/HLPHelpViewController.swift	31	updateUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	14	OBBoldTrayButton
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	29	makeUIView
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	41	updateUIView
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	49	makeCoordinator
+Preferences/Components/UIKit/OnBoardingKit/OBBoldTrayButton.swift	53	Coordinator
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	14	OBCombinedSplashController
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	23	makeCoordinator
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	27	makeUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	33	updateUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	42	Coordinator
+Preferences/Components/UIKit/OnBoardingKit/OBCombinedSplashController.swift	46	trigger
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacyLinkView.swift	13	OBPrivacyLinkView
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacyLinkView.swift	16	makeUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacyLinkView.swift	32	updateUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacySplashController.swift	15	OBPrivacySplashController
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacySplashController.swift	26	makeUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBPrivacySplashController.swift	51	updateUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBWelcomeController.swift	15	OBWelcomeController
+Preferences/Components/UIKit/OnBoardingKit/OBWelcomeController.swift	20	makeUIViewController
+Preferences/Components/UIKit/OnBoardingKit/OBWelcomeController.swift	47	updateUIViewController
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	15	PSFooterHyperlinkView
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	22	makeUIView
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	63	updateUIView
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	65	makeCoordinator
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	69	Coordinator
+Preferences/Components/UIKit/PSFooterHyperlinkView.swift	78	FooterLayoutUIView
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	9	SettingsAppDebugMenuGestureProxyView
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	12	makeUIView
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	27	updateUIView
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	29	makeCoordinator
+Preferences/Components/UIKit/SettingsAppDebugMenuGestureProxyView.swift	33	Coordinator
+Preferences/Components/UIKit/UIKitRepresentables.swift	13	CustomViewController
+Preferences/Components/UIKit/UIKitRepresentables.swift	22	makeUIViewController
+Preferences/Components/UIKit/UIKitRepresentables.swift	70	updateUIViewController
+Preferences/Components/UIKit/UIKitRepresentables.swift	78	CustomView
+Preferences/Components/UIKit/UIKitRepresentables.swift	87	makeUIView
+Preferences/Components/UIKit/UIKitRepresentables.swift	108	updateUIView
+Preferences/ContentView.swift	10	ContentView
+Preferences/Extensions/StringExtensions.swift	3	String
+Preferences/Extensions/StringExtensions.swift	18	localized
+Preferences/Extensions/UIDeviceExtensions.swift	4	UIDevice
+Preferences/Extensions/UIImageExtensions.swift	8	UIImage
+Preferences/Extensions/UIViewControllerExtensions.swift	8	UIViewController
+Preferences/Extensions/UIWindowExtensions.swift	8	UIWindow
+Preferences/Extensions/ViewExtensions.swift	8	View
+Preferences/Extensions/ViewExtensions.swift	9	usernameTextStyle
+Preferences/Extensions/ViewExtensions.swift	14	UsernameTextStyle
+Preferences/Extensions/ViewExtensions.swift	17	body
+Preferences/Models/PrimarySettingsListModel.swift	7	Configuration
+Preferences/Models/PrimarySettingsListModel.swift	15	RouteRegistry
+Preferences/Models/PrimarySettingsListModel.swift	19	register
+Preferences/Models/PrimarySettingsListModel.swift	23	register
+Preferences/Models/PrimarySettingsListModel.swift	27	view
+Preferences/Models/PrimarySettingsListModel.swift	34	PrimarySettingsListItemIdentifier
+Preferences/PreferencesApp.swift	11	PreferencesApp
+Preferences/PreferencesApp.swift	94	AppDelegate
+Preferences/PreferencesApp.swift	95	application
+Preferences/PreferencesApp.swift	106	SceneDelegate
+Preferences/PreferencesApp.swift	107	windowScene
+Preferences/PreferencesApp.swift	112	scene
+Preferences/Services/BiometricSecurityService.swift	7	BiometricSecurityService
+Preferences/Services/BiometricSecurityService.swift	20	BiometricType
+Preferences/Services/BiometricSecurityService.swift	67	authenticate
+Preferences/Services/ProviderValidationService.swift	8	ProviderValidationService
+Preferences/Services/ProviderValidationService.swift	9	ValidationResult
+Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift	14	WallpaperCatalog
+Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift	25	discoverWallpapers
+Preferences/Services/WallpaperPrivate/WallpaperCatalog.swift	101	loadImage
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	15	WallpaperImageStager
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	27	stagingDirectoryURL
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	48	stageImage
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	96	stageImage
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	125	cleanupStaleFiles
+Preferences/Services/WallpaperPrivate/WallpaperImageStager.swift	147	removeStagedFile
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	16	WallpaperPosterInstaller
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	34	capabilities
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	46	addWallpaper
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	111	addBundledWallpaper
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	118	addTestWallpaper
+Preferences/Services/WallpaperPrivate/WallpaperPosterInstaller.swift	508	fetchInstalledLockScreenPosterConfigurations
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	21	WallpaperPosterUIBridge
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	39	ensureFrameworksLoaded
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	46	isGallerySupported
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	54	isPreviewSupported
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	64	openAppleGallery
+Preferences/Services/WallpaperPrivate/WallpaperPosterUIBridge.swift	132	presentWallpaperPreview
+Preferences/Services/WallpaperPrivate/WallpaperPrivateCapabilities.swift	18	WallpaperPrivateCapabilities
+Preferences/Services/WallpaperPrivate/WallpaperPrivateCapabilities.swift	26	probe
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	16	WallpaperPrivateRuntime
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	130	loadFramework
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	152	loadAllTargetFrameworks
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	167	probeClass
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	173	resolveClass
+Preferences/Services/WallpaperPrivate/WallpaperPrivateRuntime.swift	178	probeSelector
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	12	BundledWallpaper
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	27	WallpaperInstallPath
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	33	WallpaperInstallResult
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	62	WallpaperInstallError
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	115	FrameworkStatus
+Preferences/Services/WallpaperPrivate/WallpaperPrivateTypes.swift	131	ClassStatus
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	16	WallpaperServiceReachability
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	31	audit
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	50	classifyError
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	68	auditEntitlements
+Preferences/Services/WallpaperPrivate/WallpaperServiceReachability.swift	161	probePRSServiceXPC
+Preferences/Templates/AppPermissionsView.swift	15	AppPermissionsView
+Preferences/Templates/ControllerBridgeView.swift	8	ControllerBridgeView
+Preferences/Templates/CustomList.swift	16	CustomList
+Preferences/Templates/IconToggle.swift	22	IconToggle
+Preferences/Templates/IconView.swift	17	IconView
+Preferences/Templates/PermissionsView.swift	26	PermissionsView
+Preferences/Templates/Placard.swift	18	Placard
+Preferences/Templates/SLabel.swift	17	SLabel
+Preferences/Templates/SLink.swift	13	SLink
+Preferences/Templates/SearchDetailView.swift	11	SearchDetailView
+Preferences/Templates/SelectOptionList.swift	19	SelectOptionList
+Preferences/Templates/SiriDetailView.swift	16	SiriDetailView
+Preferences/Views/Apple Account/AppleAccountView.swift	10	AppleAccountView
+Preferences/Views/Apple Account/Sheets/AppleAccountLoginView.swift	10	AppleAccountLoginView
+Preferences/Views/Apple Account/Sheets/ForgotPasswordView.swift	10	ForgotPasswordView
+Preferences/Views/Apple Account/Sheets/ParentGuardianSignInView.swift	9	ParentGuardianSignInView
+Preferences/Views/Apple Account/Sheets/SelectSignInOptionView.swift	10	SelectSignInOptionView
+Preferences/Views/Apple Account/Sheets/SelectSignInOptionView.swift	92	SignInMethodButton
+Preferences/Views/Apps/AppStoreView.swift	9	AppStoreView
+Preferences/Views/Apps/BooksView.swift	12	BooksView
+Preferences/Views/Apps/CalendarView.swift	10	CalendarView
+Preferences/Views/Apps/ContactsView.swift	14	ContactsView
+Preferences/Views/Apps/DefaultAppsView.swift	9	DefaultAppsView
+Preferences/Views/Apps/FilesView.swift	10	FilesView
+Preferences/Views/Apps/FitnessView.swift	10	FitnessView
+Preferences/Views/Apps/HealthView.swift	10	HealthView
+Preferences/Views/Apps/MapsView.swift	10	MapsView
+Preferences/Views/Apps/MessagesView.swift	10	MessagesView
+Preferences/Views/Apps/NewsView.swift	10	NewsView
+Preferences/Views/Apps/PasswordsView.swift	10	PasswordsView
+Preferences/Views/Apps/PhotosView.swift	14	PhotosView
+Preferences/Views/Apps/RemindersView.swift	10	RemindersView
+Preferences/Views/Apps/SafariView.swift	10	SafariView
+Preferences/Views/Apps/ShortcutsView.swift	10	ShortcutsView
+Preferences/Views/Apps/TranslateView.swift	10	TranslateView
+Preferences/Views/AppsView.swift	15	AppsView
+Preferences/Views/AppsView.swift	97	AppInfo
+Preferences/Views/Attention/FocusView.swift	10	FocusView
+Preferences/Views/Attention/Notifications/AnnounceNotificationsView.swift	10	AnnounceNotificationsView
+Preferences/Views/Attention/Notifications/EnhancedSafetyAlertsView.swift	8	EnhancedSafetyAlertsView
+Preferences/Views/Attention/Notifications/ScheduledSummaryView.swift	9	ScheduledSummaryView
+Preferences/Views/Attention/Notifications/ScreenSharingView.swift	10	ScreenSharingView
+Preferences/Views/Attention/Notifications/SiriSuggestionsView.swift	10	SiriSuggestionsView
+Preferences/Views/Attention/NotificationsView.swift	9	NotificationsView
+Preferences/Views/Attention/Screen Time/AlwaysAllowedView.swift	10	AlwaysAllowedView
+Preferences/Views/Attention/Screen Time/AppLimitsView.swift	10	AppLimitsView
+Preferences/Views/Attention/Screen Time/AppWebsiteActivityView.swift	10	AppWebsiteActivityView
+Preferences/Views/Attention/Screen Time/AppWebsiteActivityView.swift	14	Tab
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AllowedAppsView.swift	10	AllowedAppsView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/AppInstallationsPurchasesView.swift	10	AppInstallationsPurchasesView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/AppRestrictionsView.swift	10	AppRestrictionsView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/MoviesView.swift	10	MoviesView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/TVView.swift	10	TVView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Content Restrictions/WebContentView.swift	10	WebContentView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentPrivacyRestrictionsDetailView.swift	10	ContentPrivacyRestrictionsDetailView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/ContentRestrictionsView.swift	9	ContentRestrictionsView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/AppClipsView.swift	10	AppClipsView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationAlertsView.swift	10	LocationAlertsView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/LocationPermissionsDetailView.swift	10	LocationPermissionsDetailView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/SystemServicesView.swift	10	SystemServicesView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/Location Services/SystemServicesView.swift	108	PUILocationIndicatorSystemExplanationView
+Preferences/Views/Attention/Screen Time/Content & Privacy Restrictions/RestrictionsLocationServicesView.swift	9	RestrictionsLocationServicesView
+Preferences/Views/Attention/Screen Time/ContentPrivacyRestrictionsView.swift	10	ContentPrivacyRestrictionsView
+Preferences/Views/Attention/Screen Time/DowntimeView.swift	9	DowntimeView
+Preferences/Views/Attention/Screen Time/ScreenDistanceView.swift	10	ScreenDistanceView
+Preferences/Views/Attention/Screen Time/Sheets/AppWebsiteActivitySheetView.swift	10	AppWebsiteActivitySheetView
+Preferences/Views/Attention/Screen Time/Sheets/ScreenDistanceSheetView.swift	10	ScreenDistanceSheetView
+Preferences/Views/Attention/Screen Time/Sheets/SensitivePhotosVideosProtectionSheetView.swift	10	SensitivePhotosVideosProtectionSheetView
+Preferences/Views/Attention/ScreenTimeView.swift	10	ScreenTimeView
+Preferences/Views/Attention/SoundsAndHapticsView.swift	10	SoundsAndHapticsView
+Preferences/Views/Developer/AccessoryDeveloperView.swift	10	AccessoryDeveloperView
+Preferences/Views/Developer/CarrierSettingsView.swift	8	CarrierSettingsView
+Preferences/Views/Developer/ContinuityDebuggingView.swift	10	ContinuityDebuggingView
+Preferences/Views/Developer/Debug/DebugSearchView.swift	10	DebugSearchView
+Preferences/Views/Developer/Debug/DebugSettingsView.swift	10	DebugSettingsView
+Preferences/Views/Developer/DebugView.swift	8	DebugView
+Preferences/Views/Developer/DeveloperView.swift	11	DeveloperView
+Preferences/Views/Developer/FaceTimeDebuggingView.swift	10	FaceTimeDebuggingView
+Preferences/Views/Developer/InternalSettingsView.swift	8	InternalSettingsView
+Preferences/Views/Developer/iMessageDebuggingView.swift	10	iMessageDebuggingView
+Preferences/Views/FollowUpItems.swift	11	PrepareFollowUpView
+Preferences/Views/FollowUpItems.swift	36	NextForDeviceView
+Preferences/Views/FollowUpView.swift	10	FollowUpView
+Preferences/Views/Hub/AIProvidersView.swift	4	AIProvidersView
+Preferences/Views/Hub/DiagnosticsView.swift	7	DiagnosticsView
+Preferences/Views/Hub/MyAppsViews.swift	4	AppDetailView
+Preferences/Views/Hub/ProviderDetailView.swift	4	ProviderDetailView
+Preferences/Views/Hub/SearchAndToolProvidersView.swift	4	SearchProvidersView
+Preferences/Views/Hub/SearchAndToolProvidersView.swift	56	DeveloperServicesView
+Preferences/Views/Hub/SecuritySettingsView.swift	4	SecuritySettingsView
+Preferences/Views/Hub/SharedSettingsViews.swift	4	AIDefaultsView
+Preferences/Views/Hub/SharedSettingsViews.swift	60	CommonServicesView
+Preferences/Views/Layout/AppleAccountSection.swift	11	AppleAccountSection
+Preferences/Views/Layout/DeviceSupervisionView.swift	11	DeviceSupervisionView
+Preferences/Views/Layout/SettingsGroup.swift	9	SettingsGroup
+Preferences/Views/Layout/SettingsGroup.swift	230	body
+Preferences/Views/Main/AccessibilityView.swift	10	AccessibilityView
+Preferences/Views/Main/ActionButtonView.swift	10	ActionButtonView
+Preferences/Views/Main/ApplePencilView.swift	10	ApplePencilView
+Preferences/Views/Main/Camera/CameraControlView.swift	10	CameraControlView
+Preferences/Views/Main/Camera/FocalLengthView.swift	10	FocalLengthView
+Preferences/Views/Main/Camera/FormatsView.swift	10	FormatsView
+Preferences/Views/Main/Camera/RecordCinematicView.swift	10	RecordCinematicView
+Preferences/Views/Main/Camera/RecordSlomoView.swift	10	RecordSlomoView
+Preferences/Views/Main/Camera/RecordSoundView.swift	10	RecordSoundView
+Preferences/Views/Main/Camera/RecordVideoView.swift	10	RecordVideoView
+Preferences/Views/Main/CameraView.swift	10	CameraView
+Preferences/Views/Main/ControlCenterView.swift	10	ControlCenterView
+Preferences/Views/Main/DisplayBrightnessView.swift	10	Theme
+Preferences/Views/Main/DisplayBrightnessView.swift	15	DisplayAppearanceOptionView
+Preferences/Views/Main/DisplayBrightnessView.swift	52	DisplayBrightnessView
+Preferences/Views/Main/General/About/NameView.swift	10	NameView
+Preferences/Views/Main/General/About/SEIDView.swift	10	SEIDView
+Preferences/Views/Main/General/AboutView.swift	9	AboutView
+Preferences/Views/Main/General/AboutView.swift	224	generateRandomAddress
+Preferences/Views/Main/General/AirDropView.swift	10	AirDropView
+Preferences/Views/Main/General/AppleCareWarrantyView.swift	10	AppleCareWarrantyView
+Preferences/Views/Main/General/AutoFillPasswordsView.swift	10	AutoFillPasswordsView
+Preferences/Views/Main/General/BackgroundAppRefreshView.swift	9	BackgroundAppRefreshView
+Preferences/Views/Main/General/DateTimeView.swift	10	DateTimeView
+Preferences/Views/Main/General/DictionaryView.swift	10	DictionaryView
+Preferences/Views/Main/General/FontsView.swift	10	FontsView
+Preferences/Views/Main/General/KeyboardView.swift	10	KeyboardView
+Preferences/Views/Main/General/ScreenCaptureView.swift	10	ScreenCaptureView
+Preferences/Views/Main/General/Software Update/AutomaticUpdateView.swift	10	AutomaticUpdateView
+Preferences/Views/Main/General/SoftwareUpdateView.swift	9	SoftwareUpdateView
+Preferences/Views/Main/General/TVProviderView.swift	10	TVProviderView
+Preferences/Views/Main/General/TVProviderView.swift	145	StorefrontInfo
+Preferences/Views/Main/General/TVProviderView.swift	150	ProviderAttributes
+Preferences/Views/Main/General/TVProviderView.swift	155	ProviderItem
+Preferences/Views/Main/General/TVProviderView.swift	160	APIResponse
+Preferences/Views/Main/General/TVProviderView.swift	164	ProviderData
+Preferences/Views/Main/General/VPNDeviceManagementView.swift	10	VPNDeviceManagementView
+Preferences/Views/Main/GeneralView.swift	9	GeneralView
+Preferences/Views/Main/HomeScreenAppLibraryView.swift	10	HomeScreenAppLibraryView
+Preferences/Views/Main/MultitaskingAndGesturesView.swift	10	MultitaskingAndGesturesView
+Preferences/Views/Main/SearchView.swift	10	SearchView
+Preferences/Views/Main/Siri/Language/EnglishIndiaView.swift	10	EnglishIndiaView
+Preferences/Views/Main/Siri/SiriLanguageView.swift	12	SiriLanguageView
+Preferences/Views/Main/Siri/SiriVoiceView.swift	10	SiriVoiceView
+Preferences/Views/Main/SiriView.swift	10	SiriView
+Preferences/Views/Main/SiriView.swift	287	openContactPicker
+Preferences/Views/Main/SiriView.swift	299	ContactPickerDelegate
+Preferences/Views/Main/SiriView.swift	302	contactPicker
+Preferences/Views/Main/StandByView.swift	10	StandByView
+Preferences/Views/Main/Wallpaper/CustomWallpapersView.swift	14	CustomWallpapersView
+Preferences/Views/Main/WallpaperView.swift	10	WallpaperView
+Preferences/Views/Radios/BatteryView.swift	10	BatteryView
+Preferences/Views/Radios/BluetoothView.swift	20	centralManagerDidUpdateState
+Preferences/Views/Radios/BluetoothView.swift	26	centralManager
+Preferences/Views/Radios/BluetoothView.swift	32	resetList
+Preferences/Views/Radios/BluetoothView.swift	38	BluetoothView
+Preferences/Views/Radios/CellularView.swift	10	CellularView
+Preferences/Views/Radios/HotspotView.swift	18	HotspotView
+Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift	10	ConfigureDNSView
+Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift	147	DNSServer
+Preferences/Views/Radios/Network/Network Detail/ConfigureDNSView.swift	152	SearchDomain
+Preferences/Views/Radios/Network/Network Detail/ConfigureIPView.swift	10	ConfigureIPView
+Preferences/Views/Radios/Network/Network Detail/ConfigureIPView.swift	93	isValidIP
+Preferences/Views/Radios/Network/Network Detail/ConfigureProxyView.swift	10	ConfigureProxyView
+Preferences/Views/Radios/Network/NetworkDetailView.swift	10	NetworkDetailView
+Preferences/Views/Radios/Network/Other Network/SecurityView.swift	10	SecurityView
+Preferences/Views/Radios/Network/OtherNetworkView.swift	9	OtherNetworkView
+Preferences/Views/Radios/NetworkView.swift	9	NetworkView
+Preferences/Views/Security/BiometricPasscodeView.swift	10	BiometricPasscodeView
+Preferences/Views/Security/EmergencySOSView.swift	10	EmergencySOSView
+Preferences/Views/Security/Privacy & Security/AppleAdvertisingView.swift	10	AppleAdvertisingView
+Preferences/Views/Security/Privacy & Security/Health/HeadphoneAudioLevelsView.swift	9	HeadphoneAudioLevelsView
+Preferences/Views/Security/Privacy & Security/JournalingSuggestionsView.swift	10	JournalingSuggestionsView
+Preferences/Views/Security/Privacy & Security/LocationServicesView.swift	10	LocationServicesView
+Preferences/Views/Security/Privacy & Security/SafetyCheckView.swift	10	SafetyCheckView
+Preferences/Views/Security/Privacy & Security/TrackingView.swift	10	TrackingView
+Preferences/Views/Security/PrivacySecurityView.swift	10	PrivacySecurityView
+Preferences/Views/Services/GameCenterView.swift	10	GameCenterView
+Preferences/Views/Services/WalletView.swift	10	WalletView
+Preferences/Views/SettingsSearchView.swift	10	SettingsSearchView
+PublicSettings/Components/SettingsComponents.swift	7	CustomList
+PublicSettings/Components/SettingsComponents.swift	21	SLink
+PublicSettings/Components/SettingsComponents.swift	66	SLabel
+PublicSettings/Components/SettingsComponents.swift	102	IconView
+PublicSettings/Components/SettingsComponents.swift	130	IconToggle
+PublicSettings/Components/SettingsComponents.swift	155	Placard
+PublicSettings/Models/SettingsPresentation.swift	5	StoragePresentation
+PublicSettings/Models/SettingsPresentation.swift	11	CredentialAccountSummary
+PublicSettings/Models/SettingsPresentation.swift	20	DiagnosticPresentation
+PublicSettings/Models/SettingsPresentation.swift	26	SettingsRoute
+PublicSettings/PublicSettingsApp.swift	4	PublicSettingsApp
+PublicSettings/Services/BiometricSecurityService.swift	7	BiometricSecurityService
+PublicSettings/Services/BiometricSecurityService.swift	8	AuthenticationError
+PublicSettings/Services/BiometricSecurityService.swift	32	authenticate
+PublicSettings/Services/ProviderValidationService.swift	6	ProviderValidationService
+PublicSettings/Services/ProviderValidationService.swift	7	ValidationError
+PublicSettings/Services/ProviderValidationService.swift	92	RejectRedirects
+PublicSettings/Services/ProviderValidationService.swift	93	urlSession
+PublicSettings/Services/SettingsModel.swift	7	SettingsModel
+PublicSettings/Services/SettingsModel.swift	39	refresh
+PublicSettings/Services/SettingsModel.swift	111	accounts
+PublicSettings/Services/SettingsModel.swift	113	providerStatus
+PublicSettings/Services/SettingsModel.swift	120	appStatus
+PublicSettings/Services/SettingsModel.swift	124	appLastSeen
+PublicSettings/Testing/OriginalComponentReference.swift	21	OriginalCustomList
+PublicSettings/Testing/OriginalComponentReference.swift	51	OriginalSLink
+PublicSettings/Testing/OriginalComponentReference.swift	144	OriginalSLabel
+PublicSettings/Testing/OriginalComponentReference.swift	206	OriginalIconToggle
+PublicSettings/Testing/OriginalComponentReference.swift	256	OriginalPlacard
+PublicSettings/Testing/OriginalComponentReference.swift	348	register
+PublicSettings/Testing/SharingProbe.swift	6	SharingProbeRequest
+PublicSettings/Testing/SharingProbe.swift	22	SharingProbeView
+PublicSettings/Views/AppAndGeneralViews.swift	4	AppsView
+PublicSettings/Views/AppAndGeneralViews.swift	46	AppDetailView
+PublicSettings/Views/AppAndGeneralViews.swift	87	GeneralSettingsView
+PublicSettings/Views/AppAndGeneralViews.swift	132	DefaultAISettingsView
+PublicSettings/Views/AppAndGeneralViews.swift	184	SecuritySettingsView
+PublicSettings/Views/AppAndGeneralViews.swift	225	DiagnosticsView
+PublicSettings/Views/ContentView.swift	4	ContentView
+PublicSettings/Views/ContentView.swift	60	SettingsDestination
+PublicSettings/Views/ContentView.swift	100	AccountsView
+PublicSettings/Views/ContentView.swift	157	ProvidersView
+PublicSettings/Views/ContentView.swift	212	ProviderDescriptor
+PublicSettings/Views/CredentialViews.swift	4	ProviderDetailView
+PublicSettings/Views/CredentialViews.swift	64	CredentialAccountView
+PublicSettings/Views/CredentialViews.swift	248	LegacyEndpointApprovalView
+PublicSettings/Views/CredentialViews.swift	354	CredentialEditorView
+PublicSettings/Views/CredentialViews.swift	494	AddProviderView
+PublicSettings/Views/CredentialViews.swift	540	SettingsAlert
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	4	DiagnosticsService
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	19	Report
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	31	formattedText
+SharedSettingsKit/Sources/SharedSettingsKit/Diagnostics/DiagnosticsService.swift	48	generateReport
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	5	LegacyCredentialEntry
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	17	LegacyCredentialSource
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	19	readEntries
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	22	removeIfUnchanged
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	28	MigrationCoordinator
+SharedSettingsKit/Sources/SharedSettingsKit/Migration/MigrationScaffolding.swift	39	MigrationResult
+SharedSettingsKit/Sources/SharedSettingsKit/Models/AppDescriptor.swift	4	AppDescriptor
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialMetadata.swift	4	CredentialMetadata
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	5	CredentialReference
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	23	validate
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	34	CredentialKind
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	41	CredentialRecord
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	72	validate
+SharedSettingsKit/Sources/SharedSettingsKit/Models/CredentialRecord.swift	86	CredentialAccount
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderCategory.swift	4	ProviderCategory
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderDescriptor.swift	4	ProviderDescriptor
+SharedSettingsKit/Sources/SharedSettingsKit/Models/ProviderIdentifier.swift	6	ProviderIdentifier
+SharedSettingsKit/Sources/SharedSettingsKit/Models/SharedSettingsError.swift	4	SharedSettingsError
+SharedSettingsKit/Sources/SharedSettingsKit/Models/SharedSettingsError.swift	45	CredentialStatus
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	4	ProviderRegistry
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	24	registerCustom
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	41	removeCustom
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	66	register
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	72	descriptor
+SharedSettingsKit/Sources/SharedSettingsKit/Registry/ProviderRegistry.swift	79	allProviders
+SharedSettingsKit/Sources/SharedSettingsKit/Security/EndpointSecurity.swift	5	EndpointSecurity
+SharedSettingsKit/Sources/SharedSettingsKit/Security/SecretMasker.swift	4	SecretMasker
+SharedSettingsKit/Sources/SharedSettingsKit/SharedAppClient.swift	6	SharedAppClient
+SharedSettingsKit/Sources/SharedSettingsKit/SharedAppClient.swift	23	connect
+SharedSettingsKit/Sources/SharedSettingsKit/SharedAppClient.swift	50	apiKey
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	4	CredentialStorageBackend
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	5	get
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	6	set
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	8	insertIfAbsent
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	9	delete
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/CredentialStorageBackend.swift	10	contains
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	4	InMemoryCredentialBackend
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	15	get
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	21	set
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	27	delete
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	33	insertIfAbsent
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/InMemoryCredentialBackend.swift	42	contains
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	8	CredentialProtection
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	15	KeychainCredentialBackend
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	45	get
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	64	set
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	86	insertIfAbsent
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/KeychainCredentialBackend.swift	100	delete
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	5	SharedAccountStore
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	18	accounts
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	49	record
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	53	save
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	62	saveVerifiedMetadata
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedAccountStore.swift	73	confirmLegacyPrimary
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	4	SharedCredentialStore
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	43	rawData
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	53	record
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	68	save
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	75	insertIfAbsent
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedCredentialStore.swift	82	delete
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	8	AppGroupStatus
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	18	SharedPreferencesStore
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	61	requireAccessible
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	65	withExclusiveAccess
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	113	readObject
+SharedSettingsKit/Sources/SharedSettingsKit/Storage/SharedPreferencesStore.swift	115	writeObject
+scripts/verify-public-target.py	34	write_input_list
+scripts/verify-public-target.py	44	project_check
+scripts/verify-public-target.py	58	visit
+scripts/verify-public-target.py	89	source_check
+scripts/verify-public-target.py	130	run
+scripts/verify-public-target.py	137	app_check
+utilities/scripts/mint-settings-profile.py	48	request
+utilities/scripts/verify-testflight-build.py	33	get
