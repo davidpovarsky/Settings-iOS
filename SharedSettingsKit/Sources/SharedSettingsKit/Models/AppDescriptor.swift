@@ -39,7 +39,9 @@ public struct AppDescriptor: Identifiable, Hashable, Codable, Sendable {
     public func matchesSearch(_ query: String) -> Bool {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return true }
-        if displayName.localizedStandardContains(trimmed) || summary.localizedStandardContains(trimmed) {
+        if id.localizedStandardContains(trimmed)
+            || displayName.localizedStandardContains(trimmed)
+            || summary.localizedStandardContains(trimmed) {
             return true
         }
         if let entry = ITorahBrandCatalog.app(id: id) {
