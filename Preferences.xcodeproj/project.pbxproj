@@ -96,6 +96,7 @@
 		836814452E5E649100F0E14D /* ScreenCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836814442E5E649100F0E14D /* ScreenCaptureView.swift */; };
 		836A7E892B981D8E00FA3223 /* AppleAccountLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836A7E882B981D8E00FA3223 /* AppleAccountLoginView.swift */; };
 		836A7E8B2B995E4000FA3223 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836A7E8A2B995E4000FA3223 /* ForgotPasswordView.swift */; };
+		836BE3A8307F2CA400F319DF /* AppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836BE3A7307F2CA400F319DF /* AppearanceView.swift */; };
 		8372142D2D91C5E30027C51D /* UIWindowExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8372142C2D91C5E30027C51D /* UIWindowExtensions.swift */; };
 		8373E7322B910AF8004285EA /* AppWebsiteActivitySheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8373E7312B910AF8004285EA /* AppWebsiteActivitySheetView.swift */; };
 		8373E7342B9162BD004285EA /* ScreenDistanceSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8373E7332B9162BD004285EA /* ScreenDistanceSheetView.swift */; };
@@ -137,6 +138,7 @@
 		83937B8A2D82315A0049AB0E /* SettingsTests.xctestplan in Resources */ = {isa = PBXBuildFile; fileRef = 83937B892D82315A0049AB0E /* SettingsTests.xctestplan */; };
 		8397F9E92CDF20E9004DFE2F /* BooksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8397F9E82CDF20E9004DFE2F /* BooksView.swift */; };
 		839C2BC42EE9FCAE002E8389 /* OBWelcomeController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839C2BC32EE9FCAE002E8389 /* OBWelcomeController.swift */; };
+		839E3B2B306D9D3B008AB20A /* DebugOverridesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 839E3B2A306D9D3B008AB20A /* DebugOverridesView.swift */; };
 		83A36C8D2DB95D7800378E45 /* ConfigureDNSView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A36C8C2DB95D7800378E45 /* ConfigureDNSView.swift */; };
 		83A36C8F2DB96E4600378E45 /* ConfigureProxyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A36C8E2DB96E4600378E45 /* ConfigureProxyView.swift */; };
 		83A3E6952CAC3091006F4643 /* FocalLengthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83A3E6942CAC3091006F4643 /* FocalLengthView.swift */; };
@@ -183,6 +185,7 @@
 		83DF95762B84266E00AEEB63 /* SiriDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DF95752B84266E00AEEB63 /* SiriDetailView.swift */; };
 		83DFA56D2DA9E17E004C3DD5 /* UIViewControllerExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83DFA56C2DA9E17E004C3DD5 /* UIViewControllerExtensions.swift */; };
 		83E2ADA72CA1D80A00DFED0C /* RecordVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E2ADA62CA1D80A00DFED0C /* RecordVideoView.swift */; };
+		83E9144E30648A8B00E8B92C /* IndexingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83E9144D30648A8B00E8B92C /* IndexingView.swift */; };
 		83EAC9042EEE4565007362F9 /* EnhancedSafetyAlertsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EAC9032EEE4565007362F9 /* EnhancedSafetyAlertsView.swift */; };
 		83EC895F2CA0F8B500389F3B /* CameraControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83EC895E2CA0F8B500389F3B /* CameraControlView.swift */; };
 		83F388632D0B6E8500085103 /* IconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83F388622D0B6E8500085103 /* IconView.swift */; };
@@ -312,6 +315,7 @@
 		836814442E5E649100F0E14D /* ScreenCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureView.swift; sourceTree = "<group>"; };
 		836A7E882B981D8E00FA3223 /* AppleAccountLoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleAccountLoginView.swift; sourceTree = "<group>"; };
 		836A7E8A2B995E4000FA3223 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
+		836BE3A7307F2CA400F319DF /* AppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceView.swift; sourceTree = "<group>"; };
 		8372142C2D91C5E30027C51D /* UIWindowExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIWindowExtensions.swift; sourceTree = "<group>"; };
 		8373E7312B910AF8004285EA /* AppWebsiteActivitySheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppWebsiteActivitySheetView.swift; sourceTree = "<group>"; };
 		8373E7332B9162BD004285EA /* ScreenDistanceSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenDistanceSheetView.swift; sourceTree = "<group>"; };
@@ -356,6 +360,7 @@
 		83937B912D8235310049AB0E /* SettingsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SettingsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8397F9E82CDF20E9004DFE2F /* BooksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksView.swift; sourceTree = "<group>"; };
 		839C2BC32EE9FCAE002E8389 /* OBWelcomeController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OBWelcomeController.swift; sourceTree = "<group>"; };
+		839E3B2A306D9D3B008AB20A /* DebugOverridesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugOverridesView.swift; sourceTree = "<group>"; };
 		83A36C8C2DB95D7800378E45 /* ConfigureDNSView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigureDNSView.swift; sourceTree = "<group>"; };
 		83A36C8E2DB96E4600378E45 /* ConfigureProxyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigureProxyView.swift; sourceTree = "<group>"; };
 		83A3E6942CAC3091006F4643 /* FocalLengthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocalLengthView.swift; sourceTree = "<group>"; };
@@ -404,6 +409,7 @@
 		83DF95752B84266E00AEEB63 /* SiriDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiriDetailView.swift; sourceTree = "<group>"; };
 		83DFA56C2DA9E17E004C3DD5 /* UIViewControllerExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIViewControllerExtensions.swift; sourceTree = "<group>"; };
 		83E2ADA62CA1D80A00DFED0C /* RecordVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordVideoView.swift; sourceTree = "<group>"; };
+		83E9144D30648A8B00E8B92C /* IndexingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndexingView.swift; sourceTree = "<group>"; };
 		83EAC9032EEE4565007362F9 /* EnhancedSafetyAlertsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EnhancedSafetyAlertsView.swift; sourceTree = "<group>"; };
 		83EC895E2CA0F8B500389F3B /* CameraControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraControlView.swift; sourceTree = "<group>"; };
 		83F388622D0B6E8500085103 /* IconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconView.swift; sourceTree = "<group>"; };
@@ -519,6 +525,7 @@
 			children = (
 				8302AD262ECD4052001BC32D /* DebugSearchView.swift */,
 				8302AD282ECD42A5001BC32D /* DebugSettingsView.swift */,
+				839E3B2A306D9D3B008AB20A /* DebugOverridesView.swift */,
 			);
 			path = Debug;
 			sourceTree = "<group>";
@@ -803,6 +810,7 @@
 				83F626D22B827EEC00ED343F /* Developer */,
 				8352DEA12D70F716004B2575 /* SettingsSearchView.swift */,
 				830976D22CDD1B2F0087F1A1 /* FollowUpView.swift */,
+				83E9144D30648A8B00E8B92C /* IndexingView.swift */,
 				83F516C32C21EB550004E87A /* AppsView.swift */,
 				832679D42EA14BC7006ECE46 /* FollowUpItems.swift */,
 			);
@@ -956,6 +964,7 @@
 				838C23222B746CF90053D4C5 /* GeneralView.swift */,
 				83815CDE2B768C2200F53A0F /* AccessibilityView.swift */,
 				833768FC2ED137E20002822F /* ActionButtonView.swift */,
+				836BE3A7307F2CA400F319DF /* AppearanceView.swift */,
 				8349E22B2C7514F6007416C5 /* ApplePencilView.swift */,
 				833C6EAB2C208A3900A8D91C /* CameraView.swift */,
 				833438CB2EC507FB0013FF3A /* ControlCenterView.swift */,
@@ -1190,6 +1199,7 @@
 				9B0100070000000000000002 /* SharedSettingsViews.swift in Sources */,
 				9B0100080000000000000002 /* DiagnosticsView.swift in Sources */,
 				9B0100090000000000000002 /* SecuritySettingsView.swift in Sources */,
+				83E9144E30648A8B00E8B92C /* IndexingView.swift in Sources */,
 				830976D32CDD1B2F0087F1A1 /* FollowUpView.swift in Sources */,
 				83D0A5222EF72ACB00DDFF4E /* OBCombinedSplashController.swift in Sources */,
 				832999532CAF93BA009AD115 /* MGHelper.swift in Sources */,
@@ -1199,6 +1209,7 @@
 				83F3F7C12ED00C4600CC1444 /* ContinuityDebuggingView.swift in Sources */,
 				83076D042C7E754600BFFAFE /* BackgroundAppRefreshView.swift in Sources */,
 				838C23262B746D290053D4C5 /* PrimarySettingsListModel.swift in Sources */,
+				836BE3A8307F2CA400F319DF /* AppearanceView.swift in Sources */,
 				8373E7322B910AF8004285EA /* AppWebsiteActivitySheetView.swift in Sources */,
 				8311D3B22EA716E300915C49 /* InternalSettingsView.swift in Sources */,
 				831C80412CA4998500306574 /* RecordSlomoView.swift in Sources */,
@@ -1312,6 +1323,7 @@
 				833C6EB22C20CE7800A8D91C /* SearchDetailView.swift in Sources */,
 				8329284B2B8578F4006611CF /* AppPermissionsView.swift in Sources */,
 				83815CED2B768E8300F53A0F /* MapsView.swift in Sources */,
+				839E3B2B306D9D3B008AB20A /* DebugOverridesView.swift in Sources */,
 				836610662DAC67CD0040E05C /* SettingsLogger.swift in Sources */,
 				8372142D2D91C5E30027C51D /* UIWindowExtensions.swift in Sources */,
 				83AE01DD2D65637C00724A34 /* AppleAccountSection.swift in Sources */,

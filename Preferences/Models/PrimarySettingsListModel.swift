@@ -50,6 +50,7 @@ enum PrimarySettingsListItemIdentifier: String {
     case screenTime = "Screen Time"
     case general = "General"
     case controlCenter = "Control Center"
+    case appearance = "Appearance"
     case actionButton = "Action Button"
     case displayAndBrightness = "Display & Brightness"
     case homeScreen = "Home Screen & App Library"
@@ -285,15 +286,20 @@ final class PrimarySettingsListModel {
                 destination: AnyView(ActionButtonView())
             ),
             SettingsItem(
+                type: .appearance,
+                icon: "com.apple.graphic-icon.dark-mode",
+                destination: AnyView(AppearanceView())
+            ),
+            SettingsItem(
                 type: .pencil,
                 icon: "com.apple.graphic-icon.pencil",
                 capabilities: [.pencil],
                 destination: AnyView(ApplePencilView())
             ),
             SettingsItem(
-                customTitle: "Apple Intelligence",
+                customTitle: "Siri",
                 type: .siri,
-                icon: "com.apple.graphic-icon.intelligence",
+                icon: "com.apple.application-icon.siri-intelligence",
                 capabilities: [.appleIntelligence],
                 destination: AnyView(SiriView())
             ),
