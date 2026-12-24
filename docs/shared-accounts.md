@@ -8,6 +8,7 @@ SharedSettingsKit is a library each participating app imports. iTorah Settings i
 | --- | --- | --- |
 | API key; OAuth access/refresh tokens; client/scopes/expiry; approved endpoint | Generic-password item in the shared Keychain group | The secure record |
 | Account label, selected account, AI provider/model choices, custom providers, migration markers and app receipts | App Group container, SharedSettingsKit/preferences-v2.json | Configuration; never grants access to a new server |
+| Models of each account, last model used (shared and per app) | Same App Group document, `account.models.*` and `account.lastModel.*` | Display and selection only; the Keychain decides whether the account exists |
 | Existing private app credentials | The owning app's storage until verified migration/cleanup | The owning app's adapter |
 | Apple Account password, unrelated sessions or browser cookies | Not collected or imported | System/provider authentication |
 
@@ -64,6 +65,26 @@ Cooperating processes use flock and atomic JSON replacement. Provider/model/fall
 Tests may inject a suite and temporary directory. Such stores report injected, never available, and are not signed-group evidence.
 
 Use ProviderIdentifier.customAI(identifier:) with a persisted UUID for new custom providers. Display-name-derived identifiers can collide. ProviderRegistry.registerCustom validates HTTPS and persists descriptors for other instances to reload. Native Apple Maps has no personal-key placeholder endpoint. Ollama addresses are device-specific; a credential-bearing connection needs an explicit HTTPS endpoint.
+
+## Shared models, last model and change signal
+
+    let accounts = SharedAccountStore.shared
+    try accounts.saveModels([SharedModel(id: "model-id", displayName: "Model", companyKey: "company")], for: reference)
+    try accounts.setModelEnabled(false, modelID: "model-id", for: reference)
+    let list = try accounts.modelList(for: reference)
+
+    try accounts.recordLastUsedModel(SharedModelSelection(reference: reference, modelID: "model-id"), appID: bundleID)
+    let last = try accounts.lastUsedModel(appID: bundleID)
+
+    for await _ in SharedPreferencesStore.shared.changes() { /* read the stores again */ }
+
+- saveModels replaces the list after a refresh. A stored model keeps its enabled state, so one app's refresh cannot undo a choice made in another. A manually typed model must be included in the list, or the next refresh removes it.
+- recordLastUsedModel updates the app's own last model and the shared one. An app without its own follows the shared one; clearLastUsedModel(appID:) returns to that state.
+- lastUsedModel is nil when the account is gone or the model is missing or disabled. Removing an account leaves an emptied entry for each app that used it, because deleting the entry would silently move that app to the shared model, possibly on another account.
+- Values are versioned. Fields and versions written by a newer kit are kept. An incompatible future format must use a new key.
+- changes() combines a Darwin notification without data and the app's return to the foreground. Suspended apps may miss the notification. Identical writes do not signal. Older kits do not send the signal, and neither do calls that write only to SharedCredentialStore.
+
+Rejected: a separate models file (account removal and model removal could no longer commit in one document); cleaning up models of accounts that seem missing on read (an app with a wrong Keychain group would erase everyone's lists); UserDefaults observation (not delivered between apps for this JSON document).
 
 ## App integration and honest status
 

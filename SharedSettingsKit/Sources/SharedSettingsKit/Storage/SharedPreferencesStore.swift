@@ -26,9 +26,13 @@ public final class SharedPreferencesStore: @unchecked Sendable {
     private let lock = NSRecursiveLock()
     private var lockDepth = 0
     private var writeFailure: String?
+    private var hasUnannouncedChange = false
+    /// Darwin notification name for this container; see `changes()`.
+    internal let changeSignalName: String
 
     public init(appGroupName: String = defaultAppGroupName) {
         self.appGroupIdentifier = appGroupName
+        self.changeSignalName = appGroupName + ".settings-changed"
         #if os(iOS) || os(macOS) || os(tvOS) || os(watchOS) || os(visionOS)
         let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupName)
         #else
@@ -43,6 +47,9 @@ public final class SharedPreferencesStore: @unchecked Sendable {
     /// Test-only storage. Does not claim that any signed App Group exists.
     public init(userDefaults: UserDefaults, testingContainerURL: URL? = nil) {
         self.appGroupIdentifier = "injected-test-storage"
+        // Scoped to the directory so tests never wake, or get woken by, real apps.
+        self.changeSignalName = "injected-test-storage."
+            + (testingContainerURL?.lastPathComponent ?? UUID().uuidString) + ".settings-changed"
         self.appGroupStatus = .injected
         self.containerURL = testingContainerURL
         self.userDefaults = userDefaults
@@ -85,6 +92,12 @@ public final class SharedPreferencesStore: @unchecked Sendable {
             #if canImport(Darwin) || canImport(Glibc)
             if descriptor >= 0 { _ = flock(descriptor, LOCK_UN); _ = close(descriptor) }
             #endif
+            // Once per transaction and after unlocking, so a woken app sees the final
+            // state. Also runs when the operation throws: earlier writes are already saved.
+            if hasUnannouncedChange {
+                hasUnannouncedChange = false
+                SharedChangeSignal.post(changeSignalName)
+            }
         }
         return try operation()
     }
@@ -116,7 +129,7 @@ public final class SharedPreferencesStore: @unchecked Sendable {
         try writeObjects([key: value])
     }
 
-    private func writeObjects(_ changes: [String: Any?]) throws {
+    internal func writeObjects(_ changes: [String: Any?]) throws {
         try withExclusiveAccess {
             guard changes.keys.allSatisfy(Self.isOwnedKey) else { throw SharedSettingsError.invalidIdentifier }
             if let url = documentURL {
@@ -127,12 +140,18 @@ public final class SharedPreferencesStore: @unchecked Sendable {
                 guard JSONSerialization.isValidJSONObject(object) else { throw SharedSettingsError.persistenceFailure }
                 do {
                     let data = try JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])
-                    try data.write(to: url, options: .atomic)
+                    // Rewriting identical content would signal other apps for nothing, and
+                    // two apps that write in response to a signal could wake each other forever.
+                    if (try? Data(contentsOf: url)) != data {
+                        try data.write(to: url, options: .atomic)
+                        hasUnannouncedChange = true
+                    }
                 } catch { throw SharedSettingsError.persistenceFailure }
             } else if let userDefaults {
                 for (key, value) in changes {
                     if let value { userDefaults.set(value, forKey: key) } else { userDefaults.removeObject(forKey: key) }
                 }
+                hasUnannouncedChange = true
             } else { throw SharedSettingsError.persistenceFailure }
             writeFailure = nil
         }
@@ -149,6 +168,25 @@ public final class SharedPreferencesStore: @unchecked Sendable {
         do { try writeObject(JSONEncoder().encode(value).base64EncodedString(), forKey: key) }
         catch let error as SharedSettingsError { throw error }
         catch { throw SharedSettingsError.persistenceFailure }
+    }
+
+    /// Untyped variant of `readCodable`, for values whose unknown fields (written by a
+    /// newer kit) must survive a read/modify/write. Decoding to a struct would drop them.
+    internal func readFields(key: String) throws -> [String: Any]? {
+        guard let value = try readObject(forKey: key) else { return nil }
+        guard let text = value as? String, let data = Data(base64Encoded: text),
+              let fields = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
+            throw SharedSettingsError.persistenceFailure
+        }
+        return fields
+    }
+
+    internal static func encodeFields(_ fields: [String: Any]) throws -> String {
+        guard JSONSerialization.isValidJSONObject(fields),
+              let data = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys]) else {
+            throw SharedSettingsError.persistenceFailure
+        }
+        return data.base64EncodedString()
     }
 
     internal func allKeys(withPrefix prefix: String) throws -> [String] {
@@ -250,6 +288,7 @@ public final class SharedPreferencesStore: @unchecked Sendable {
                         userDefaults.removeObject(forKey: key)
                     }
                 }
+                hasUnannouncedChange = true
             }
         } catch { lock.lock(); writeFailure = SharedCredentialStore.safeDescription(error); lock.unlock() }
     }

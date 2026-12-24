@@ -54,6 +54,11 @@ public final class SharedAccountStore: @unchecked Sendable {
         try record.validate()
         let name = try validatedName(displayName)
         try preferences.withExclusiveAccess {
+            // A kit without shared models may have deleted this account and left its models.
+            // Clear them before the key exists, so a new account never inherits them.
+            if try !credentials.containsCredential(for: record.reference) {
+                try removeModelData(for: record.reference)
+            }
             try credentials.save(record)
             try saveVerifiedMetadata(for: record, displayName: name)
         }
@@ -86,6 +91,8 @@ public final class SharedAccountStore: @unchecked Sendable {
             guard let value = try credentials.credential(for: providerID) else { throw SharedSettingsError.accountNotFound }
             let record = CredentialRecord(reference: reference, secret: value,
                                           approvedEndpoint: approvedEndpoint)
+            // The raw key may have been replaced without this store, so its models are not trusted.
+            try removeModelData(for: reference)
             try save(record, displayName: displayName)
         }
     }
@@ -99,6 +106,7 @@ public final class SharedAccountStore: @unchecked Sendable {
             if try preferences.readCodable(CredentialReference.self, key: defaultKey(reference.providerID)) == reference {
                 try preferences.writeObject(nil, forKey: defaultKey(reference.providerID))
             }
+            try removeModelData(for: reference)
         }
     }
 

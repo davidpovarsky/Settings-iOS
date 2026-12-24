@@ -107,6 +107,10 @@ public final class MigrationCoordinator: @unchecked Sendable {
 
     private func copyVerified(_ entry: LegacyCredentialEntry, overwriteExisting: Bool) throws -> Bool {
         let reference = entry.record.reference
+        // Same reason as SharedAccountStore.save: a new account must not inherit leftovers.
+        if try !credentialStore.containsCredential(for: reference) {
+            try accounts.removeModelData(for: reference)
+        }
         let created = try credentialStore.insertIfAbsent(entry.record)
         var actualRecord = entry.record
         var needsWrite = false

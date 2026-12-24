@@ -32,6 +32,8 @@ Things worth testing or researching before deciding whether to implement them.
 
 ## Open Questions
 
+- [ ] Shared models: decide whether manually typed models need a marker, so that a
+  refresh in another app does not remove them. Today the refreshing app must include them.
 - [ ] Record physical-device authentication/lock/restart and signed cross-app
   acceptance separately from simulator behavior. See Asana project 1221005219811737.
 - [ ] Confirm current downstream Pinkha distribution identity before adding it to
