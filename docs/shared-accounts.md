@@ -64,7 +64,7 @@ Cooperating processes use flock and atomic JSON replacement. Provider/model/fall
 
 Tests may inject a suite and temporary directory. Such stores report injected, never available, and are not signed-group evidence.
 
-Use ProviderIdentifier.customAI(identifier:) with a persisted UUID for new custom providers. Display-name-derived identifiers can collide. ProviderRegistry.registerCustom validates HTTPS and persists descriptors for other instances to reload. Native Apple Maps has no personal-key placeholder endpoint. Ollama addresses are device-specific; a credential-bearing connection needs an explicit HTTPS endpoint.
+Use ProviderIdentifier.customAI(identifier:) with a persisted UUID for new custom providers. Display-name-derived identifiers can collide. ProviderRegistry.registerCustom validates HTTPS and persists descriptors for other instances to reload. The descriptor's `api` holds the request format; nil means OpenAI-compatible, and unknown values are kept. An older kit that saves the same provider again drops it. customProviders() lists them and throws when they cannot be read. Rejected: a second list for the format, because descriptors were shared already and two lists could disagree. Native Apple Maps has no personal-key placeholder endpoint. Ollama addresses are device-specific; a credential-bearing connection needs an explicit HTTPS endpoint.
 
 ## Shared models, last model and change signal
 
@@ -79,6 +79,7 @@ Use ProviderIdentifier.customAI(identifier:) with a persisted UUID for new custo
     for await _ in SharedPreferencesStore.shared.changes() { /* read the stores again */ }
 
 - saveModels replaces the list after a refresh. A stored model keeps its enabled state, so one app's refresh cannot undo a choice made in another. A manually typed model must be included in the list, or the next refresh removes it.
+- addModels adds to the list in one transaction and leaves existing models as they are. Do not read the list and call saveModels for this: another app's change in between would be lost.
 - recordLastUsedModel updates the app's own last model and the shared one. An app without its own follows the shared one; clearLastUsedModel(appID:) returns to that state.
 - lastUsedModel is nil when the account is gone or the model is missing or disabled. Removing an account leaves an emptied entry for each app that used it, because deleting the entry would silently move that app to the shared model, possibly on another account.
 - Values are versioned. Fields and versions written by a newer kit are kept. An incompatible future format must use a new key.

@@ -16,6 +16,14 @@ public struct CredentialReference: Hashable, Codable, Sendable, Identifiable {
         return (try? JSONEncoder().encode(components).base64EncodedString()) ?? ""
     }
 
+    /// Reads back an `id` that another component kept. Nil for any other text.
+    public init?(id: String) {
+        guard let data = Data(base64Encoded: id),
+              let parts = try? JSONDecoder().decode([String].self, from: data), parts.count == 2 else { return nil }
+        self.init(providerID: ProviderIdentifier(rawValue: parts[0]), accountID: parts[1])
+        guard self.id == id, (try? validate()) != nil else { return nil }
+    }
+
     internal var storageKey: String {
         accountID == "primary" ? providerID.rawValue : "account.v2.\(id)"
     }

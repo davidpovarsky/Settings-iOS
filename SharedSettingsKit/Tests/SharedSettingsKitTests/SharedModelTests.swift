@@ -78,6 +78,20 @@ final class SharedModelTests: XCTestCase {
         ])
     }
 
+    func testAddingAModelKeepsTheOthersAndTheirState() throws {
+        try appB.addModels([SharedModel(id: "typed")], for: work)
+        XCTAssertEqual(try appA.modelList(for: work)?.refreshedAt, .distantPast)
+        let date = Date(timeIntervalSinceReferenceDate: 1_000)
+        try appA.saveModels([SharedModel(id: "one"), SharedModel(id: "two")], for: work, refreshedAt: date)
+        try appA.setModelEnabled(false, modelID: "two", for: work)
+        try appB.addModels([SharedModel(id: "two", displayName: "Other"), SharedModel(id: "three")], for: work)
+        let list = try XCTUnwrap(appA.modelList(for: work))
+        XCTAssertEqual(list.models, [SharedModel(id: "one"), SharedModel(id: "two", isEnabled: false), SharedModel(id: "three")])
+        XCTAssertEqual(list.refreshedAt, date)
+        XCTAssertThrowsError(try appA.addModels([SharedModel(id: "x")],
+            for: CredentialReference(providerID: .openAI, accountID: "missing")))
+    }
+
     func testInvalidInputIsRejectedWithoutChangingTheList() throws {
         try appA.saveModels([SharedModel(id: "m-1")], for: work)
         for id in ["", " m", "line\nbreak", String(repeating: "x", count: 129)] {

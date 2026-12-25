@@ -114,6 +114,15 @@ public final class SharedAccountStore: @unchecked Sendable {
         try accounts(for: providerID).first(where: \.isDefault)?.reference
     }
 
+    /// The default a person chose, or nil. `isDefault` and `defaultAccount(for:)` fall back to
+    /// the first account; an app that must not pick an account by itself reads this instead.
+    public func chosenDefaultAccount(for providerID: ProviderIdentifier) throws -> CredentialReference? {
+        try preferences.requireAccessible()
+        guard let chosen = try preferences.readCodable(CredentialReference.self, key: defaultKey(providerID)),
+              try credentials.containsCredential(for: chosen) else { return nil }
+        return chosen
+    }
+
     public func setDefaultAccount(_ reference: CredentialReference) throws {
         try preferences.withExclusiveAccess {
             guard try credentials.containsCredential(for: reference) else { throw SharedSettingsError.accountNotFound }

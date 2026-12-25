@@ -45,14 +45,20 @@ public final class ProviderRegistry: @unchecked Sendable {
         providers.removeValue(forKey: id)
     }
 
+    /// The providers people defined, in any app, read now. Unlike `providers(in:)` it throws
+    /// when they cannot be read, so that "unreadable" is never shown as "there are none".
+    public func customProviders() throws -> [ProviderDescriptor] {
+        try preferences.allKeys(withPrefix: "customProvider.").compactMap { key in
+            guard let descriptor = try preferences.readCodable(ProviderDescriptor.self, key: key) else { return nil }
+            try validateCustom(descriptor)
+            guard key == "customProvider.\(descriptor.id.rawValue)" else { throw SharedSettingsError.invalidIdentifier }
+            return descriptor
+        }
+    }
+
     private func refreshCustomProviders() {
         do {
-            let saved: [ProviderDescriptor] = try preferences.allKeys(withPrefix: "customProvider.").compactMap { key in
-                guard let descriptor = try preferences.readCodable(ProviderDescriptor.self, key: key) else { return nil }
-                try validateCustom(descriptor)
-                guard key == "customProvider.\(descriptor.id.rawValue)" else { throw SharedSettingsError.invalidIdentifier }
-                return descriptor
-            }
+            let saved = try customProviders()
             lock.lock(); defer { lock.unlock() }
             providers = providers.filter { !$0.key.rawValue.hasPrefix("ai.custom.") }
             for descriptor in saved { providers[descriptor.id] = descriptor }

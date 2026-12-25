@@ -48,6 +48,23 @@ extension SharedAccountStore {
         }
     }
 
+    /// Adds models without a refresh, in one transaction: reading the list and calling
+    /// `saveModels` separately could drop a model another app adds in between. Models that
+    /// are already listed stay exactly as they are, including a disabled one.
+    public func addModels(_ models: [SharedModel], for reference: CredentialReference) throws {
+        try preferences.withExclusiveAccess {
+            try requireAccount(reference)
+            let current = try modelList(for: reference)
+            let known = Set(current?.models.map(\.id) ?? [])
+            let new = models.filter { !known.contains($0.id) }
+            guard !new.isEmpty else { return }
+            // Not a refresh, so the date of the last one is kept. A list that was never
+            // fetched is dated in the distant past, and apps know to fetch it.
+            try saveModels((current?.models ?? []) + new, for: reference,
+                           refreshedAt: current?.refreshedAt ?? .distantPast)
+        }
+    }
+
     public func setModelEnabled(_ isEnabled: Bool, modelID: String, for reference: CredentialReference) throws {
         try preferences.withExclusiveAccess {
             try requireAccount(reference)
