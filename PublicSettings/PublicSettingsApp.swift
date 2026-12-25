@@ -9,6 +9,8 @@ struct PublicSettingsApp: App {
     @StateObject private var pushSMCP = ITorahPushSMCPCoordinator.shared
     @Environment(\.scenePhase) private var scenePhase
 
+    init() { AppOpening.shared.install(.signedIn) }
+
     var body: some Scene {
         WindowGroup {
             root
