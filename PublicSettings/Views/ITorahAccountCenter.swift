@@ -158,6 +158,7 @@ struct ITorahAccountCenter: View {
         .accessibilityIdentifier("screen.itorahAccount")
         .sheet(item: $nativeAuthMode) { mode in
             ITorahAuthView(store: accountStore, initialMode: mode) { _ in
+                AppOpening.shared.play()
                 Task {
                     await pushSMCP.syncPushToSignedInAccount()
                     ITorahConduitSyncEngine.shared.reconcileBackgroundLocation()
