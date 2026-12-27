@@ -754,7 +754,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Examples/SharingPeer/SharingPeer.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Examples/SharingPeer/Info.plist;
@@ -995,7 +995,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = PublicSettings/iTorahSettings.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Examples/SharingPeer/SharingPeer.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Examples/SharingPeer/Info.plist;

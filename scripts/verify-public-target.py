@@ -16,6 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+APP_ATTEST = "com.apple.developer.devicecheck.appattest-environment"
+MAIN_ENTITLEMENTS = "PublicSettings/iTorahSettings.entitlements"
+
 FORBIDDEN = (
     r"/System/Library/(?:PrivateFrameworks|PreferenceBundles)",
     r"/private/var/containers/Shared/SystemGroup",
@@ -30,13 +33,13 @@ FORBIDDEN = (
 ALLOWED_IMPORTS = {"Core", "FeedbackUI", "Foundation", "SwiftUI", "UIKit", "Security", "LocalAuthentication",
                    "SharedSettingsKit", "Darwin", "Glibc", "CryptoKit", "Combine", "OSLog",
                    "AppIntents", "GeoToolbox", "UserNotifications", "AuthenticationServices",
-                   "ActivityKit", "WidgetKit", "UniformTypeIdentifiers",
+                   "ActivityKit", "WidgetKit", "UniformTypeIdentifiers", "DeviceCheck",
                    "iTorahShortcutsKit", "BarkPushEngine", "BarkNotificationProcessors", "iTorahAccountKit", "iTorahAccountUI", "iTorahConduitKit", "HanlinChatUI", "HanlinLocalization", "HanlinPresentationKit"}
 
 
 def write_input_list(root: Path) -> None:
     """Declare every read to Xcode; parent-directory inputs are not recursive."""
-    paths = []
+    paths = [root / "Examples/SharingPeer/SharingPeer.entitlements"]
     for relative in ("PublicSettings", "SharedSettingsKit/Sources", "iTorahSettingsNotificationService", "iTorahSettingsWidgets"):
         directory = root / relative
         paths.extend([directory, *directory.rglob("*")])
@@ -56,6 +59,13 @@ def project_check(root: Path) -> dict:
     if len(targets) != 1:
         raise ValueError("Expected exactly one public application target")
     target = targets[0]
+    for obj in objects.values():
+        if obj.get("isa") != "PBXNativeTarget":
+            continue
+        for config in objects[obj["buildConfigurationList"]]["buildConfigurations"]:
+            path = objects[config]["buildSettings"].get("CODE_SIGN_ENTITLEMENTS")
+            if (path == MAIN_ENTITLEMENTS) != (obj is target):
+                raise ValueError("Only iTorahSettings must use the main App Attest entitlements")
     resolved = {}
 
     def visit(identifier: str, parent: Path) -> None:
@@ -125,9 +135,17 @@ def source_check(root: Path) -> dict:
     plist = plistlib.loads(root.joinpath("PublicSettings/Info.plist").read_bytes())
     if plist.get("NSAppTransportSecurity", {}).get("NSAllowsArbitraryLoads"):
         failures.append("ATS arbitrary-loads exception is not permitted")
-    ent = plistlib.loads(root.joinpath("PublicSettings/iTorahSettings.entitlements").read_bytes())
-    if set(ent) != {"aps-environment", "com.apple.developer.applesignin", "com.apple.developer.healthkit", "com.apple.developer.usernotifications.communication", "com.apple.developer.usernotifications.time-sensitive", "com.apple.security.application-groups", "keychain-access-groups"}:
+    ent = plistlib.loads(root.joinpath(MAIN_ENTITLEMENTS).read_bytes())
+    if set(ent) != {"aps-environment", APP_ATTEST, "com.apple.developer.applesignin", "com.apple.developer.healthkit", "com.apple.developer.usernotifications.communication", "com.apple.developer.usernotifications.time-sensitive", "com.apple.security.application-groups", "keychain-access-groups"}:
         failures.append("Unreviewed production entitlement")
+    if ent.get(APP_ATTEST) != "production":
+        failures.append("Missing or invalid production App Attest entitlement")
+    main_setting = f"CODE_SIGN_ENTITLEMENTS: {MAIN_ENTITLEMENTS}"
+    if main_setting not in production or spec.count(main_setting) != 1:
+        failures.append("Only iTorahSettings must use the main App Attest entitlements")
+    for path in re.findall(r"(?m)^\s*CODE_SIGN_ENTITLEMENTS: (\S+)$", spec):
+        if path != MAIN_ENTITLEMENTS and APP_ATTEST in plistlib.loads((root / path).read_bytes()):
+            failures.append(f"App Attest is reserved for iTorahSettings: {path}")
     if ent.get("aps-environment") not in {"development", "production"}:
         failures.append("Invalid aps-environment entitlement")
     if ent.get("com.apple.security.application-groups") != ["group.com.itorah.shared"]:
@@ -156,6 +174,8 @@ def app_check(app: Path) -> dict:
     executable = app / info["CFBundleExecutable"]
     run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(app)])
     signed = plistlib.loads(run(["/usr/bin/codesign", "--display", "--entitlements", "-", "--xml", str(app)]))
+    if signed.get(APP_ATTEST) != "production":
+        raise ValueError("Signed app is missing production App Attest")
     # openssl cms is read-only and does not import certificates into the login keychain.
     profile = plistlib.loads(run(["/usr/bin/openssl", "cms", "-verify", "-inform", "DER", "-in",
                                  str(app / "embedded.mobileprovision"), "-noverify"]))

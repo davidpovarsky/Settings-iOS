@@ -1,5 +1,6 @@
 import BarkNotificationProcessors
 import BarkPushEngine
+import DeviceCheck
 import Foundation
 import iTorahAccountKit
 import iTorahShortcutsKit
@@ -7,30 +8,172 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
+struct PushRegistrationFailure: Codable, Equatable {
+    enum Stage: String, Codable {
+        case permission, apnsToken, attestation, registrationServer, accountLink
+    }
+
+    enum Code: String, Codable {
+        case denied, timedOut, network, unsupported, deviceCheck, keychain
+        case invalidResponse, http, linkUnconfirmed, linkRetryUnconfirmed, unknown
+    }
+
+    let stage: Stage
+    let code: Code
+    let timestamp: Date
+    let dcErrorCode: Int?
+    let httpStatus: Int?
+
+    init(_ stage: Stage, _ code: Code, at timestamp: Date, dcErrorCode: Int? = nil, httpStatus: Int? = nil) {
+        self.stage = stage
+        self.code = code
+        self.timestamp = timestamp
+        self.dcErrorCode = dcErrorCode
+        self.httpStatus = httpStatus
+    }
+
+    static func classify(_ error: Error, during stage: Stage, at time: Date) -> Self {
+        // Only the domain and numeric code are safe. Even localized descriptions can contain request data.
+        let nsError = error as NSError
+        if nsError.domain == DCError.errorDomain {
+            return Self(.attestation, .deviceCheck, at: time, dcErrorCode: nsError.code)
+        }
+        if let registration = error as? ITorahPairingClient.RegistrationError {
+            switch registration {
+            case .unsupported: return Self(.attestation, .unsupported, at: time)
+            case .keychain: return Self(stage, .keychain, at: time)
+            case .invalidResponse: return Self(stage, .invalidResponse, at: time)
+            case .server(let status): return Self(stage, .http, at: time, httpStatus: status)
+            }
+        }
+        if let urlError = error as? URLError {
+            switch urlError.code {
+            case .timedOut:
+                return Self(stage, .timedOut, at: time)
+            case .notConnectedToInternet, .networkConnectionLost, .cannotConnectToHost,
+                 .cannotFindHost, .dnsLookupFailed, .dataNotAllowed, .internationalRoamingOff:
+                return Self(stage, .network, at: time)
+            default: break
+            }
+        }
+        return Self(stage, error is DecodingError ? .invalidResponse : .unknown, at: time)
+    }
+
+    var message: String {
+        switch code {
+        case .denied:
+            return NSLocalizedString("Notification permission was not granted.", comment: "")
+        case .unsupported:
+            return NSLocalizedString("Automatic App Attest registration is unavailable on this device.", comment: "")
+        case .keychain:
+            return NSLocalizedString("Unable to save device push credentials in Keychain.", comment: "")
+        case .invalidResponse:
+            return NSLocalizedString("Unexpected response from the iTorah Push server. Please retry.", comment: "")
+        case .http:
+            guard let status = httpStatus else { return code.rawValue }
+            let format = NSLocalizedString("The iTorah Push server returned an error (HTTP %d). Please retry.", comment: "")
+            return String(format: format, status)
+        default:
+            return code.rawValue
+        }
+    }
+
+    func canRetry(at now: Date) -> Bool {
+        guard now.timeIntervalSince(timestamp) >= 60 else { return false }
+        switch code {
+        case .timedOut, .network, .linkUnconfirmed:
+            return true
+        case .deviceCheck:
+            return dcErrorCode == DCError.Code.serverUnavailable.rawValue
+        case .http:
+            guard let status = httpStatus else { return false }
+            return status == 408 || status == 429 || (500...599).contains(status)
+        default:
+            return false
+        }
+    }
+}
+
 @MainActor
 final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     static let shared = ITorahPushSMCPCoordinator()
 
+    struct Services {
+        var now: () -> Date = Date.init
+        var authorization: @MainActor () async -> UNAuthorizationStatus = { await iTorahBridge.shared.authorizationStatus() }
+        var requestPermission: @MainActor () async throws -> Bool = { try await iTorahBridge.shared.requestAuthorization() }
+        var requestToken: @MainActor () -> Void = { UIApplication.shared.registerForRemoteNotifications() }
+        var cachedKey: () -> String? = { ITorahPairingClient.cachedDeviceKey() }
+        var register: @MainActor (String) async throws -> String = { try await ITorahPairingClient.registeredKey(token: $0) }
+        var pair: @MainActor (String) async throws -> ITorahPairingClient.PairingCodeResult = {
+            try await ITorahPairingClient.registerWithPairingCode(token: $0)
+        }
+        var refreshProfile: @MainActor () async -> Void = { await ITorahAccountStore.shared.refreshActiveProfile() }
+        var link: @MainActor (String) async -> Bool? = { key in
+            let store = ITorahAccountStore.shared
+            guard let subject = store.activeAccount?.subject else { return nil }
+            await store.linkPushKeyIfSignedIn(key)
+            // AccountKit swallows transport failures. Only report the observable state of the same account.
+            guard store.activeAccount?.subject == subject else { return nil }
+            return store.activeSession?.pushLinked
+        }
+        var drainInbox: @MainActor () async -> Void = { await ITorahBridgeRelay.drainInbox() }
+    }
+
+    private let services: Services
+    private let defaults: UserDefaults
+    private static let failureKey = "itorah.push.registrationFailure.v1"
+
     @Published private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
     @Published private(set) var deviceKey: String?
     @Published private(set) var pairingCode: String?
+    @Published private(set) var lastFailure: PushRegistrationFailure?
     @Published private(set) var lastError: String?
     @Published private(set) var isRegistering = false
-    private(set) var registrationTimedOut = false
+    var registrationTimedOut: Bool {
+        !isRegistering && lastFailure?.stage == .apnsToken && lastFailure?.code == .timedOut
+    }
     private var apnsTimeout: Task<Void, Never>?
     private var pairingInProgress = false
+    private var automaticLinkInProgress = false
+
+    init(defaults: UserDefaults = .standard, services: Services = Services()) {
+        self.defaults = defaults
+        self.services = services
+        super.init()
+        if let data = defaults.data(forKey: Self.failureKey),
+           let failure = try? JSONDecoder().decode(PushRegistrationFailure.self, from: data) {
+            lastFailure = failure
+            lastError = failure.message
+        }
+    }
+
+    private func record(_ failure: PushRegistrationFailure) {
+        lastFailure = failure
+        lastError = failure.message
+        defaults.set(try? JSONEncoder().encode(failure), forKey: Self.failureKey)
+    }
+
+    private func record(_ error: Error, during stage: PushRegistrationFailure.Stage) {
+        record(.classify(error, during: stage, at: services.now()))
+    }
+
+    private func clearFailure() {
+        lastFailure = nil
+        lastError = nil
+        defaults.removeObject(forKey: Self.failureKey)
+    }
 
     private func requestAPNs() {
         guard !isRegistering else { return }
         isRegistering = true
         lastError = nil
-        registrationTimedOut = false
         apnsTimeout = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(30)) } catch { return }
             guard let self, !Task.isCancelled else { return }
             self.handleAPNsRegistrationFailure(URLError(.timedOut))
         }
-        UIApplication.shared.registerForRemoteNotifications()
+        services.requestToken()
     }
 
     private var bootstrapped = false
@@ -85,7 +228,7 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func bootstrap() {
         guard !bootstrapped else { return }
         bootstrapped = true
-        deviceKey = ITorahPairingClient.cachedDeviceKey()
+        deviceKey = services.cachedKey()
         accountStore.setPushKeyProvider { [weak self] in
             self?.deviceKey ?? ITorahPairingClient.cachedDeviceKey()
         }
@@ -97,51 +240,69 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             await ITorahBridgeRelay.shared.configureHostSubmitHandler { draft in
                 try await iTorahHostBridge.submit(draft)
             }
-            await refreshState()
-            if lastError == nil,
-               [.authorized, .provisional, .ephemeral].contains(authorizationStatus) {
-                requestAPNs()
-            }
-            await accountStore.refreshActiveProfile()
-            if let key = deviceKey {
-                await accountStore.linkPushKeyIfSignedIn(key)
-            }
+            await refreshRegistration(onLaunch: true)
         }
     }
 
     func refreshOnForeground() {
         Task {
-            await refreshState()
-            if deviceKey == nil, pairingCode == nil, lastError == nil,
-               [.authorized, .provisional, .ephemeral].contains(authorizationStatus) {
-                requestAPNs()
-            }
-            await accountStore.refreshActiveProfile()
-            if let key = deviceKey {
-                await accountStore.linkPushKeyIfSignedIn(key)
-            }
-            await ITorahBridgeRelay.drainInbox()
+            await refreshRegistration()
+            await services.drainInbox()
         }
     }
 
+    private func shouldRequestToken(onLaunch: Bool) -> Bool {
+        guard !isRegistering, pairingCode == nil,
+              [.authorized, .provisional, .ephemeral].contains(authorizationStatus) else { return false }
+        guard let failure = lastFailure else { return onLaunch || deviceKey == nil }
+        switch failure.stage {
+        case .permission:
+            return true // Authorization was granted in Settings.
+        case .accountLink:
+            return deviceKey == nil
+        default:
+            // An old cached key does not prove that renewal for the current APNs token succeeded.
+            return failure.canRetry(at: services.now())
+        }
+    }
+
+    func refreshRegistration(onLaunch: Bool = false) async {
+        await refreshState()
+        let requestingToken = shouldRequestToken(onLaunch: onLaunch)
+        if requestingToken { requestAPNs() }
+        await services.refreshProfile()
+        guard !requestingToken, !isRegistering, !automaticLinkInProgress,
+              let key = deviceKey, pairingCode == nil else { return }
+        if let failure = lastFailure {
+            guard failure.stage == .accountLink, failure.canRetry(at: services.now()) else { return }
+        }
+        automaticLinkInProgress = true
+        defer { automaticLinkInProgress = false }
+        await linkAccount(key, retrying: lastFailure != nil)
+    }
+
     func refreshState() async {
-        authorizationStatus = await iTorahBridge.shared.authorizationStatus()
-        deviceKey = ITorahPairingClient.cachedDeviceKey()
+        authorizationStatus = await services.authorization()
+        deviceKey = services.cachedKey()
+    }
+
+    private func requestPermission() async throws -> Bool {
+        do {
+            let granted = try await services.requestPermission()
+            authorizationStatus = await services.authorization()
+            if !granted {
+                record(.init(.permission, .denied, at: services.now()))
+            }
+            return granted
+        } catch {
+            record(error, during: .permission)
+            throw error
+        }
     }
 
     func enablePushAndRegister() async {
         lastError = nil
-        do {
-            let granted = try await iTorahBridge.shared.requestAuthorization()
-            authorizationStatus = await iTorahBridge.shared.authorizationStatus()
-            guard granted else {
-                lastError = NSLocalizedString("Notification permission was not granted.", comment: "")
-                return
-            }
-            requestAPNs()
-        } catch {
-            lastError = Self.friendlyError(error)
-        }
+        if (try? await requestPermission()) == true { requestAPNs() }
     }
 
     func handleAPNsDeviceToken(_ tokenData: Data) {
@@ -155,46 +316,60 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     func handleAPNsRegistrationFailure(_ error: Error) {
         apnsTimeout?.cancel()
         guard !pairingInProgress else { return }
-        registrationTimedOut = (error as? URLError)?.code == .timedOut
         isRegistering = false
-        lastError = Self.friendlyError(error)
+        record(error, during: .apnsToken)
     }
 
     func registerDeviceToken(_ hexToken: String) async {
+        apnsTimeout?.cancel()
         isRegistering = true
         lastError = nil
-        registrationTimedOut = false
         pairingInProgress = true
         defer { isRegistering = false; pairingInProgress = false }
         do {
-            let key = try await ITorahPairingClient.registeredKey(token: hexToken)
-            deviceKey = key
-            pairingCode = nil
-            await accountStore.linkPushKeyIfSignedIn(key)
-            await ITorahBridgeRelay.drainInbox()
+            let key = try await services.register(hexToken)
+            await acceptRegisteredKey(key)
+            await services.drainInbox()
             await refreshState()
         } catch ITorahPairingClient.RegistrationError.unsupported {
             await fallbackPairingCodeRegistration(hexToken)
         } catch ITorahPairingClient.RegistrationError.server(let status) where status == 503 || status == 403 {
             await fallbackPairingCodeRegistration(hexToken)
         } catch {
-            lastError = Self.friendlyError(error)
+            record(error, during: .registrationServer)
         }
     }
 
     private func fallbackPairingCodeRegistration(_ hexToken: String) async {
         do {
-            switch try await ITorahPairingClient.registerWithPairingCode(token: hexToken) {
+            switch try await services.pair(hexToken) {
             case .paired(let key):
-                deviceKey = key
-                pairingCode = nil
-                await accountStore.linkPushKeyIfSignedIn(key)
+                await acceptRegisteredKey(key)
             case .pending(let code, _):
                 pairingCode = code
+                clearFailure()
             }
             await refreshState()
         } catch {
-            lastError = Self.friendlyError(error)
+            record(error, during: .registrationServer)
+        }
+    }
+
+    private func acceptRegisteredKey(_ key: String) async {
+        deviceKey = key
+        pairingCode = nil
+        clearFailure()
+        await linkAccount(key)
+    }
+
+    private func linkAccount(_ key: String, retrying: Bool = false) async {
+        guard let linked = await services.link(key), deviceKey == key,
+              lastFailure == nil || lastFailure?.stage == .accountLink else { return }
+        if !linked {
+            // AccountKit doesn't distinguish temporary and permanent errors. Retry an unconfirmed link once.
+            record(.init(.accountLink, retrying ? .linkRetryUnconfirmed : .linkUnconfirmed, at: services.now()))
+        } else if lastFailure?.stage == .accountLink {
+            clearFailure()
         }
     }
 
@@ -216,11 +391,10 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     /// with `.silent` delivery so the iOS `WFNotificationTrigger` automation on `iTorah SMCP`
     /// runs silently in the background without ever opening Apple's Shortcuts app.
     func triggerSMCPViaSilentNotification() async throws {
-        var status = await iTorahBridge.shared.authorizationStatus()
+        var status = await services.authorization()
         if status == .notDetermined {
-            let granted = try await iTorahBridge.shared.requestAuthorization()
-            status = await iTorahBridge.shared.authorizationStatus()
-            authorizationStatus = status
+            let granted = try await requestPermission()
+            status = authorizationStatus
             guard granted else {
                 throw NSError(
                     domain: "ITorahSMCP",
@@ -256,26 +430,14 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     }
 
     func syncPushToSignedInAccount() async {
-        guard let key = deviceKey ?? ITorahPairingClient.cachedDeviceKey() else { return }
-        await accountStore.linkPushKeyIfSignedIn(key)
+        guard let key = deviceKey ?? services.cachedKey() else { return }
+        deviceKey = key
+        await linkAccount(key)
         await refreshState()
     }
 
     static func friendlyError(_ error: Error) -> String {
-        if let regError = error as? ITorahPairingClient.RegistrationError {
-            switch regError {
-            case .unsupported:
-                return NSLocalizedString("Automatic App Attest registration is unavailable on this device.", comment: "")
-            case .keychain:
-                return NSLocalizedString("Unable to save device push credentials in Keychain.", comment: "")
-            case .invalidResponse:
-                return NSLocalizedString("Unexpected response from the iTorah Push server. Please retry.", comment: "")
-            case .server(let code):
-                let format = NSLocalizedString("The iTorah Push server returned an error (HTTP %d). Please retry.", comment: "")
-                return String(format: format, code)
-            }
-        }
-        return error.localizedDescription
+        PushRegistrationFailure.classify(error, during: .registrationServer, at: Date()).message
     }
 
     private func installDarwinBridgeObserver() {

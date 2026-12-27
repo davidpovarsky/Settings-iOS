@@ -32,6 +32,10 @@ Things worth testing or researching before deciding whether to implement them.
 
 ## Open Questions
 
+- [ ] When updating AccountKit, check whether `linkPushKeyIfSignedIn` can return
+  a typed result. At `e8a7e8e9` it catches all errors, so the coordinator can
+  observe an unconfirmed link but cannot distinguish HTTP rejection from an
+  offline request or detect a failed renewal when `pushLinked` was already true.
 - [ ] Record physical-device authentication/lock/restart and signed cross-app
   acceptance separately from simulator behavior. See Asana project 1221005219811737.
 - [ ] Confirm current downstream Pinkha distribution identity before adding it to

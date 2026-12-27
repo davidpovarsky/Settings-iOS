@@ -1,3 +1,4 @@
+$(SRCROOT)/Examples/SharingPeer/SharingPeer.entitlements
 $(SRCROOT)/PublicSettings
 $(SRCROOT)/PublicSettings/Assets.xcassets
 $(SRCROOT)/PublicSettings/Assets.xcassets/AppIconMaktabah.imageset

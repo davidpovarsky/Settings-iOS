@@ -133,13 +133,13 @@ targets:
     platform: iOS
     sources:
       - path: Examples/SharingPeer
-        excludes: [Info.plist]
+        excludes: [Info.plist, SharingPeer.entitlements]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.itorah.settings.qa.peer
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Examples/SharingPeer/Info.plist
-        CODE_SIGN_ENTITLEMENTS: PublicSettings/iTorahSettings.entitlements
+        CODE_SIGN_ENTITLEMENTS: Examples/SharingPeer/SharingPeer.entitlements
         SKIP_INSTALL: YES
     dependencies:
       - package: SharedSettingsKit
