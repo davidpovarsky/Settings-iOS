@@ -79,6 +79,12 @@ struct PushRegistrationFailure: Codable, Equatable {
         }
     }
 
+    /// Closed values only, short enough to read aloud: "attestation-deviceCheck-3".
+    var displayCode: String {
+        ([stage.rawValue, code.rawValue] + [dcErrorCode ?? httpStatus].compactMap { $0.map(String.init) })
+            .joined(separator: "-")
+    }
+
     func canRetry(at now: Date) -> Bool {
         guard now.timeIntervalSince(timestamp) >= 60 else { return false }
         switch code {

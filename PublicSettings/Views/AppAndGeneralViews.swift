@@ -119,6 +119,32 @@ struct GeneralSettingsView: View {
                 }
                 .accessibilityIdentifier("settings.openSystem")
             }
+            // Without this row a failed registration is invisible, and agent calls simply never arrive.
+            Section("Notifications") {
+                LabeledContent("Status") { Text(LocalizedStringKey(push.statusBadge)) }
+                    .accessibilityIdentifier("settings.push.status")
+                if let failure = push.lastFailure, !push.isRegistering {
+                    LabeledContent("Error Code") {
+                        Text(verbatim: failure.displayCode)
+                            .monospaced()
+                            .textSelection(.enabled)
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
+                    .accessibilityIdentifier("settings.push.error")
+                }
+                if push.statusBadge != "Connected" {
+                    Button {
+                        Task {
+                            await push.enablePushAndRegister()
+                            await push.syncPushToSignedInAccount()
+                        }
+                    } label: {
+                        Label("Connect Notifications", systemImage: "bell.badge")
+                    }
+                    .disabled(push.isRegistering)
+                    .accessibilityIdentifier("settings.push.connect")
+                }
+            }
             Section("About") {
                 LabeledContent("App") { Text("iTorah Account") }
                 LabeledContent("Version", value: version)

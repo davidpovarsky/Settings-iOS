@@ -26,3 +26,10 @@ only to foreground returns within the same run.
 Account-link failures and their retry limit now clear on relaunch, sign-out,
 account switch or a linked profile. Account identity stays in memory. Superseded
 token and link callbacks must never replace a newer result or end its progress.
+
+## 2026-12-27 — Notification status in General, build 2128
+
+General now shows whether notifications are connected, the closed error code when
+registration failed, and a button to connect. Before this there was no sign on
+screen that registration had failed. Builds 2126 and 2127 were already used.
+The push server accepts only listed builds, so add each new build number there.
