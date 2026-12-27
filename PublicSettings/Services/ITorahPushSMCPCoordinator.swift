@@ -1,5 +1,6 @@
 import BarkNotificationProcessors
 import BarkPushEngine
+import Combine
 import DeviceCheck
 import Foundation
 import iTorahAccountKit
@@ -109,6 +110,11 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
             try await ITorahPairingClient.registerWithPairingCode(token: $0)
         }
         var refreshProfile: @MainActor () async -> Void = { await ITorahAccountStore.shared.refreshActiveProfile() }
+        var observeAccount: @MainActor (@escaping (String?, Bool) -> Void) -> AnyCancellable = { update in
+            ITorahAccountStore.shared.$activeSession.sink { session in
+                update(session?.account.subject, session?.pushLinked == true)
+            }
+        }
         var link: @MainActor (String) async -> Bool? = { key in
             let store = ITorahAccountStore.shared
             guard let subject = store.activeAccount?.subject else { return nil }
@@ -134,8 +140,11 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         !isRegistering && lastFailure?.stage == .apnsToken && lastFailure?.code == .timedOut
     }
     private var apnsTimeout: Task<Void, Never>?
-    private var pairingInProgress = false
-    private var automaticLinkInProgress = false
+    private var registrationID: UUID?
+    private var linkID: UUID?
+    private var accountObservation: AnyCancellable?
+    private var accountSubject: String?
+    private var pushLinked = false
 
     init(defaults: UserDefaults = .standard, services: Services = Services()) {
         self.defaults = defaults
@@ -143,8 +152,21 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         super.init()
         if let data = defaults.data(forKey: Self.failureKey),
            let failure = try? JSONDecoder().decode(PushRegistrationFailure.self, from: data) {
-            lastFailure = failure
-            lastError = failure.message
+            if failure.stage == .accountLink {
+                defaults.removeObject(forKey: Self.failureKey)
+            } else {
+                lastFailure = failure
+                lastError = failure.message
+            }
+        }
+        accountObservation = services.observeAccount { [weak self] subject, linked in
+            guard let self else { return }
+            if subject != self.accountSubject || subject == nil || linked {
+                self.linkID = nil
+                if self.lastFailure?.stage == .accountLink { self.clearFailure() }
+            }
+            self.accountSubject = subject
+            self.pushLinked = linked
         }
     }
 
@@ -254,7 +276,8 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     private func shouldRequestToken(onLaunch: Bool) -> Bool {
         guard !isRegistering, pairingCode == nil,
               [.authorized, .provisional, .ephemeral].contains(authorizationStatus) else { return false }
-        guard let failure = lastFailure else { return onLaunch || deviceKey == nil }
+        if onLaunch { return true }
+        guard let failure = lastFailure else { return deviceKey == nil }
         switch failure.stage {
         case .permission:
             return true // Authorization was granted in Settings.
@@ -271,18 +294,18 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         let requestingToken = shouldRequestToken(onLaunch: onLaunch)
         if requestingToken { requestAPNs() }
         await services.refreshProfile()
-        guard !requestingToken, !isRegistering, !automaticLinkInProgress,
+        guard !requestingToken, !isRegistering, linkID == nil, accountSubject != nil, !pushLinked,
               let key = deviceKey, pairingCode == nil else { return }
         if let failure = lastFailure {
             guard failure.stage == .accountLink, failure.canRetry(at: services.now()) else { return }
         }
-        automaticLinkInProgress = true
-        defer { automaticLinkInProgress = false }
         await linkAccount(key, retrying: lastFailure != nil)
     }
 
-    func refreshState() async {
-        authorizationStatus = await services.authorization()
+    func refreshState(forRegistration id: UUID? = nil) async {
+        let status = await services.authorization()
+        guard id == nil || id == registrationID else { return }
+        authorizationStatus = status
         deviceKey = services.cachedKey()
     }
 
@@ -305,52 +328,63 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
         if (try? await requestPermission()) == true { requestAPNs() }
     }
 
-    func handleAPNsDeviceToken(_ tokenData: Data) {
-        apnsTimeout?.cancel()
+    func handleAPNsDeviceToken(_ tokenData: Data) async {
         let hex = tokenData.map { String(format: "%02x", $0) }.joined()
-        Task {
-            await registerDeviceToken(hex)
-        }
+        await registerDeviceToken(hex)
     }
 
     func handleAPNsRegistrationFailure(_ error: Error) {
         apnsTimeout?.cancel()
-        guard !pairingInProgress else { return }
+        guard registrationID == nil else { return }
         isRegistering = false
         record(error, during: .apnsToken)
     }
 
     func registerDeviceToken(_ hexToken: String) async {
         apnsTimeout?.cancel()
+        let id = UUID()
+        registrationID = id
+        linkID = nil
         isRegistering = true
         lastError = nil
-        pairingInProgress = true
-        defer { isRegistering = false; pairingInProgress = false }
+        defer {
+            if registrationID == id {
+                registrationID = nil
+                isRegistering = false
+            }
+        }
         do {
             let key = try await services.register(hexToken)
+            guard registrationID == id else { return }
             await acceptRegisteredKey(key)
+            guard registrationID == id else { return }
             await services.drainInbox()
-            await refreshState()
+            await refreshState(forRegistration: id)
         } catch ITorahPairingClient.RegistrationError.unsupported {
-            await fallbackPairingCodeRegistration(hexToken)
+            await fallbackPairingCodeRegistration(hexToken, id: id)
         } catch ITorahPairingClient.RegistrationError.server(let status) where status == 503 || status == 403 {
-            await fallbackPairingCodeRegistration(hexToken)
+            await fallbackPairingCodeRegistration(hexToken, id: id)
         } catch {
+            guard registrationID == id else { return }
             record(error, during: .registrationServer)
         }
     }
 
-    private func fallbackPairingCodeRegistration(_ hexToken: String) async {
+    private func fallbackPairingCodeRegistration(_ hexToken: String, id: UUID) async {
+        guard registrationID == id else { return }
         do {
-            switch try await services.pair(hexToken) {
+            let result = try await services.pair(hexToken)
+            guard registrationID == id else { return }
+            switch result {
             case .paired(let key):
                 await acceptRegisteredKey(key)
             case .pending(let code, _):
                 pairingCode = code
                 clearFailure()
             }
-            await refreshState()
+            await refreshState(forRegistration: id)
         } catch {
+            guard registrationID == id else { return }
             record(error, during: .registrationServer)
         }
     }
@@ -363,7 +397,10 @@ final class ITorahPushSMCPCoordinator: NSObject, ObservableObject {
     }
 
     private func linkAccount(_ key: String, retrying: Bool = false) async {
-        guard let linked = await services.link(key), deviceKey == key,
+        let id = UUID()
+        linkID = id
+        defer { if linkID == id { linkID = nil } }
+        guard let linked = await services.link(key), linkID == id, deviceKey == key,
               lastFailure == nil || lastFailure?.stage == .accountLink else { return }
         if !linked {
             // AccountKit doesn't distinguish temporary and permanent errors. Retry an unconfirmed link once.
@@ -516,7 +553,7 @@ final class ITorahAppDelegate: NSObject, UIApplicationDelegate, UNUserNotificati
 
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         Task { @MainActor in
-            ITorahPushSMCPCoordinator.shared.handleAPNsDeviceToken(deviceToken)
+            await ITorahPushSMCPCoordinator.shared.handleAPNsDeviceToken(deviceToken)
         }
     }
 

@@ -1,5 +1,6 @@
 import BarkNotificationProcessors
 import BarkPushEngine
+import Combine
 import DeviceCheck
 import iTorahAccountKit
 import UserNotifications
@@ -111,6 +112,7 @@ final class PushRegistrationTests: XCTestCase {
             register: { _ in XCTFail("Unexpected registration"); throw RegistrationError.invalidResponse },
             pair: { _ in XCTFail("Unexpected pairing"); throw RegistrationError.invalidResponse },
             refreshProfile: {},
+            observeAccount: { update in update("first", false); return AnyCancellable {} },
             link: { _ in nil },
             drainInbox: {}
         )
@@ -145,7 +147,7 @@ final class PushRegistrationTests: XCTestCase {
         }
     }
 
-    func testAttestationFailurePersistsOnlyClosedValuesAndClearsOnSuccess() async throws {
+    func testDeviceCheckFailurePersistsOnlyClosedValuesAndRelaunchRetries() async throws {
         let defaults = try isolatedDefaults()
         let secret = "raw-server-text token secret-installation challenge key user@example.invalid"
         let code = DCError.Code.invalidKey.rawValue
@@ -164,19 +166,42 @@ final class PushRegistrationTests: XCTestCase {
         XCTAssertEqual(try JSONDecoder().decode(PushRegistrationFailure.self, from: stored), expected)
         XCTAssertFalse(String(decoding: stored, as: UTF8.self).contains(secret))
 
-        services.now = { .distantFuture }
+        var requests = 0
+        services.requestToken = { requests += 1 }
         services.register = { _ in "test-key" }
         services.cachedKey = { "test-key" }
         let restored = Coordinator(defaults: defaults, services: services)
         XCTAssertEqual(restored.lastFailure, expected)
         await restored.refreshRegistration(onLaunch: true)
         await restored.refreshRegistration()
-        XCTAssertFalse(restored.isRegistering)
+        XCTAssertTrue(restored.isRegistering)
+        XCTAssertEqual(requests, 1)
         await restored.registerDeviceToken("test-token")
         XCTAssertNil(restored.lastFailure)
         XCTAssertNil(restored.lastError)
         XCTAssertNil(defaults.object(forKey: "itorah.push.registrationFailure.v1"))
         XCTAssertNil(Coordinator(defaults: defaults, services: services).lastFailure)
+    }
+
+    func testPersisted403BlocksForegroundButNotRelaunch() async throws {
+        let defaults = try isolatedDefaults()
+        var requests = 0
+        var services = offlineServices()
+        services.requestToken = { requests += 1 }
+        services.register = { _ in throw RegistrationError.server(403) }
+        services.pair = { _ in throw RegistrationError.server(403) }
+        let coordinator = Coordinator(defaults: defaults, services: services)
+        await coordinator.registerDeviceToken("test-token")
+        await coordinator.refreshRegistration()
+        XCTAssertEqual(requests, 0)
+
+        let restored = Coordinator(defaults: defaults, services: services)
+        XCTAssertEqual(restored.lastFailure?.httpStatus, 403)
+        await restored.refreshRegistration(onLaunch: true)
+        XCTAssertEqual(requests, 1)
+        await restored.registerDeviceToken("new-token")
+        await restored.refreshRegistration()
+        XCTAssertEqual(requests, 1)
     }
 
     func testForegroundRetriesFailedRenewalOnceAfterCooldownEvenWithCachedKey() async throws {
@@ -191,26 +216,25 @@ final class PushRegistrationTests: XCTestCase {
         let coordinator = Coordinator(defaults: defaults, services: services)
         await coordinator.registerDeviceToken("test-token")
         now.addTimeInterval(59)
-        let restored = Coordinator(defaults: defaults, services: services)
-        await restored.refreshRegistration(onLaunch: true)
+        await coordinator.refreshRegistration()
         XCTAssertEqual(requests, 0)
         now.addTimeInterval(1)
-        await restored.refreshRegistration()
-        await restored.refreshRegistration()
+        await coordinator.refreshRegistration()
+        await coordinator.refreshRegistration()
         XCTAssertEqual(requests, 1)
-        XCTAssertEqual(restored.lastFailure?.httpStatus, 429)
-        restored.handleAPNsRegistrationFailure(URLError(.timedOut))
-        XCTAssertEqual(restored.lastFailure, .init(.apnsToken, .timedOut, at: now))
-        XCTAssertTrue(restored.registrationTimedOut)
-        await restored.refreshRegistration()
+        XCTAssertEqual(coordinator.lastFailure?.httpStatus, 429)
+        coordinator.handleAPNsRegistrationFailure(URLError(.timedOut))
+        XCTAssertEqual(coordinator.lastFailure, .init(.apnsToken, .timedOut, at: now))
+        XCTAssertTrue(coordinator.registrationTimedOut)
+        await coordinator.refreshRegistration()
         XCTAssertEqual(requests, 1)
         now.addTimeInterval(60)
-        await restored.refreshRegistration()
+        await coordinator.refreshRegistration()
         XCTAssertEqual(requests, 2)
-        restored.handleAPNsRegistrationFailure(NSError(domain: "APNs", code: 3000))
-        XCTAssertFalse(restored.registrationTimedOut)
+        coordinator.handleAPNsRegistrationFailure(NSError(domain: "APNs", code: 3000))
+        XCTAssertFalse(coordinator.registrationTimedOut)
         now.addTimeInterval(3600)
-        await restored.refreshRegistration()
+        await coordinator.refreshRegistration()
         XCTAssertEqual(requests, 2)
     }
 
@@ -258,7 +282,7 @@ final class PushRegistrationTests: XCTestCase {
         XCTAssertNil(Coordinator(defaults: defaults, services: services).lastFailure)
     }
 
-    func testUnconfirmedLinkStopsAfterOneAutomaticRetryAcrossLaunches() async throws {
+    func testUnconfirmedLinkRetryLimitResetsAtLaunch() async throws {
         let defaults = try isolatedDefaults()
         var now = start
         var links = 0
@@ -272,10 +296,102 @@ final class PushRegistrationTests: XCTestCase {
         await coordinator.refreshRegistration()
         XCTAssertEqual(coordinator.lastFailure?.code, .linkRetryUnconfirmed)
         now.addTimeInterval(3600)
-        let restored = Coordinator(defaults: defaults, services: services)
-        await restored.refreshRegistration(onLaunch: true)
-        await restored.refreshRegistration()
+        await coordinator.refreshRegistration()
         XCTAssertEqual(links, 2)
+
+        var requests = 0
+        services.requestToken = { requests += 1 }
+        services.register = { _ in "test-key" }
+        let restored = Coordinator(defaults: defaults, services: services)
+        XCTAssertNil(restored.lastFailure)
+        XCTAssertNil(defaults.object(forKey: "itorah.push.registrationFailure.v1"))
+        await restored.refreshRegistration(onLaunch: true)
+        XCTAssertEqual(requests, 1)
+        await restored.registerDeviceToken("test-token")
+        XCTAssertEqual(restored.lastFailure?.code, .linkUnconfirmed)
+        XCTAssertEqual(links, 3)
+    }
+
+    func testAccountSwitchAndSignOutClearLinkFailureAndRetryLimit() async throws {
+        let defaults = try isolatedDefaults()
+        var now = start
+        var update: ((String?, Bool) -> Void)?
+        var services = offlineServices()
+        services.now = { now }
+        services.cachedKey = { "test-key" }
+        services.observeAccount = { update = $0; return AnyCancellable {} }
+        services.link = { _ in false }
+        let coordinator = Coordinator(defaults: defaults, services: services)
+        let change = try XCTUnwrap(update)
+        change("first", false)
+        await coordinator.refreshRegistration()
+        now.addTimeInterval(60)
+        await coordinator.refreshRegistration()
+        XCTAssertEqual(coordinator.lastFailure?.code, .linkRetryUnconfirmed)
+        change("second", false)
+        XCTAssertNil(coordinator.lastFailure)
+        await coordinator.refreshRegistration()
+        XCTAssertEqual(coordinator.lastFailure?.code, .linkUnconfirmed)
+        change(nil, false)
+        XCTAssertNil(coordinator.lastFailure)
+        XCTAssertNil(defaults.object(forKey: "itorah.push.registrationFailure.v1"))
+        await coordinator.refreshRegistration()
+        XCTAssertNil(coordinator.lastFailure)
+        change("second", false)
+        await coordinator.refreshRegistration()
+        XCTAssertEqual(coordinator.lastFailure?.code, .linkUnconfirmed)
+    }
+
+    func testProfileRefreshClearsLinkFailureWithoutRetry() async throws {
+        let defaults = try isolatedDefaults()
+        var update: ((String?, Bool) -> Void)?
+        var services = offlineServices()
+        services.cachedKey = { "test-key" }
+        services.observeAccount = { update = $0; $0("first", false); return AnyCancellable {} }
+        services.refreshProfile = { update?("first", true) }
+        services.register = { _ in "test-key" }
+        services.link = { _ in false }
+        let coordinator = Coordinator(defaults: defaults, services: services)
+        await coordinator.registerDeviceToken("test-token")
+        XCTAssertEqual(coordinator.lastFailure?.code, .linkUnconfirmed)
+        await coordinator.refreshRegistration()
+        XCTAssertNil(coordinator.lastFailure)
+        XCTAssertNil(coordinator.lastError)
+        XCTAssertNil(defaults.object(forKey: "itorah.push.registrationFailure.v1"))
+    }
+
+    func testOverlappingTokenCallbacksKeepNewestResultInEitherCompletionOrder() async throws {
+        for olderFinishesFirst in [true, false] {
+            let defaults = try isolatedDefaults()
+            let (starts, signal) = AsyncStream<CheckedContinuation<String, Error>>.makeStream()
+            var iterator = starts.makeAsyncIterator()
+            var services = offlineServices()
+            services.register = { _ in
+                try await withCheckedThrowingContinuation { signal.yield($0) }
+            }
+            services.cachedKey = { "new-key" }
+            let coordinator = Coordinator(defaults: defaults, services: services)
+            let older = Task { await coordinator.handleAPNsDeviceToken(Data([1])) }
+            let first = await iterator.next()!
+            let newer = Task { await coordinator.handleAPNsDeviceToken(Data([2])) }
+            let second = await iterator.next()!
+            if olderFinishesFirst {
+                first.resume(throwing: RegistrationError.server(401))
+                await older.value
+                XCTAssertTrue(coordinator.isRegistering)
+                XCTAssertNil(coordinator.lastFailure)
+            }
+            second.resume(returning: "new-key")
+            await newer.value
+            if !olderFinishesFirst {
+                first.resume(throwing: RegistrationError.server(401))
+                await older.value
+            }
+            XCTAssertFalse(coordinator.isRegistering)
+            XCTAssertEqual(coordinator.deviceKey, "new-key")
+            XCTAssertNil(coordinator.lastFailure)
+            XCTAssertNil(defaults.object(forKey: "itorah.push.registrationFailure.v1"))
+        }
     }
 
     func testPairingFailureRecordsFinalStatusAndPairedSuccessClearsIt() async throws {
@@ -303,6 +419,7 @@ final class PushRegistrationTests: XCTestCase {
             services.pair = { _ in .pending(code: "test-code", expiresIn: 900) }
             let coordinator = Coordinator(defaults: defaults, services: services)
             await coordinator.registerDeviceToken("test-token")
+            await coordinator.refreshRegistration(onLaunch: true)
             await coordinator.refreshRegistration()
             XCTAssertEqual(coordinator.pairingCode, "test-code")
             XCTAssertNil(coordinator.lastFailure)

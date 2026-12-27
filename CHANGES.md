@@ -16,3 +16,13 @@ needs confirmation on a device.
   once with the cached key.
 - Preserve permission timing, Bark's pairing fallback, package pins, existing
   diagnostics statuses and the UI.
+
+## 2026-12-27 — Launch renewal and account changes
+
+Saved errors could block APNs renewal after a server or app fix. Every authorized
+launch without pending pairing now requests a fresh token. Retry limits apply
+only to foreground returns within the same run.
+
+Account-link failures and their retry limit now clear on relaunch, sign-out,
+account switch or a linked profile. Account identity stays in memory. Superseded
+token and link callbacks must never replace a newer result or end its progress.
