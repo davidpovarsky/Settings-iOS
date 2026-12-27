@@ -53,6 +53,11 @@ Use Markdown checkboxes where useful:
 
 ## Done
 
+- [x] 2026-12-25: After signing in succeeds, a cloud closes around the person of the icon and
+  "Signed in" appears, for 0.9 s. Not at launch: people come here for one setting. Owner
+  request.
+  - Where: `AppOpening.swift` (the same file in every iTorah app),
+  `AppOpeningArt+Settings.swift`, one line in the sign-in sheet of `ITorahAccountCenter`.
 - [x] 2026-12-14: Reject stale legacy confirmations after another client has bound
   the primary credential. Preserve its origin, OAuth context and metadata.
   Five new regression cases plus 31 original native SDK checks passed; original
