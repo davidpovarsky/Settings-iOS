@@ -33,3 +33,7 @@ General now shows whether notifications are connected, the closed error code whe
 registration failed, and a button to connect. Before this there was no sign on
 screen that registration had failed. Builds 2126 and 2127 were already used.
 The push server accepts only listed builds, so add each new build number there.
+
+The project expects HanlinPresentationSDK at ../../itorah08-hanlin-791ade46-20261216.
+The folder name is misleading: the code needs hanlin-ai commit e6c2ce51f, not
+791ade46, which lacks the model management types and does not compile here.
